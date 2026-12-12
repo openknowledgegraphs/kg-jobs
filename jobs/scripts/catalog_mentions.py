@@ -313,17 +313,8 @@ def load_match_index(catalog_root: Path, policy_path: Path) -> CatalogMentionInd
             raise CatalogMentionError(f"catalog mention input must be an object: {path}")
         return payload
 
-    page_qids = read_json(catalog_root / "data" / "page_qids.json")
-    for dataset in DATASET_ORDER:
-        slugs = page_qids.get(dataset)
-        if not isinstance(slugs, dict):
-            continue
-        page_qids[dataset] = {
-            qid: slug
-            for qid, slug in slugs.items()
-            if isinstance(slug, str)
-            and (catalog_root / "site" / dataset / slug.strip("/") / "index.html").is_file()
-        }
+    from catalog_inputs import eligible_pages
+    page_qids = eligible_pages(catalog_root)
     return build_match_index(
         read_json(catalog_root / "data" / "ontologies.json"),
         read_json(catalog_root / "data" / "software.json"),

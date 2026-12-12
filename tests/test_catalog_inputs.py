@@ -1,0 +1,38 @@
+import hashlib,json,sys
+from pathlib import Path
+import pytest
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'jobs/scripts'))
+from catalog_inputs import FILES,PRODUCER,CatalogInputError,verify,eligible_pages
+
+
+def bundle(root):
+    for name in FILES:
+        p=root/name;p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_text(json.dumps({'resource':{'Q1':'one'},'software':{}}) if name in ['data/page_qids.json','data/eligible-pages.json'] else '{}')
+    manifest={'schemaVersion':'1','producerRepository':PRODUCER,'producerCommit':'a'*40,'generationId':'test-generation','files':{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in FILES}}
+    (root/'okg-input.json').write_text(json.dumps(manifest));return manifest
+
+
+def test_verified_eligibility_needs_no_html_tree(tmp_path):
+    bundle(tmp_path);assert eligible_pages(tmp_path)['resource']=={'Q1':'one'};assert not (tmp_path/'site').exists()
+
+@pytest.mark.parametrize('change',['checksum','missing','extra','producer','schema','commit','eligibility','symlink'])
+def test_rejects_incompatible_or_tampered_bundle(tmp_path,change):
+    m=bundle(tmp_path)
+    if change=='checksum':(tmp_path/'ontology.ttl').write_text('tampered')
+    elif change=='missing':del m['files']['ontology.ttl']
+    elif change=='extra':m['files']['../escape']='0'*64
+    elif change=='producer':m['producerRepository']='untrusted/producer'
+    elif change=='schema':m['schemaVersion']='99'
+    elif change=='commit':m['producerCommit']='main'
+    elif change=='eligibility':
+        p=tmp_path/'data/eligible-pages.json';p.write_text(json.dumps({'resource':{'Q2':'unpublished'},'software':{}}));m['files']['data/eligible-pages.json']=hashlib.sha256(p.read_bytes()).hexdigest()
+    elif change=='symlink':
+        p=tmp_path/'ontology.ttl';p.unlink();p.symlink_to(tmp_path/'organizations.ttl')
+    (tmp_path/'okg-input.json').write_text(json.dumps(m))
+    with pytest.raises(CatalogInputError):verify(tmp_path)
+
+
+def test_rejects_unexpected_pinned_commit(tmp_path):
+    bundle(tmp_path)
+    with pytest.raises(CatalogInputError):verify(tmp_path,expected_commit='b'*40)

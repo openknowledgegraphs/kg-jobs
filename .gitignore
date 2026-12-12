@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.env
+.env.*
+inputs/
+workspace/
+workspaces/
+data/
+/ontology.ttl
+/organizations.ttl
+/okg-input.json
+jobs/runtime/
+jobs/site/
+jobs/data/

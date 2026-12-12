@@ -1,0 +1,91 @@
+# KG Jobs collection
+
+Migration candidate for the Open Knowledge Graphs jobs collector. Tracks
+[OKG issue #670](https://github.com/openknowledgegraphs/open-knowledge-graphs/issues/670).
+
+**Not the production collector yet.** Actions are disabled, no credentials are
+installed, and this repository does not upload snapshots or deploy OKG. The
+existing collector in OKG remains authoritative until the controlled cutover.
+Job pages and integrated catalog publication will remain on openknowledgegraphs.com.
+
+## Boundary
+
+- Owns jobs adapters, source configuration, deterministic job qualification,
+  reconciliation, identity rules, budgets, and source diagnostics.
+- Consumes an immutable OKG catalog input bundle: catalog identities, verified
+  page eligibility, organization registry, and schemas.
+- Keeps shared publication-time classification and catalog deployment in OKG.
+  No copy of the root shared classification engine is maintained here.
+- Produces the existing local JSON/RDF runtime outputs. External snapshot
+  delivery and the OKG consumer integration are the next migration stage.
+
+The `jobs/` layout and adapters are intentionally retained. The optional adapter
+split in #640 can follow extraction; it is not a prerequisite. Some inherited
+review and site-generation utilities/tests still assume the old monorepo and are
+not part of the supported collector entry point. See [migration status](migration/STATUS.md).
+
+## Local preparation
+
+Python 3.12 or later and dependencies from `jobs/requirements.txt` are required.
+No network requests occur in input verification or workspace preparation.
+
+An exporter runs on the **OKG producer side** against one immutable Git commit:
+
+```sh
+python tools/export_okg_inputs.py --source /path/to/OKG \
+  --commit FULL_40_CHARACTER_COMMIT --destination /tmp/okg-inputs
+```
+
+It checks the required files against that commit's catalog manifest and exports
+only page identities whose HTML files exist in the same commit. The receiving
+collector never needs the source checkout or those HTML files.
+
+Prepare a fresh isolated workspace from a trusted bundle:
+
+```sh
+python tools/prepare_workspace.py --inputs /tmp/okg-inputs \
+  --expected-commit FULL_40_CHARACTER_COMMIT --destination /tmp/kg-jobs-workspace
+```
+
+This creates a compatibility layout containing only jobs code/configuration and
+verified data/schema inputs. It preserves the existing collectors' internal
+relative paths without bringing over OKG scripts, a site tree, or deployment code.
+Input hashes and the expected commit are checked again after copying. Hashes
+provide integrity, not producer authentication: receive bundles only from the
+trusted OKG producer pinned to the expected immutable commit. Transport trust
+and cross-repository notification rules must be implemented before cutover.
+
+The explicit live entry point, **only when a live refresh is authorized**, is:
+
+```sh
+python tools/run_collector.py --workspace /tmp/kg-jobs-workspace \
+  --expected-commit FULL_40_CHARACTER_COMMIT --live --source SOURCE_IDENTIFIER
+```
+
+The wrapper verifies inputs before starting the bounded collector, preserves its
+cadence/retention behavior, and writes input provenance beside local runtime
+outputs. It never promotes or publishes those outputs. New workspaces do not
+inherit previous runtime automatically: migrate reviewed last-good source state
+and identity history explicitly before any production use.
+
+## Tests
+
+```sh
+python -m pytest -q tests/test_catalog_inputs.py
+```
+
+Collector fixture tests run inside the prepared workspace. Fixtures inject
+responses; they do not require credentials or scrape employers. The migration
+status lists the verified subset and parity result. Broader legacy suite
+adaptation remains tracked; passing that subset does not claim migration complete.
+
+## Ownership and provenance
+
+The organization registry and shared vocabularies retain their canonical OKG
+IRIs and authority. This candidate's `sources.ttl` contains only jobs source
+registrations, preserving their original RDF content. During migration, port any
+production jobs changes from OKG before cutover rather than running two writers.
+
+[Upstream provenance](migration/UPSTREAM.md) records the source commit, license,
+file hashes, exclusions and attribution. Runtime data, raw API responses,
+credentials and generated site outputs are excluded from Git.

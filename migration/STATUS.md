@@ -1,0 +1,47 @@
+# Migration status
+
+Candidate only; production remains in OKG. See
+https://github.com/openknowledgegraphs/open-knowledge-graphs/issues/670.
+
+Prepared:
+- Attributed source snapshot with generated outputs excluded.
+- Jobs-only source configuration with original identifiers/budgets.
+- Pinned, checksummed catalog input contract and producer-side exporter.
+- Explicit verified page eligibility replacing local generated HTML checks.
+- Isolated workspace preparation and a collection-only runner.
+- Input-contract rejection tests and unchanged-adapter fixture verification.
+
+Still required before production cutover:
+- Finish adapting the monorepo-dependent review utilities and tests; keep
+  publisher-only operations in OKG. `rebuild_catalog_mentions.py`,
+  `repair_job_provenance.py` and `task46_review_rebuild.py` are inherited utilities
+  that reference root catalog code and are not standalone entry points.
+- Agree/version the output snapshot contract and implement trusted immutable
+  delivery, source health, producer/input provenance and OKG consumer validation.
+- Connect OKG publication-time classification to the externally collected snapshot
+  while retaining its corrections and stale-evidence guards.
+- Expand parity tests to all supported source/failure/retirement scenarios.
+- Reconcile any jobs changes made in OKG after the extraction baseline.
+- Provision credentials and migrate reviewed last-good state and identity history.
+- Test one-writer scheduling, duplicate/out-of-order notifications and rollback.
+- Activate only after an explicitly controlled cutover and live verification.
+
+No schedules, secrets, or deployment workflows are installed in this candidate.
+
+## Verified on December 12, 2026
+
+- 10 input-contract tests passed (checksums, producer/schema/commit, eligible-page
+  registry agreement, unexpected files and symlinks).
+- 144 existing collector tests passed in the prepared standalone workspace:
+  `test_first_party_sources`, `test_workday_transport`, `test_live_pipeline`,
+  `test_live_normalization`, `test_reconciliation`, `test_emply_decoding`,
+  `test_overnight_source_recovery`, and `test_rdf_homonym_context`.
+- Frozen Himalayas replay at a fixed retrieval time matched the upstream
+  collector's job JSON, run metadata, both production source registries, and
+  RDF graph isomorphism.
+- `first_party_sources.py` remains byte-identical to the baseline. All Python
+  modules compile. No live source requests or Actions runs were performed.
+
+These checks establish the first extraction boundary; they do not claim full
+cross-repository delivery, full historical test-suite portability, or production
+cutover is complete.
