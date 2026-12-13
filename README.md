@@ -3,8 +3,8 @@
 Migration candidate for the Open Knowledge Graphs jobs collector. Tracks
 [OKG issue #670](https://github.com/openknowledgegraphs/open-knowledge-graphs/issues/670).
 
-**Not the production collector yet.** Actions are disabled, no credentials are
-installed, and this repository does not upload snapshots or deploy OKG. The
+**Not the production collector yet.** The only workflow runs offline tests; no
+schedules or credentials are installed, and this repository does not upload snapshots or deploy OKG. The
 existing collector in OKG remains authoritative until the controlled cutover.
 Job pages and integrated catalog publication will remain on openknowledgegraphs.com.
 
@@ -73,6 +73,11 @@ and identity history explicitly before any production use.
 ```sh
 python -m pytest -q tests/test_catalog_inputs.py
 ```
+
+The `Tests` workflow runs on pushes and pull requests with no secrets and no
+network access to job sources. It runs the input-contract tests, exports inputs
+from the pinned OKG commit (trees only; blobs are fetched on demand), prepares a
+workspace, and runs the verified collector subset there.
 
 Collector fixture tests run inside the prepared workspace. Fixtures inject
 responses; they do not require credentials or scrape employers. The migration
