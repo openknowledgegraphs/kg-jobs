@@ -36,7 +36,7 @@ def export(source: Path, commit: str, destination: Path):
     contents['data/eligible-pages.json'] = (json.dumps(eligible, indent=2, sort_keys=True) + '\n').encode()
     for name, data in contents.items():
         path = destination / name;path.parent.mkdir(parents=True, exist_ok=True);path.write_bytes(data)
-    receipt = {'schemaVersion': '1', 'producerRepository': PRODUCER, 'producerCommit': commit,
+    receipt = {'schemaVersion': '2', 'producerRepository': PRODUCER, 'producerCommit': commit,
         'generationId': manifest['generationId'],
         'sourceManifestSha256': hashlib.sha256(read('data/manifest.json')).hexdigest(),
         'files': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(contents.items())}}

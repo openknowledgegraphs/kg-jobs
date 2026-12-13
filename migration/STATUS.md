@@ -16,10 +16,8 @@ Still required before production cutover:
   publisher-only operations in OKG. `rebuild_catalog_mentions.py`,
   `repair_job_provenance.py` and `task46_review_rebuild.py` are inherited utilities
   that reference root catalog code and are not standalone entry points.
-- Agree/version the output snapshot contract and implement trusted immutable
-  delivery, source health, producer/input provenance and OKG consumer validation.
-- Connect OKG publication-time classification to the externally collected snapshot
-  while retaining its corrections and stale-evidence guards.
+- Integrate the opt-in snapshot/consumer contracts into production orchestration only
+  after broader parity, review carryover and rollback verification.
 - Expand parity tests to all supported source/failure/retirement scenarios.
 - Reconcile any jobs changes made in OKG after the extraction baseline.
 - Provision credentials and migrate reviewed last-good state and identity history.
@@ -46,3 +44,11 @@ only workflow (`.github/workflows/tests.yml`) runs the offline tests below.
 These checks establish the first extraction boundary; they do not claim full
 cross-repository delivery, full historical test-suite portability, or production
 cutover is complete.
+
+## Contract handoff candidate — December 13, 2026
+
+Input schema 2 includes pinned shared vocabularies. Collection schema 3 and the
+installable validator support sanitized source health, immutable Git delivery and
+CAS writes. See [CONTRACTS.md](CONTRACTS.md) for ownership and compatibility.
+31 offline input/output tests passed, including RDF page eligibility and local-Git
+duplicate/stale/rewritten delivery. No production writer or trigger is enabled.

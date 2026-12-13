@@ -8,7 +8,10 @@ from pathlib import Path
 PRODUCER = 'openknowledgegraphs/open-knowledge-graphs'
 FILES = frozenset({'ontology.ttl', 'organizations.ttl', 'data/organizations.json',
     'data/ontologies.json', 'data/software.json', 'data/page_qids.json',
-    'data/eligible-pages.json'})
+    'data/eligible-pages.json', 'data/tag-vocabularies.json',
+    'vocabularies/categories.ttl', 'vocabularies/activities.ttl',
+    'vocabularies/software-types.ttl', 'vocabularies/supplementary-entities.ttl',
+    'vocabularies/tools-resources.ttl'})
 
 class CatalogInputError(ValueError):
     pass
@@ -18,7 +21,7 @@ def verify(root: Path, *, expected_commit: str | None = None) -> dict:
     root = Path(root).resolve()
     try:
         manifest = json.loads((root / 'okg-input.json').read_text())
-        if manifest.get('schemaVersion') != '1' or manifest.get('producerRepository') != PRODUCER:
+        if manifest.get('schemaVersion') != '2' or manifest.get('producerRepository') != PRODUCER:
             raise CatalogInputError('Unsupported input contract or producer')
         commit = manifest.get('producerCommit', '')
         if not isinstance(commit, str) or not re.fullmatch(r'[0-9a-f]{40}', commit):
