@@ -44,3 +44,14 @@ def test_existing_runtime_is_never_overwritten(tmp_path):
     s,d=setup(tmp_path);target=tmp_path/'runtime';target.mkdir();(target/'sentinel').write_text('keep')
     with pytest.raises(ValueError):m.transfer(s,d,target)
     assert (target/'sentinel').read_text()=='keep'
+
+
+def test_documented_marker_preserves_history_and_is_reported(tmp_path):
+    s,d=setup(tmp_path)
+    value={'sourceRefreshes':{'one':'2026-01-01',**m.RECOVERY_MARKERS}}
+    for p in [s/'data/jobs/run.json',d/'run.json']:p.write_text(json.dumps(value))
+    manifest=m.read(s/'snapshot.json');manifest['files']['data/jobs/run.json']=m.digest(s/'data/jobs/run.json')
+    (s/'snapshot.json').write_text(json.dumps(manifest))
+    report=m.transfer(s,d,tmp_path/'new')
+    assert report['recognizedRecoveryMarkers']==m.RECOVERY_MARKERS
+    assert (tmp_path/'new/run.json').read_bytes()==(s/'data/jobs/run.json').read_bytes()

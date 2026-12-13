@@ -15,7 +15,10 @@ writer has stopped. Run it only against immutable captured inputs.
 3. Run `python tools/transfer_state.py --snapshot SNAPSHOT --diagnostics STATE`.
    The audit checks the four core checksums, matching run bytes, job IDs and
    first-seen dates. It inventories raw and per-source JSON without printing it.
-   Every refresh-history key must have a source snapshot. A missing source file
+   Every real refresh-history key must have a source snapshot. The exact
+   `retained-multi-source-recovery` marker dated `2026-09-17T08:21:53Z` from
+   OKG PR78 is recorded as a recognized marker, not a source. Other names or
+   timestamps still fail closed. A missing source file
    is unresolved state, not proof of an empty source. Investigate synthetic or
    obsolete keys explicitly rather than silently fabricating empty snapshots.
 4. Only a ready audit may be installed using the same command with

@@ -10,6 +10,9 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"jobs/scripts"))
+from source_state import expected_sources, RECOVERY_MARKERS
 
 CORE = ('jobs.json', 'jobs.ttl', 'run.json', 'identity-history.json')
 
@@ -66,9 +69,11 @@ def inspect(snapshot, diagnostics):
                     raise ValueError(f'Invalid source snapshot: {path.name}')
                 source_keys.add(path.stem)
             files[directory+'/'+path.name] = path
-    missing = sorted(set(read(files['run.json']).get('sourceRefreshes', {})) - source_keys)
+    history = read(files['run.json']).get('sourceRefreshes', {})
+    missing = sorted(expected_sources(history) - source_keys)
     return files, {'schemaVersion': 1, 'snapshotId': manifest['snapshotId'],
                    'recordCount': len(records), 'sourceSnapshotCount': len(source_keys),
+                   'recognizedRecoveryMarkers': {k: v for k, v in history.items() if RECOVERY_MARKERS.get(k) == v},
                    'missingSourceSnapshots': missing, 'ready': not missing,
                    'files': {name: digest(path) for name, path in files.items()}}
 
