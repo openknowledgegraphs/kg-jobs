@@ -9,7 +9,7 @@ def bundle(root):
     for name in FILES:
         p=root/name;p.parent.mkdir(parents=True,exist_ok=True)
         p.write_text(json.dumps({'resource':{'Q1':'one'},'software':{}}) if name in ['data/page_qids.json','data/eligible-pages.json'] else '{}')
-    manifest={'schemaVersion':'1','producerRepository':PRODUCER,'producerCommit':'a'*40,'generationId':'test-generation','files':{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in FILES}}
+    manifest={'schemaVersion':'2','producerRepository':PRODUCER,'producerCommit':'a'*40,'generationId':'test-generation','files':{n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in FILES}}
     (root/'okg-input.json').write_text(json.dumps(manifest));return manifest
 
 
@@ -36,3 +36,30 @@ def test_rejects_incompatible_or_tampered_bundle(tmp_path,change):
 def test_rejects_unexpected_pinned_commit(tmp_path):
     bundle(tmp_path)
     with pytest.raises(CatalogInputError):verify(tmp_path,expected_commit='b'*40)
+
+
+def test_rdf_job_link_uses_pinned_okg_identity_and_page_eligibility(tmp_path):
+    from catalog_mentions import load_match_index, add_catalog_mentions
+    m = bundle(tmp_path)
+    rdf = {'title': 'Resource Description Framework', 'aliases': ['RDF'],
+           'wikidataId': 'https://www.wikidata.org/wiki/Q54872',
+           'canonicalUrl': 'https://openknowledgegraphs.com/resource/resource-description-framework/'}
+    values = {'data/ontologies.json': {'items': [rdf]}, 'data/software.json': {'items': []},
+              'data/page_qids.json': {'resource': {'Q54872': 'resource-description-framework'}, 'software': {}},
+              'data/eligible-pages.json': {'resource': {'Q54872': 'resource-description-framework'}, 'software': {}}}
+    for name,value in values.items():
+        (tmp_path/name).write_text(json.dumps(value))
+        m['files'][name]=hashlib.sha256((tmp_path/name).read_bytes()).hexdigest()
+    (tmp_path/'okg-input.json').write_text(json.dumps(m))
+    policy=tmp_path/'policy.json'
+    policy.write_text(json.dumps({'schemaVersion':1,'shortAcronymAllowlist':['RDF'],'denylist':[],
+                                 'disambiguationOverrides':{},'reviewedAliases':{},'pageGatedAliases':{}}))
+    rows=[{'id':'fixture','title':'Knowledge graph engineer','description':'Build knowledge graphs using RDF.'}]
+    mentions=add_catalog_mentions(rows,load_match_index(tmp_path,policy))[0]['catalogMentions']
+    assert [(v['qid'],v['canonicalUrl']) for v in mentions]==[('Q54872',rdf['canonicalUrl'])]
+    assert not (tmp_path/'site').exists()  # no parent checkout or generated HTML required
+    # Same identity exists in the catalog but has no verified published page.
+    name='data/eligible-pages.json';(tmp_path/name).write_text(json.dumps({'resource':{},'software':{}}))
+    m['files'][name]=hashlib.sha256((tmp_path/name).read_bytes()).hexdigest()
+    (tmp_path/'okg-input.json').write_text(json.dumps(m))
+    assert add_catalog_mentions(rows,load_match_index(tmp_path,policy))[0]['catalogMentions']==[]
