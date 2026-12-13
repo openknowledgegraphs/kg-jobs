@@ -26,7 +26,8 @@ Still required before production cutover:
 - Test one-writer scheduling, duplicate/out-of-order notifications and rollback.
 - Activate only after an explicitly controlled cutover and live verification.
 
-No schedules, secrets, or deployment workflows are installed in this candidate.
+No schedules, secrets, or deployment workflows are installed in this candidate. The
+only workflow (`.github/workflows/tests.yml`) runs the offline tests below.
 
 ## Verified on December 12, 2026
 

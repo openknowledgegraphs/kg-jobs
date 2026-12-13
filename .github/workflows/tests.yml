@@ -1,0 +1,71 @@
+name: Tests
+
+# Offline tests only: no secrets, no schedule, no live source requests,
+# no snapshot upload. Collector fixtures inject saved responses.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned OKG catalog commit the inputs are exported from (the extraction baseline).
+  OKG_COMMIT: 57861bb8954562c0e926c6bb518eab96dfcbe97e
+  OKG_REPOSITORY: https://github.com/openknowledgegraphs/open-knowledge-graphs.git
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: jobs/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r jobs/requirements.txt
+
+      - name: Input-contract tests
+        run: python -m pytest -q tests/test_catalog_inputs.py
+
+      - name: Fetch the pinned OKG commit (trees only; blobs on demand)
+        run: |
+          git init -q "$RUNNER_TEMP/okg"
+          git -C "$RUNNER_TEMP/okg" remote add origin "$OKG_REPOSITORY"
+          git -C "$RUNNER_TEMP/okg" fetch -q --depth=1 --filter=blob:none origin "$OKG_COMMIT"
+
+      - name: Export inputs and prepare the workspace
+        run: |
+          python tools/export_okg_inputs.py --source "$RUNNER_TEMP/okg" \
+            --commit "$OKG_COMMIT" --destination "$RUNNER_TEMP/inputs"
+          python tools/prepare_workspace.py --inputs "$RUNNER_TEMP/inputs" \
+            --expected-commit "$OKG_COMMIT" --destination "$RUNNER_TEMP/workspace"
+
+      # The collector subset verified in migration/STATUS.md. Widen it as
+      # legacy tests are adapted to the standalone layout.
+      - name: Collector tests (verified subset)
+        working-directory: ${{ runner.temp }}/workspace
+        run: >-
+          python -m pytest -q -n auto -p no:cacheprovider
+          jobs/tests/test_first_party_sources.py
+          jobs/tests/test_workday_transport.py
+          jobs/tests/test_live_pipeline.py
+          jobs/tests/test_live_normalization.py
+          jobs/tests/test_reconciliation.py
+          jobs/tests/test_emply_decoding.py
+          jobs/tests/test_overnight_source_recovery.py
+          jobs/tests/test_rdf_homonym_context.py

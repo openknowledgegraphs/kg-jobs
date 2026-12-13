@@ -4,10 +4,13 @@ Source: https://github.com/openknowledgegraphs/open-knowledge-graphs
 
 Baseline: https://github.com/openknowledgegraphs/open-knowledge-graphs/tree/57861bb8954562c0e926c6bb518eab96dfcbe97e
 
-This is an attributed source snapshot, **not a claim that the full upstream Git
-history has been copied**. The supplied source checkout is shallow. Original
-history and contributor attribution remain accessible at the upstream repository;
-retain that repository/history throughout migration. The Apache 2.0 LICENSE is
+The upstream Git history of the imported paths (`jobs/` and `LICENSE`) up to the
+baseline is carried in this repository: 47 commits, path-limited from a full
+upstream clone, with original authors, dates and messages. The extraction commit
+sits on top of that history with its tree unchanged, so `git log -- jobs/` and
+`git blame` reach back to the original work. Every imported file at the last
+upstream commit matches its baseline hash in `upstream-files.json`. Commits
+outside those paths remain in the upstream repository. The Apache 2.0 LICENSE is
 copied unchanged. Existing source notices remain intact.
 
 `upstream-files.json` lists every imported file and its baseline SHA-256, plus
