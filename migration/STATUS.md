@@ -52,3 +52,10 @@ installable validator support sanitized source health, immutable Git delivery an
 CAS writes. See [CONTRACTS.md](CONTRACTS.md) for ownership and compatibility.
 31 offline input/output tests passed, including RDF page eligibility and local-Git
 duplicate/stale/rewritten delivery. No production writer or trigger is enabled.
+
+## State-transfer tooling
+
+Local audit/transfer tooling and seven offline tests cover exact state copy,
+rollback into a fresh runtime, mismatched runs/history/checksums, missing source
+state, symlinks and overwrite rejection. See [CUTOVER.md](CUTOVER.md). This does
+not enable production workflows or claim a scheduler/publication rollback test.
