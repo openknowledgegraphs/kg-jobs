@@ -1,12 +1,11 @@
 """Shared test setup for KG Jobs.
 
-The first-party pilot merges its records with the committed aggregator
-snapshot (data/jobs/jobs.json, ~1,000 records). Serializing and
-SHACL-validating that merged graph twice per test dominated test time.
-Pilot tests therefore get a small sample of the committed snapshot: the
+The first-party pilot merges its records with a published jobs snapshot
+(data/jobs/jobs.json). That file is publisher output and is not in this
+repository, and the loader reads a missing file as an empty list, so every
+pilot test gets the made-up snapshot in fixtures/jobs-snapshot.json: the
 first two records of each source dataset. Tests marked
-``@pytest.mark.full_aggregator_snapshot`` use the whole snapshot, so the
-real data is still validated on every run.
+``@pytest.mark.full_aggregator_snapshot`` use all of it.
 
 Live-pipeline tests also rebuilt the catalog mention index on every
 pipeline run. It is now built once per distinct set of inputs, keyed by
@@ -30,19 +29,26 @@ import live_pipeline  # noqa: E402
 _FULL_LOADER = first_party_pilot.load_aggregator_records
 _BUILD_MATCH_INDEX = catalog_mentions.load_match_index
 SAMPLE_PER_SOURCE = 2
+JOBS_SNAPSHOT = Path(__file__).resolve().parent / "fixtures" / "jobs-snapshot.json"
 
 
 def pytest_configure(config):
     config.addinivalue_line(
-        "markers", "full_aggregator_snapshot: load the whole committed aggregator jobs snapshot"
+        "markers", "full_aggregator_snapshot: load the whole aggregator jobs snapshot fixture"
     )
+
+
+def _full_snapshot(path=None) -> list[dict]:
+    records = _FULL_LOADER(JOBS_SNAPSHOT)
+    assert records, "the jobs snapshot fixture is missing or empty"
+    return records
 
 
 @lru_cache(maxsize=1)
 def _sample() -> tuple[dict, ...]:
     seen: dict[str, int] = {}
     sample = []
-    for record in _FULL_LOADER():
+    for record in _full_snapshot():
         key = str(record.get("sourceDataset"))
         if seen.get(key, 0) < SAMPLE_PER_SOURCE:
             seen[key] = seen.get(key, 0) + 1
@@ -53,6 +59,7 @@ def _sample() -> tuple[dict, ...]:
 @pytest.fixture(autouse=True)
 def _small_aggregator_snapshot(request, monkeypatch):
     if request.node.get_closest_marker("full_aggregator_snapshot"):
+        monkeypatch.setattr(first_party_pilot, "load_aggregator_records", _full_snapshot)
         return
     monkeypatch.setattr(
         first_party_pilot,

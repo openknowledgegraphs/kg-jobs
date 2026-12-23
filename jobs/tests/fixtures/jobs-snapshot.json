@@ -1,0 +1,503 @@
+[
+  {
+    "active": true,
+    "baseSalary": {
+      "currency": "USD",
+      "maxValue": 120000,
+      "minValue": 100000
+    },
+    "canonicalFingerprint": "8f15acd87346256c519967d30ef42ad4ced23524521c37794c61a9aa7d585f27",
+    "canonicalUrl": "https://example.test/adzuna/900001",
+    "catalogMentions": [],
+    "categories": [],
+    "classification": "qualified",
+    "description": "Build a knowledge graph for a made-up analytics team.",
+    "discoveredBy": [
+      "knowledge graph"
+    ],
+    "evidence": [
+      {
+        "concept_label": "Knowledge Graph",
+        "concept_scheme": "KG Skills and Technologies",
+        "concept_uri": "https://openknowledgegraphs.com/jobs/vocab/skill-knowledge-graph",
+        "matched_phrase": "Knowledge Graph",
+        "negated": false,
+        "source_field": "title",
+        "strength": "strong"
+      }
+    ],
+    "firstParty": false,
+    "firstSeenAt": "2026-08-01T06:00:00Z",
+    "hiringOrganization": "Example Analytics",
+    "id": "adzuna-900001",
+    "lastSeenAt": "2026-08-20T06:00:00Z",
+    "location": "Springfield",
+    "locationKeys": [
+      "springfield"
+    ],
+    "provider": "adzuna",
+    "reconciliationReason": "no reviewed first-party candidate",
+    "retrievedAt": "2026-08-20T06:00:00Z",
+    "salary": "USD 100,000–120,000",
+    "salaryProvenance": "source-reported",
+    "sourceAttributionUrl": "https://example.test/adzuna/",
+    "sourceDataset": "https://openknowledgegraphs.com/jobs/source/adzuna",
+    "sourceListedDate": "2026-08-01",
+    "sourceName": "Adzuna",
+    "sourceOccurrenceCount": 1,
+    "sourceOccurrences": [
+      {
+        "firstParty": false,
+        "location": "Springfield",
+        "provider": "adzuna",
+        "sourceDataset": "https://openknowledgegraphs.com/jobs/source/adzuna",
+        "sourceRecordId": "900001",
+        "sourceUrl": "https://example.test/adzuna/900001",
+        "workplaceMode": "unknown"
+      }
+    ],
+    "sourceRecordId": "900001",
+    "sourceUrl": "https://example.test/adzuna/900001",
+    "tags": [
+      "IT Jobs"
+    ],
+    "tenant": null,
+    "title": "Knowledge Graph Engineer",
+    "workplaceMode": "unknown"
+  },
+  {
+    "active": true,
+    "canonicalFingerprint": "b2ab6239fd671360bb2ebf188c67e7856aa18c52dc94894986a37f8336865cf5",
+    "canonicalUrl": "https://example.test/adzuna/900002",
+    "catalogMentions": [],
+    "categories": [],
+    "classification": "review",
+    "description": "Maintain a taxonomy for a made-up library.",
+    "discoveredBy": [
+      "knowledge graph"
+    ],
+    "evidence": [],
+    "firstParty": false,
+    "firstSeenAt": "2026-08-01T06:00:00Z",
+    "hiringOrganization": "Example Library",
+    "id": "adzuna-900002",
+    "lastSeenAt": "2026-08-20T06:00:00Z",
+    "location": "Shelbyville",
+    "locationKeys": [
+      "shelbyville"
+    ],
+    "provider": "adzuna",
+    "reconciliationReason": "no reviewed first-party candidate",
+    "retrievedAt": "2026-08-20T06:00:00Z",
+    "salaryProvenance": "unreported",
+    "sourceAttributionUrl": "https://example.test/adzuna/",
+    "sourceDataset": "https://openknowledgegraphs.com/jobs/source/adzuna",
+    "sourceListedDate": "2026-08-02",
+    "sourceName": "Adzuna",
+    "sourceOccurrenceCount": 1,
+    "sourceOccurrences": [
+      {
+        "firstParty": false,
+        "location": "Shelbyville",
+        "provider": "adzuna",
+        "sourceDataset": "https://openknowledgegraphs.com/jobs/source/adzuna",
+        "sourceRecordId": "900002",
+        "sourceUrl": "https://example.test/adzuna/900002",
+        "workplaceMode": "unknown"
+      }
+    ],
+    "sourceRecordId": "900002",
+    "sourceUrl": "https://example.test/adzuna/900002",
+    "tags": [
+      "Other Jobs"
+    ],
+    "tenant": null,
+    "title": "Metadata Specialist",
+    "workplaceMode": "unknown"
+  },
+  {
+    "active": true,
+    "canonicalFingerprint": "4d3a4f58f9ce61bfd68e25fc054e9832e8746ab6559ce7b96855a4337d04f2e2",
+    "canonicalUrl": "https://example.test/adzuna/900003",
+    "catalogMentions": [],
+    "categories": [],
+    "classification": "qualified",
+    "description": "Advise made-up customers on their knowledge graph.",
+    "discoveredBy": [
+      "knowledge graph"
+    ],
+    "evidence": [
+      {
+        "concept_label": "Knowledge Graph",
+        "concept_scheme": "KG Skills and Technologies",
+        "concept_uri": "https://openknowledgegraphs.com/jobs/vocab/skill-knowledge-graph",
+        "matched_phrase": "knowledge graph",
+        "negated": false,
+        "source_field": "description",
+        "strength": "strong"
+      }
+    ],
+    "firstParty": false,
+    "firstSeenAt": "2026-08-01T06:00:00Z",
+    "hiringOrganization": "Graphwise",
+    "id": "adzuna-900003",
+    "lastSeenAt": "2026-08-20T06:00:00Z",
+    "location": "Springfield",
+    "locationKeys": [
+      "springfield"
+    ],
+    "provider": "adzuna",
+    "reconciliationReason": "no reviewed first-party candidate",
+    "retrievedAt": "2026-08-20T06:00:00Z",
+    "salaryProvenance": "unreported",
+    "sourceAttributionUrl": "https://example.test/adzuna/",
+    "sourceDataset": "https://openknowledgegraphs.com/jobs/source/adzuna",
+    "sourceListedDate": "2026-08-03",
+    "sourceName": "Adzuna",
+    "sourceOccurrenceCount": 1,
+    "sourceOccurrences": [
+      {
+        "firstParty": false,
+        "location": "Springfield",
+        "provider": "adzuna",
+        "sourceDataset": "https://openknowledgegraphs.com/jobs/source/adzuna",
+        "sourceRecordId": "900003",
+        "sourceUrl": "https://example.test/adzuna/900003",
+        "workplaceMode": "unknown"
+      }
+    ],
+    "sourceRecordId": "900003",
+    "sourceUrl": "https://example.test/adzuna/900003",
+    "tags": [
+      "IT Jobs"
+    ],
+    "tenant": null,
+    "title": "Ontology Consultant",
+    "workplaceMode": "unknown"
+  },
+  {
+    "active": true,
+    "applicantLocationRequirements": [
+      "Canada"
+    ],
+    "canonicalFingerprint": "3fbc9e21d103501ec0990afbdaa3d75070bcde0280eba9cabc02db58d96b0d5b",
+    "canonicalUrl": "https://example.test/himalayas/900004",
+    "catalogMentions": [],
+    "categories": [],
+    "classification": "qualified",
+    "datePosted": "2026-08-04",
+    "description": "Model robots in a knowledge graph.",
+    "discoveredBy": [
+      "knowledge graph"
+    ],
+    "employmentType": "Full Time",
+    "evidence": [
+      {
+        "concept_label": "Knowledge Graph",
+        "concept_scheme": "KG Skills and Technologies",
+        "concept_uri": "https://openknowledgegraphs.com/jobs/vocab/skill-knowledge-graph",
+        "matched_phrase": "knowledge graph",
+        "negated": false,
+        "source_field": "description",
+        "strength": "strong"
+      }
+    ],
+    "firstParty": false,
+    "firstSeenAt": "2026-08-01T06:00:00Z",
+    "hiringOrganization": "Example Robotics",
+    "id": "himalayas-900004",
+    "lastSeenAt": "2026-08-20T06:00:00Z",
+    "location": "Remote",
+    "locationKeys": [],
+    "provider": "himalayas",
+    "reconciliationReason": "no reviewed first-party candidate",
+    "remote": true,
+    "retrievedAt": "2026-08-20T06:00:00Z",
+    "seniority": "Senior",
+    "sourceAttributionUrl": "https://example.test/himalayas/",
+    "sourceDataset": "https://openknowledgegraphs.com/jobs/source/himalayas",
+    "sourceName": "Himalayas",
+    "sourceOccurrenceCount": 1,
+    "sourceOccurrences": [
+      {
+        "firstParty": false,
+        "location": "Remote",
+        "provider": "himalayas",
+        "sourceDataset": "https://openknowledgegraphs.com/jobs/source/himalayas",
+        "sourceRecordId": "900004",
+        "sourceUrl": "https://example.test/himalayas/900004",
+        "workplaceMode": "remote"
+      }
+    ],
+    "sourceRecordId": "900004",
+    "sourceUrl": "https://example.test/himalayas/900004",
+    "tags": [
+      "Engineering"
+    ],
+    "tenant": null,
+    "title": "Remote Semantic Engineer",
+    "validThrough": "2026-10-04",
+    "workplaceMode": "remote"
+  },
+  {
+    "active": true,
+    "canonicalFingerprint": "12a49df0cd4905fc8b56d73ecdbe2dc8ea28bc7a283576e1f2f202d61a53b243",
+    "canonicalUrl": "https://example.test/jobicy/900005",
+    "catalogMentions": [],
+    "categories": [],
+    "classification": "qualified",
+    "datePosted": "2026-08-05",
+    "description": "Design a knowledge graph of made-up clinics.",
+    "discoveredBy": [
+      "knowledge graph"
+    ],
+    "employmentType": "Full Time",
+    "evidence": [
+      {
+        "concept_label": "Knowledge Graph",
+        "concept_scheme": "KG Skills and Technologies",
+        "concept_uri": "https://openknowledgegraphs.com/jobs/vocab/skill-knowledge-graph",
+        "matched_phrase": "knowledge graph",
+        "negated": false,
+        "source_field": "description",
+        "strength": "strong"
+      }
+    ],
+    "firstParty": false,
+    "firstSeenAt": "2026-08-01T06:00:00Z",
+    "hiringOrganization": "Example Health",
+    "id": "jobicy-900005",
+    "lastSeenAt": "2026-08-20T06:00:00Z",
+    "location": "Remote",
+    "locationKeys": [],
+    "provider": "jobicy",
+    "reconciliationReason": "no reviewed first-party candidate",
+    "remote": true,
+    "retrievedAt": "2026-08-20T06:00:00Z",
+    "sourceAttributionUrl": "https://example.test/jobicy/",
+    "sourceDataset": "https://openknowledgegraphs.com/jobs/source/jobicy",
+    "sourceName": "Jobicy",
+    "sourceOccurrenceCount": 1,
+    "sourceOccurrences": [
+      {
+        "firstParty": false,
+        "location": "Remote",
+        "provider": "jobicy",
+        "sourceDataset": "https://openknowledgegraphs.com/jobs/source/jobicy",
+        "sourceRecordId": "900005",
+        "sourceUrl": "https://example.test/jobicy/900005",
+        "workplaceMode": "remote"
+      }
+    ],
+    "sourceRecordId": "900005",
+    "sourceUrl": "https://example.test/jobicy/900005",
+    "tags": [
+      "Data"
+    ],
+    "tenant": null,
+    "title": "Data Modeler",
+    "workplaceMode": "remote"
+  },
+  {
+    "active": true,
+    "canonicalFingerprint": "35136d09ea0112947889d5df4b1ac5d414fed4e22068d49776b8df66672c5c08",
+    "canonicalUrl": "https://example.test/jooble/900006",
+    "catalogMentions": [],
+    "categories": [],
+    "classification": "qualified",
+    "description": "Publish a museum collection as a knowledge graph.",
+    "discoveredBy": [
+      "knowledge graph"
+    ],
+    "evidence": [
+      {
+        "concept_label": "Knowledge Graph",
+        "concept_scheme": "KG Skills and Technologies",
+        "concept_uri": "https://openknowledgegraphs.com/jobs/vocab/skill-knowledge-graph",
+        "matched_phrase": "knowledge graph",
+        "negated": false,
+        "source_field": "description",
+        "strength": "strong"
+      }
+    ],
+    "firstParty": false,
+    "firstSeenAt": "2026-08-01T06:00:00Z",
+    "hiringOrganization": "Example Museum",
+    "id": "jooble-900006",
+    "lastSeenAt": "2026-08-20T06:00:00Z",
+    "location": "Ogdenville",
+    "locationKeys": [
+      "ogdenville"
+    ],
+    "provider": "jooble",
+    "reconciliationReason": "no reviewed first-party candidate",
+    "retrievedAt": "2026-08-20T06:00:00Z",
+    "sourceAttributionUrl": "https://example.test/jooble/",
+    "sourceDataset": "https://openknowledgegraphs.com/jobs/source/jooble",
+    "sourceName": "Jooble",
+    "sourceOccurrenceCount": 1,
+    "sourceOccurrences": [
+      {
+        "firstParty": false,
+        "location": "Ogdenville",
+        "provider": "jooble",
+        "sourceDataset": "https://openknowledgegraphs.com/jobs/source/jooble",
+        "sourceRecordId": "900006",
+        "sourceUrl": "https://example.test/jooble/900006",
+        "workplaceMode": "unknown"
+      }
+    ],
+    "sourceRecordId": "900006",
+    "sourceUpdatedDate": "2026-08-06",
+    "sourceUrl": "https://example.test/jooble/900006",
+    "tenant": null,
+    "title": "Linked Data Developer",
+    "workplaceMode": "unknown"
+  },
+  {
+    "active": true,
+    "attributionText": "Neo4j Careers",
+    "attributionUrl": "https://example.test/first-party-neo4j/",
+    "canonicalFingerprint": "5953775f75ba062f9798bf2f24a0de78fa73632eb6c68b58e5d96d3a878e26a0",
+    "canonicalUrl": "https://example.test/first-party-neo4j/900007",
+    "catalogMentions": [],
+    "categories": [],
+    "classification": "qualified",
+    "datePosted": "2026-08-01",
+    "description": "Maintain a made-up knowledge graph.",
+    "discoveredBy": [
+      "first-party-neo4j"
+    ],
+    "employmentType": "Full-time",
+    "evidence": [
+      {
+        "concept_label": "Knowledge Graph",
+        "concept_scheme": "KG Skills and Technologies",
+        "concept_uri": "https://openknowledgegraphs.com/jobs/vocab/skill-knowledge-graph",
+        "matched_phrase": "knowledge graph",
+        "negated": false,
+        "source_field": "description",
+        "strength": "strong"
+      }
+    ],
+    "firstParty": true,
+    "firstSeenAt": "2026-08-01T06:00:00Z",
+    "hiringOrganization": "Neo4j",
+    "id": "firstparty:first-party-neo4j:900007",
+    "lastSeenAt": "2026-08-20T06:00:00Z",
+    "location": "London",
+    "locationKeys": [
+      "london"
+    ],
+    "organizationIri": "https://openknowledgegraphs.com/organization/neo4j/",
+    "provider": "greenhouse",
+    "qualificationAudit": {
+      "baseClassification": "qualified",
+      "contextualConcepts": [],
+      "excludedTitleTerm": null,
+      "placeholderTitleTerm": null,
+      "reason": "job-specific text contains an unnegated strong vocabulary concept",
+      "roleFamily": "Technical",
+      "route": "strong-vocabulary",
+      "strippedBoilerplate": []
+    },
+    "qualifications": null,
+    "requisitionId": "MADE-UP-900007",
+    "responsibilities": null,
+    "retrievedAt": "2026-08-20T06:00:00Z",
+    "sourceAttributionUrl": "https://example.test/first-party-neo4j/",
+    "sourceDataset": "https://openknowledgegraphs.com/jobs/source/first-party-neo4j",
+    "sourceName": "Neo4j Careers",
+    "sourceOccurrenceCount": 1,
+    "sourceOccurrences": [
+      {
+        "firstParty": true,
+        "location": "London",
+        "provider": "greenhouse",
+        "sourceDataset": "https://openknowledgegraphs.com/jobs/source/first-party-neo4j",
+        "sourceRecordId": "900007",
+        "sourceUrl": "https://example.test/first-party-neo4j/900007",
+        "workplaceMode": "unknown"
+      }
+    ],
+    "sourceRecordId": "900007",
+    "sourceUrl": "https://example.test/first-party-neo4j/900007",
+    "tenant": "neo4j",
+    "title": "Retired Graph Engineer",
+    "validThrough": null,
+    "workplaceMode": "unknown"
+  },
+  {
+    "active": true,
+    "attributionText": "Careers at Graphwise",
+    "attributionUrl": "https://example.test/first-party-graphwise/",
+    "canonicalFingerprint": "767b56d8a04c5568afac20d4fdd0970a69dab6282a7c4b02bffe089d99e6f1af",
+    "canonicalUrl": "https://example.test/first-party-graphwise/900008",
+    "catalogMentions": [],
+    "categories": [],
+    "classification": "qualified",
+    "datePosted": "2026-08-01",
+    "description": "Extend a made-up knowledge graph.",
+    "discoveredBy": [
+      "first-party-graphwise"
+    ],
+    "employmentType": "Full-time",
+    "evidence": [
+      {
+        "concept_label": "Knowledge Graph",
+        "concept_scheme": "KG Skills and Technologies",
+        "concept_uri": "https://openknowledgegraphs.com/jobs/vocab/skill-knowledge-graph",
+        "matched_phrase": "knowledge graph",
+        "negated": false,
+        "source_field": "description",
+        "strength": "strong"
+      }
+    ],
+    "firstParty": true,
+    "firstSeenAt": "2026-08-01T06:00:00Z",
+    "hiringOrganization": "Graphwise",
+    "id": "firstparty:first-party-graphwise:900008",
+    "lastSeenAt": "2026-08-20T06:00:00Z",
+    "location": "Sofia",
+    "locationKeys": [
+      "sofia"
+    ],
+    "organizationIri": "https://openknowledgegraphs.com/organization/graphwise/",
+    "provider": "same-site",
+    "qualificationAudit": {
+      "baseClassification": "qualified",
+      "contextualConcepts": [],
+      "excludedTitleTerm": null,
+      "placeholderTitleTerm": null,
+      "reason": "job-specific text contains an unnegated strong vocabulary concept",
+      "roleFamily": "Technical",
+      "route": "strong-vocabulary",
+      "strippedBoilerplate": []
+    },
+    "qualifications": null,
+    "requisitionId": "MADE-UP-900008",
+    "responsibilities": null,
+    "retrievedAt": "2026-08-20T06:00:00Z",
+    "sourceAttributionUrl": "https://example.test/first-party-graphwise/",
+    "sourceDataset": "https://openknowledgegraphs.com/jobs/source/first-party-graphwise",
+    "sourceName": "Careers at Graphwise",
+    "sourceOccurrenceCount": 1,
+    "sourceOccurrences": [
+      {
+        "firstParty": true,
+        "location": "Sofia",
+        "provider": "same-site",
+        "sourceDataset": "https://openknowledgegraphs.com/jobs/source/first-party-graphwise",
+        "sourceRecordId": "900008",
+        "sourceUrl": "https://example.test/first-party-graphwise/900008",
+        "workplaceMode": "unknown"
+      }
+    ],
+    "sourceRecordId": "900008",
+    "sourceUrl": "https://example.test/first-party-graphwise/900008",
+    "tenant": "graphwise.ai",
+    "title": "Retained Semantic Engineer",
+    "validThrough": null,
+    "workplaceMode": "unknown"
+  }
+]

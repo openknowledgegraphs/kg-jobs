@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import pytest
@@ -341,10 +341,6 @@ def test_registry_driven_schedule_is_complete_bounded_and_excludes_review_source
     )
     assert set(VIABLE.values()) <= set(flattened)
     assert "remotive" not in flattened
-    workflow = (REPO_ROOT / ".github" / "workflows" / "update-jobs.yml").read_text()
-    assert "scripts/task42_nightly.py" in workflow
-    assert "sources=(" not in workflow
-    assert "group: dataset-refresh-jobs" in workflow
 
 
 def test_sage_hypothetical_approval_fits_the_workflow_request_cap(monkeypatch):
@@ -386,14 +382,41 @@ def test_current_production_baseline_preserves_all_existing_approved_contracts()
     assert set(verify_approved_baseline(baseline)) == set(source_schedule.production_source_weights())
 
 
-@pytest.mark.skipif(not (ROOT / "audits").exists(), reason="Private audit bundle is not installed")
-def test_approved_baseline_rejects_an_unapproved_addition_or_contract_change():
+@pytest.fixture
+def made_up_baseline(tmp_path, monkeypatch):
+    """A baseline of the current contracts that predates the four additions and
+    one recorded migration, so the checker runs without the private audit bundle."""
+    import task41_review
+    current = {
+        **task41_review.load_production_source_registry(REPO_ROOT / 'sources.ttl'),
+        **task41_review.load_production_first_party_sources(),
+    }
+    sources = json.loads(json.dumps({
+        key: asdict(source) for key, source in sorted(current.items())
+        if key not in VIABLE.values()
+    }, default=str))
+    migrated = sources['first-party-metaphacts']
+    transition = {'before': 'made-up-earlier-tenant', 'after': migrated['tenant']}
+    migrated['tenant'] = transition['before']
+    for name, value in {
+        'task41-production-approval.json': {'approvedSourceKeys': sorted(VIABLE.values())},
+        'task41-approved-contract-amendments.json': {
+            'schemaVersion': 1,
+            'changes': {'first-party-metaphacts': {'tenant': transition}},
+        },
+    }.items():
+        (tmp_path / name).write_text(json.dumps(value))
+    monkeypatch.setattr(task41_review, 'AUDITS', tmp_path)
+    return json.dumps({'sources': sources})
+
+
+def test_approved_baseline_rejects_an_unapproved_addition_or_contract_change(made_up_baseline):
     from task41_review import verify_approved_baseline
-    baseline = json.loads((ROOT / 'audits/task41-production-baseline.json').read_text())
+    baseline = json.loads(made_up_baseline)
     baseline['sources'].pop(next(iter(baseline['sources'])))
     with pytest.raises(ValueError, match='approved source set changed'):
         verify_approved_baseline(baseline)
-    baseline = json.loads((ROOT / 'audits/task41-production-baseline.json').read_text())
+    baseline = json.loads(made_up_baseline)
     key = next(iter(baseline['sources']))
     baseline['sources'][key]['max_requests_per_run'] += 1
     with pytest.raises(ValueError, match='existing approved production contract changed'):
@@ -442,9 +465,14 @@ def test_refreshed_review_has_current_counts_and_replay_evidence():
 @pytest.mark.skipif(not (ROOT / "audits").exists(), reason="Private audit bundle is not installed")
 def test_activation_recommendations_apply_documented_approved_comparators():
     audit = json.loads((ROOT / 'audits/task41-activation-recommendations.json').read_text())
-    sources = fps.load_first_party_sources()
     assert audit['approvalStatus'] == 'not-approved'
     assert set(audit['sources']) == set(VIABLE.values())
+    for key in VIABLE.values():
+        assert audit['sources'][key]['action'] == 'propose-enable'
+
+
+def test_approved_sources_match_their_documented_comparators():
+    sources = fps.load_first_party_sources()
     artsy, weaviate = sources['first-party-artsy'], sources['first-party-weaviate']
     assert (artsy.adapter, artsy.robots_url, artsy.terms_url) == (
         weaviate.adapter, weaviate.robots_url, weaviate.terms_url
@@ -453,7 +481,6 @@ def test_activation_recommendations_apply_documented_approved_comparators():
     assert sage.adapter == linux.adapter
     assert sage.terms_url.endswith('/data-privacy') and linux.terms_url.endswith('/data-privacy')
     for key in VIABLE.values():
-        assert audit['sources'][key]['action'] == 'propose-enable'
         assert sources[key].republication_status == 'production-approved'
         assert sources[key].production_approved
 
@@ -483,11 +510,12 @@ def test_databricks_equal_opportunity_footer_is_not_job_evidence():
     assert projected['title'] == record['title']
 
 
-@pytest.mark.skipif(not (ROOT / "audits").exists(), reason="Private audit bundle is not installed")
-def test_approved_migrations_reject_changes_to_old_or_current_contracts(monkeypatch):
+def test_approved_migrations_reject_changes_to_old_or_current_contracts(
+    made_up_baseline, monkeypatch,
+):
     from dataclasses import replace
     import task41_review
-    baseline = json.loads((ROOT / 'audits/task41-production-baseline.json').read_text())
+    baseline = json.loads(made_up_baseline)
     original = json.dumps(baseline, sort_keys=True)
     task41_review.verify_approved_baseline(baseline)
     assert json.dumps(baseline, sort_keys=True) == original

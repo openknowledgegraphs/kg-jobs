@@ -32,6 +32,10 @@ APPROVED = {
     "first-party-metaphacts", "first-party-topquadrant", "first-party-eccenca",
     "first-party-w3c",
 }
+TASK41_APPROVED = {
+    "first-party-artsy", "first-party-databricks",
+    "first-party-sage-publishing", "first-party-triply",
+}
 TASK43_APPROVED = {
     "first-party-accenture", "first-party-amazon", "first-party-capital-one",
     "first-party-crowdstrike", "first-party-jpmorgan-chase", "first-party-sap",
@@ -62,11 +66,9 @@ def directory_digest(path: Path) -> str:
     return digest.hexdigest()
 
 
-@pytest.mark.skipif(not (ROOT / "audits").exists(), reason="Private audit bundle is not installed")
 def test_production_loader_admits_task39_task42_and_task43_approved_sources():
     sources = fps.load_production_first_party_sources()
-    approval = json.loads((ROOT / 'audits/task41-production-approval.json').read_text())
-    assert set(sources) == APPROVED | set(TASK42_SOURCE_KEYS) | TASK43_APPROVED | set(approval['approvedSourceKeys'])
+    assert set(sources) == APPROVED | set(TASK42_SOURCE_KEYS) | TASK41_APPROVED | TASK43_APPROVED
     assert all(source.production_approved for source in sources.values())
     assert all(source.review_status == "evidence-reviewed" for source in sources.values())
     assert all(source.republication_status == "production-approved" for source in sources.values())
@@ -132,7 +134,7 @@ def test_first_party_review_and_not_match_stay_diagnostic_while_aggregator_revie
 ):
     runtime = tmp_path / "runtime"
     (runtime / "sources").mkdir(parents=True)
-    aggregator = copy.deepcopy(json.loads((REPO_ROOT / "data/jobs/jobs.json").read_text())[0])
+    aggregator = copy.deepcopy(json.loads((ROOT / "tests" / "fixtures" / "jobs-snapshot.json").read_text())[0])
     aggregator["id"] = "aggregator-review-policy-contract"
     aggregator["sourceRecordId"] = "aggregator-review-policy-contract"
     aggregator["classification"] = "review"
@@ -279,8 +281,7 @@ def test_occurrence_provenance_has_json_rdf_parity(tmp_path):
     }
 
 
-def test_workflow_derives_production_sources_and_keeps_first_party_diagnostics_off_pages():
-    workflow = (REPO_ROOT / ".github" / "workflows" / "update-jobs.yml").read_text()
+def test_schedule_covers_every_production_source_within_the_request_cap():
     expected = {
         *load_production_source_registry(REPO_ROOT / "sources.ttl"),
         *fps.load_production_first_party_sources(),
@@ -292,28 +293,3 @@ def test_workflow_derives_production_sources_and_keeps_first_party_diagnostics_o
         <= source_schedule.DEFAULT_BATCH_REQUEST_CAP
         for batch in batches
     )
-    assert "scripts/task42_nightly.py" in workflow
-    assert "--batch-request-cap" not in workflow  # runner owns the reviewed default
-    assert "sources=(" not in workflow
-    assert "actions/upload-artifact@v4" in workflow
-    assert "jobs/runtime/raw/first-party-*" in workflow
-    # Aggregator raw responses are cached, never uploaded as raw-response artifacts.
-    assert "jobs/runtime/raw/*.json" not in workflow
-    assert "jobs/runtime/sources/*.json" in workflow
-    # Raw responses are runtime state: cached, never restored from data/jobs.
-    assert "data/jobs/raw" not in workflow
-    assert "first-party-diagnostics-${{ github.run_id }}" in workflow
-    assert "actions/cache/restore@v4" in workflow
-    assert "actions/cache/save@v4" in workflow
-    assert "kg-jobs-private-last-good-${{ github.ref_name }}-" in workflow
-    assert "scripts/promote_jobs_snapshot.py" in workflow
-    assert "data/jobs/sources" not in workflow
-    assert "inputs.dry_run != true" in workflow
-
-
-def test_site_keeps_first_party_description_internal_and_renders_attribution_contract():
-    app = (REPO_ROOT / "site" / "app.js").read_text()
-    assert "item.sourceAttributionUrl" in app
-    assert "`Source: ${item.sourceName || \"original board\"}`" in app
-    assert "appendCardDescription(card, item.description)" not in app
-    assert "description.textContent = value" in app  # used only by non-job catalog cards

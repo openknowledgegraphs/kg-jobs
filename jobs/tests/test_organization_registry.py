@@ -42,12 +42,16 @@ def test_root_registry_defines_exactly_six_kind_and_nine_role_classes():
         assert list(graph.objects(subject, RDFS.label))
 
 
-@pytest.mark.skipif(not (ROOT / "audits").exists(), reason="Private audit bundle is not installed")
-def test_registry_contains_153_accepted_organizations_and_rejections_are_audit_only():
+def test_registry_contains_153_accepted_organizations():
     graph = registry_graph()
     subjects = set(graph.subjects(RDF.type, OKG.Organization))
     assert len(subjects) == 153
     assert all(str(subject).startswith(ORG_BASE) for subject in subjects)
+
+
+@pytest.mark.skipif(not (ROOT / "audits").exists(), reason="Private audit bundle is not installed")
+def test_registry_rejections_are_audit_only():
+    subjects = set(registry_graph().subjects(RDF.type, OKG.Organization))
     audit = json.loads((ROOT / "audits" / "organization-registry-audit.json").read_text())
     assert audit["counts"]["accepted"] == 139
     assert audit["counts"]["rejected"] == 3

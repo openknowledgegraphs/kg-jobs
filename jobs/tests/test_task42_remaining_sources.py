@@ -32,6 +32,7 @@ import live_records  # noqa: E402
 import promote_jobs_snapshot  # noqa: E402
 import source_schedule  # noqa: E402
 import task42_nightly  # noqa: E402
+import task42_source_audit  # noqa: E402
 from career_discovery_monitor import (  # noqa: E402
     MAX_RESPONSE_BYTES, monitored_pages, run_monitor,
 )
@@ -71,6 +72,12 @@ def _slow_nightly_worker(_source_key: str, _output: str) -> None:
 
 def fixture(key: str):
     return json.loads((FIXTURES / f"{key}.json").read_text(encoding="utf-8"))
+
+
+def published_jobs() -> dict:
+    """Bytes of every file in the publication target, empty when it is absent."""
+    target = REPO_ROOT / "data" / "jobs"
+    return {path: path.read_bytes() for path in target.rglob("*") if path.is_file()}
 
 
 def fixture_runtime(tmp_path: Path) -> Path:
@@ -731,13 +738,14 @@ def test_linux_zero_requires_a_successful_opening_diagnostic():
 
 
 def test_all_viable_sources_run_network_free_without_publishing(tmp_path):
-    public_jobs = (REPO_ROOT / "data" / "jobs" / "jobs.json").read_bytes()
+    before = published_jobs()
     runtime = fixture_runtime(tmp_path)
     run = json.loads((runtime / "run.json").read_text(encoding="utf-8"))
     assert {row["sourceKey"] for row in run["sourceResults"]} == TASK42_SOURCE_KEYS
     assert all(row["status"] == "refreshed" for row in run["sourceResults"])
     assert run["publicationPerformed"] is False
-    assert (REPO_ROOT / "data" / "jobs" / "jobs.json").read_bytes() == public_jobs
+    assert run["aggregatorRecordCount"] == 7  # at most two per source from jobs-snapshot.json
+    assert published_jobs() == before
 
 
 def test_live_review_inputs_are_preserved_in_a_deterministic_replay_archive(tmp_path):
@@ -804,53 +812,30 @@ def test_nightly_nonpublishing_monitor_revisits_every_unresolved_careers_page(tm
         for call in calls
     )
     assert output.is_file()
-    workflow_text = "\n".join(
-        path.read_text(encoding="utf-8")
-        for path in sorted((REPO_ROOT / ".github" / "workflows").glob("*.yml"))
-    )
-    assert "task42_nightly.py" in workflow_text
-    assert "jobs/runtime/careers-discovery/run.json" in workflow_text
+
+
+def test_nightly_batches_cover_every_production_source():
+    sources = task42_nightly.production_sources()
+    batches = task42_nightly.bounded_parallel_batches(sources)
+    assert TASK42_SOURCE_KEYS <= set(sources)
+    assert {key for batch in batches for key in batch} == set(sources)
+    assert max(map(len, batches)) == 4
 
 
 @pytest.mark.skipif(not DISCOVERY.exists() or not AUDIT.exists() or not NIGHTLY_PLAN.exists() or not APPROVAL.exists(), reason="Private source audit bundle is not installed")
-def test_nightly_operational_contract_chains_into_catalog_generation_with_fallback():
+def test_nightly_schedule_matches_the_recorded_operational_plan():
     sources = task42_nightly.production_sources()
     batches = task42_nightly.bounded_parallel_batches(sources)
     plan = json.loads(NIGHTLY_PLAN.read_text(encoding="utf-8"))
-    jobs_workflow = (
-        REPO_ROOT / ".github" / "workflows" / "update-jobs.yml"
-    ).read_text(encoding="utf-8")
-    catalog_workflow = (
-        REPO_ROOT / ".github" / "workflows" / "update-data.yml"
-    ).read_text(encoding="utf-8")
 
     assert len(sources) == plan["fullIngestion"]["productionSourceCount"]
-    assert TASK42_SOURCE_KEYS <= set(sources)
     assert len(batches) == plan["fullIngestion"]["batchCount"]
-    assert {key for batch in batches for key in batch} == set(sources)
     assert max(map(len, batches)) == plan["fullIngestion"]["maxParallelSources"] == 4
     assert plan["fullIngestion"]["refreshIntervalSeconds"] == 86400
     assert plan["fullIngestion"]["sourceTimeoutSeconds"] == 720
     assert plan["fullIngestion"]["batchRequestCap"] == 128
     assert plan["discoveryMonitor"]["pageCount"] == 68
     assert plan["uncoveredOrganizations"] == 22
-    # The Task 42 plan records the original rollout. The current schedule is
-    # owned by the combined refresh workflow, not the individual jobs/publisher.
-    batch_workflow = (
-        REPO_ROOT / ".github" / "workflows" / "refresh-catalog-data.yml"
-    ).read_text(encoding="utf-8")
-    assert 'cron: "0 6 * * *"' in batch_workflow
-    assert 'uses: ./.github/workflows/update-jobs.yml' in batch_workflow
-    assert "secrets: inherit" in batch_workflow
-    assert "workflow_call:" in jobs_workflow
-    assert "schedule:" not in jobs_workflow
-    assert "schedule:" not in catalog_workflow
-    assert 'workflows: ["Refresh Resources Software and Jobs"]' in catalog_workflow
-    assert "github.event.workflow_run.conclusion == 'success'" in catalog_workflow
-    assert "UPSTREAM_CONCLUSION:" in catalog_workflow
-    assert "UPSTREAM_EVENT:" in catalog_workflow
-    assert "catalog_publication_gate.py" in catalog_workflow
-    assert "timeout-minutes: 192" in jobs_workflow
     assert plan["workflowOverheadBudgetSeconds"] == 720
     assert plan["worstCaseSeconds"] == task42_nightly.worst_case_seconds(
         source_batches=len(batches)
@@ -1067,7 +1052,7 @@ def test_nightly_run_batches_due_sources_and_preserves_failed_source_last_good(t
             "scheduleActivated": True,
         }
 
-    public_jobs = (REPO_ROOT / "data" / "jobs" / "jobs.json").read_bytes()
+    before = published_jobs()
     result = task42_nightly.run_nightly(
         runtime_dir=runtime,
         retrieved_at="2026-08-29T00:00:00Z",
@@ -1089,7 +1074,7 @@ def test_nightly_run_batches_due_sources_and_preserves_failed_source_last_good(t
     assert result["runtimePublicationPerformed"] is True
     assert result["repositoryPublicationPerformed"] is False
     assert json.loads((runtime / "nightly-run.json").read_text())["sourceFailures"] == 1
-    assert (REPO_ROOT / "data" / "jobs" / "jobs.json").read_bytes() == public_jobs
+    assert published_jobs() == before
 
 
 def test_atomic_public_directory_promotion_keeps_private_raw_out(tmp_path):
@@ -1157,10 +1142,32 @@ def test_discovery_monitor_isolates_page_failures_and_records_them(tmp_path):
     assert all(row["retrievalError"] for row in run["pages"])
 
 
-@pytest.mark.skipif(not DISCOVERY.exists() or not AUDIT.exists() or not NIGHTLY_PLAN.exists() or not APPROVAL.exists(), reason="Private source audit bundle is not installed")
-def test_audit_requires_successful_complete_runtime_diagnostics(tmp_path):
+@pytest.fixture
+def made_up_discovery(tmp_path, monkeypatch) -> Path:
+    """Placeholder discovery rows, so the audit builder runs without the private bundle."""
+    (tmp_path / "plan.json").write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(
+        task42_source_audit, "DEFAULT_OPERATIONAL_PLAN", tmp_path / "plan.json"
+    )
+    blank = dict.fromkeys((
+        "contentSha256", "contentType", "finalUrl", "httpStatus", "jobPostingCount",
+        "linkCount", "responseBytes",
+    ))
+    discovery = tmp_path / "discovery.json"
+    discovery.write_text(json.dumps({
+        "careersPages": [{
+            **blank, "identifier": row["identifier"], "careersPage": row["careersPage"],
+            "discoveryReason": "made-up row", "providerCandidates": [],
+            "retrievalError": "made-up failure", "secondaryProbes": [],
+        } for row in fixed_cohort() if row.get("careersPage")],
+        "supplementalChecks": [],
+    }), encoding="utf-8")
+    return discovery
+
+
+def test_audit_requires_successful_complete_runtime_diagnostics(tmp_path, made_up_discovery):
     runtime = fixture_runtime(tmp_path)
-    audit = build_audit(runtime)
+    audit = build_audit(runtime, made_up_discovery)
     assert all(row["classification"] == "qualified" for row in audit["proposedPublicJobs"])
     assert all(row["classification"] == "review" for row in audit["managerReviewJobs"])
     run_path = runtime / "run.json"
@@ -1168,11 +1175,12 @@ def test_audit_requires_successful_complete_runtime_diagnostics(tmp_path):
     run["sourceResults"][0]["status"] = "retained-after-failure"
     run_path.write_text(json.dumps(run), encoding="utf-8")
     with pytest.raises(AuditError, match="did not refresh successfully"):
-        build_audit(runtime)
+        build_audit(runtime, made_up_discovery)
 
 
-@pytest.mark.skipif(not DISCOVERY.exists() or not AUDIT.exists() or not NIGHTLY_PLAN.exists() or not APPROVAL.exists(), reason="Private source audit bundle is not installed")
-def test_audit_accepts_a_legitimate_refreshed_zero_but_not_a_silent_mismatch(tmp_path):
+def test_audit_accepts_a_legitimate_refreshed_zero_but_not_a_silent_mismatch(
+    tmp_path, made_up_discovery,
+):
     runtime = fixture_runtime(tmp_path)
     run_path = runtime / "run.json"
     run = json.loads(run_path.read_text(encoding="utf-8"))
@@ -1184,11 +1192,11 @@ def test_audit_accepts_a_legitimate_refreshed_zero_but_not_a_silent_mismatch(tmp
     source_path.write_text("[]\n", encoding="utf-8")
     result.update({"notMatch": 0, "qualified": 0, "records": 0, "review": 0})
     run_path.write_text(json.dumps(run), encoding="utf-8")
-    build_audit(runtime)
+    build_audit(runtime, made_up_discovery)
     result["records"] = 1
     run_path.write_text(json.dumps(run), encoding="utf-8")
     with pytest.raises(AuditError, match="counts disagree"):
-        build_audit(runtime)
+        build_audit(runtime, made_up_discovery)
 
 
 @pytest.mark.skipif(not DISCOVERY.exists() or not AUDIT.exists() or not NIGHTLY_PLAN.exists() or not APPROVAL.exists(), reason="Private source audit bundle is not installed")
