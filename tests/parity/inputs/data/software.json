@@ -1,0 +1,59 @@
+{
+ "generatedAt": "2026-12-23T06:23:16Z",
+ "items": [
+  {
+   "aliases": [],
+   "title": "TQ Data Foundation",
+   "wikidataId": "https://www.wikidata.org/wiki/Q140443441"
+  },
+  {
+   "aliases": [
+    "data.world Data Catalog",
+    "data.world platform"
+   ],
+   "title": "data.world Data Catalog Platform",
+   "wikidataId": "https://www.wikidata.org/wiki/Q141112432"
+  },
+  {
+   "aliases": [],
+   "title": "Neo4j",
+   "wikidataId": "https://www.wikidata.org/wiki/Q1628290"
+  },
+  {
+   "aliases": [],
+   "title": "Apache Jena",
+   "wikidataId": "https://www.wikidata.org/wiki/Q1686799"
+  },
+  {
+   "aliases": [
+    "Protege"
+   ],
+   "title": "Protégé",
+   "wikidataId": "https://www.wikidata.org/wiki/Q2066865"
+  },
+  {
+   "aliases": [],
+   "title": "PoolParty Semantic Suite",
+   "wikidataId": "https://www.wikidata.org/wiki/Q28136436"
+  },
+  {
+   "aliases": [],
+   "title": "AllegroGraph",
+   "wikidataId": "https://www.wikidata.org/wiki/Q4731408"
+  },
+  {
+   "aliases": [
+    "AWS Neptune"
+   ],
+   "title": "Amazon Neptune",
+   "wikidataId": "https://www.wikidata.org/wiki/Q48843359"
+  },
+  {
+   "aliases": [
+    "rdflib"
+   ],
+   "title": "RDFLib",
+   "wikidataId": "https://www.wikidata.org/wiki/Q7276224"
+  }
+ ]
+}

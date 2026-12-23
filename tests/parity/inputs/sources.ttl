@@ -1,0 +1,1458 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix kgjobs: <https://openknowledgegraphs.com/jobs/ontology#> .
+@prefix kgjs: <https://openknowledgegraphs.com/jobs/source/> .
+@prefix kgjv: <https://openknowledgegraphs.com/jobs/vocab/> .
+@prefix okg: <https://openknowledgegraphs.com/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kgjs:adzuna a dcat:Dataset ;
+    dcterms:description "Keyed job-search aggregator API (free tier: 25 requests/minute, 250/day, 1,000/week, 2,500/month). Registered against Adzuna's \"us\" country endpoint only. Authenticates via app_id/app_key query parameters issued instantly on signup at https://developer.adzuna.com/ -- real per-account credentials, never stored in this registry -- scripts/live_sources.py reads them from the ADZUNA_APP_ID / ADZUNA_APP_KEY environment variables at request time. Adzuna's terms of service require every page displaying its listings to show a \"Jobs by Adzuna\" attribution (min 116x23px) linked to adzuna.co.uk, unconditionally -- not only when the canonical listing URL points off-host, unlike Arbeitnow's attribution rule."@en ;
+    dcterms:identifier "adzuna" ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Adzuna" ] ;
+    dcterms:title "Adzuna Job Search API"@en ;
+    dcat:distribution kgjs:adzuna-api-distribution ;
+    dcat:landingPage <https://developer.adzuna.com/> ;
+    kgjobs:adapter "adzuna" ;
+    kgjobs:allowedHost "api.adzuna.com" ;
+    kgjobs:attributionText "Adzuna" ;
+    kgjobs:attributionURL <https://www.adzuna.co.uk/> ;
+    kgjobs:maxRecordsPerRun 200 ;
+    kgjobs:maxRequestsPerRun 4 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 21600.0 ;
+    kgjobs:networkFree false ;
+    kgjobs:productionEnabled true ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:retrievalMode "keyword-search-api" ;
+    kgjobs:searchEnabled true ;
+    kgjobs:sourceQuery kgjs:adzuna-query-knowledge-graph,
+        kgjs:adzuna-query-ontology,
+        kgjs:adzuna-query-semantic-web,
+        kgjs:adzuna-query-sparql ;
+    kgjobs:termsURL <https://developer.adzuna.com/docs/terms_of_service> .
+
+kgjs:arbeitnow a dcat:Dataset ;
+    dcterms:description "Public job-board feed used by production KG Jobs ingestion. Original Arbeitnow listing links and visible attribution are retained."@en ;
+    dcterms:identifier "arbeitnow" ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Arbeitnow" ] ;
+    dcterms:title "Arbeitnow Job Board API"@en ;
+    dcat:distribution kgjs:arbeitnow-api-distribution ;
+    dcat:landingPage <https://www.arbeitnow.com/blog/job-board-api> ;
+    kgjobs:adapter "arbeitnow" ;
+    kgjobs:allowedHost "www.arbeitnow.com" ;
+    kgjobs:attributionText "Arbeitnow" ;
+    kgjobs:attributionURL <https://www.arbeitnow.com/> ;
+    kgjobs:maxRecordsPerRun 300 ;
+    kgjobs:maxRequestsPerRun 3 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 3600.0 ;
+    kgjobs:networkFree false ;
+    kgjobs:productionEnabled true ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:retrievalMode "paginated-feed-api" ;
+    kgjobs:searchEnabled true ;
+    kgjobs:sourceQuery kgjs:arbeitnow-query-all-active ;
+    kgjobs:termsURL <https://www.arbeitnow.com/terms> .
+
+kgjs:first-party-accenture a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://community.workday.com/> ;
+    dcterms:identifier "first-party-accenture" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/accenture/> ;
+    dcterms:title "Accenture Workday ontology search"@en ;
+    dcat:endpointURL <https://accenture.wd103.myworkdayjobs.com/wday/cxs/accenture/AccentureCareers/jobs?searchText=ontology> ;
+    dcat:landingPage <https://www.accenture.com/us-en/careers> ;
+    kgjobs:adapter "firstparty-workday-keyword" ;
+    kgjobs:allowedHost "accenture.wd103.myworkdayjobs.com" ;
+    kgjobs:attributionText "Careers at Accenture" ;
+    kgjobs:attributionURL <https://www.accenture.com/us-en/careers> ;
+    kgjobs:careerProvider "workday" ;
+    kgjobs:extractionMode "bounded-workday-cxs-keyword-api" ;
+    kgjobs:lastVerified "2026-08-31"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 500 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 530 ;
+    kgjobs:maxResponseBytes 10000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://accenture.wd103.myworkdayjobs.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "accenture" ;
+    kgjobs:termsURL <https://www.accenture.com/us-en/about/privacy-policy> .
+
+kgjs:first-party-amazon a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://www.amazon.jobs/en/> ;
+    dcterms:identifier "first-party-amazon" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/amazon/> ;
+    dcterms:title "Amazon Jobs ontology search"@en ;
+    dcat:endpointURL <https://www.amazon.jobs/en/search.json?base_query=ontology&sort=relevant> ;
+    dcat:landingPage <https://www.amazon.jobs/en/> ;
+    kgjobs:adapter "firstparty-amazon-jobs" ;
+    kgjobs:allowedHost "www.amazon.jobs" ;
+    kgjobs:attributionText "Amazon Jobs" ;
+    kgjobs:attributionURL <https://www.amazon.jobs/en/> ;
+    kgjobs:careerProvider "amazon-jobs" ;
+    kgjobs:extractionMode "bounded-amazon-jobs-keyword-json" ;
+    kgjobs:lastVerified "2026-08-31"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 100 ;
+    kgjobs:maxRequestsPerRun 2 ;
+    kgjobs:maxResponseBytes 15000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://www.amazon.jobs/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "amazon-global" ;
+    kgjobs:termsURL <https://www.amazon.jobs/en/privacy_page> .
+
+kgjs:first-party-artsy a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developers.ashbyhq.com/docs/public-job-posting-api> ;
+    dcterms:identifier "first-party-artsy" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/artsy/> ;
+    dcterms:title "Artsy public Ashby job-posting API"@en ;
+    dcat:endpointURL <https://api.ashbyhq.com/posting-api/job-board/artsy> ;
+    dcat:landingPage <https://www.artsy.net/jobs> ;
+    kgjobs:adapter "firstparty-ashby" ;
+    kgjobs:allowedHost "api.ashbyhq.com" ;
+    kgjobs:attributionText "Jobs at Artsy" ;
+    kgjobs:attributionURL <https://www.artsy.net/jobs> ;
+    kgjobs:careerProvider "ashby" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-10-01"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://api.ashbyhq.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "artsy" ;
+    kgjobs:termsURL <https://developers.ashbyhq.com/docs/public-job-posting-api> .
+
+kgjs:first-party-capital-one a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://community.workday.com/> ;
+    dcterms:identifier "first-party-capital-one" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/capital-one/> ;
+    dcterms:title "Capital One Workday knowledge-graph search"@en ;
+    dcat:endpointURL <https://capitalone.wd12.myworkdayjobs.com/wday/cxs/capitalone/Capital_One/jobs?searchText=knowledge%20graph> ;
+    dcat:landingPage <https://www.capitalonecareers.com/> ;
+    kgjobs:adapter "firstparty-workday-keyword" ;
+    kgjobs:allowedHost "capitalone.wd12.myworkdayjobs.com" ;
+    kgjobs:attributionText "Careers at Capital One" ;
+    kgjobs:attributionURL <https://www.capitalonecareers.com/> ;
+    kgjobs:careerProvider "workday" ;
+    kgjobs:extractionMode "bounded-workday-cxs-keyword-api" ;
+    kgjobs:lastVerified "2026-08-31"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 100 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 110 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://capitalone.wd12.myworkdayjobs.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "capitalone" ;
+    kgjobs:termsURL <https://www.capitalone.com/digital/corporate-terms/> .
+
+kgjs:first-party-crowdstrike a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://community.workday.com/> ;
+    dcterms:identifier "first-party-crowdstrike" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/crowdstrike/> ;
+    dcterms:title "CrowdStrike Workday semantics search"@en ;
+    dcat:endpointURL <https://crowdstrike.wd5.myworkdayjobs.com/wday/cxs/crowdstrike/crowdstrikecareers/jobs?searchText=semantics> ;
+    dcat:landingPage <https://www.crowdstrike.com/en-us/careers/> ;
+    kgjobs:adapter "firstparty-workday-keyword" ;
+    kgjobs:allowedHost "crowdstrike.wd5.myworkdayjobs.com" ;
+    kgjobs:attributionText "Careers at CrowdStrike" ;
+    kgjobs:attributionURL <https://www.crowdstrike.com/en-us/careers/> ;
+    kgjobs:careerProvider "workday" ;
+    kgjobs:extractionMode "bounded-workday-cxs-keyword-api" ;
+    kgjobs:lastVerified "2026-08-31"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 25 ;
+    kgjobs:maxRequestsPerBatch 26 ;
+    kgjobs:maxRequestsPerRun 27 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://crowdstrike.wd5.myworkdayjobs.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "crowdstrike" ;
+    kgjobs:termsURL <https://www.crowdstrike.com/en-us/terms-conditions/> .
+
+kgjs:first-party-danish-bibliographic-centre a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://dbc.career.emply.com/ledige-stillinger> ;
+    dcterms:identifier "first-party-danish-bibliographic-centre" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/danish-bibliographic-centre/> ;
+    dcterms:title "Danish Bibliographic Centre Emply board"@en ;
+    dcat:endpointURL <https://dbc.career.emply.com/ledige-stillinger> ;
+    dcat:landingPage <https://dbcdigital.dk/karriere/> ;
+    kgjobs:adapter "firstparty-emply" ;
+    kgjobs:allowedHost "dbc.career.emply.com" ;
+    kgjobs:attributionText "Jobs at Danish Bibliographic Centre" ;
+    kgjobs:attributionURL <https://dbcdigital.dk/karriere/> ;
+    kgjobs:careerProvider "emply" ;
+    kgjobs:extractionMode "bounded-emply-embedded-listing-html-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 20 ;
+    kgjobs:maxRequestsPerRun 21 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://dbc.career.emply.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "dbc" ;
+    kgjobs:termsURL <https://dbcdigital.dk/privatlivspolitik/> .
+
+kgjs:first-party-databricks a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developers.greenhouse.io/job-board.html> ;
+    dcterms:identifier "first-party-databricks" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/databricks/> ;
+    dcterms:title "Databricks public Greenhouse job board"@en ;
+    dcat:endpointURL <https://boards-api.greenhouse.io/v1/boards/databricks/jobs> ;
+    dcat:landingPage <https://www.databricks.com/company/careers/open-positions> ;
+    kgjobs:adapter "firstparty-greenhouse" ;
+    kgjobs:allowedHost "boards-api.greenhouse.io" ;
+    kgjobs:attributionText "Jobs at Databricks" ;
+    kgjobs:attributionURL <https://www.databricks.com/company/careers/open-positions> ;
+    kgjobs:careerProvider "greenhouse" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-10-01"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 1000 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 12000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://boards-api.greenhouse.io/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "databricks" ;
+    kgjobs:termsURL <https://developers.greenhouse.io/job-board.html> .
+
+kgjs:first-party-eccenca a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://html.spec.whatwg.org/multipage/> ;
+    dcterms:identifier "first-party-eccenca" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/eccenca/> ;
+    dcterms:title "eccenca same-site jobs page"@en ;
+    dcat:endpointURL <https://eccenca.com/about-us/jobs> ;
+    dcat:landingPage <https://eccenca.com/about-us/jobs> ;
+    kgjobs:adapter "firstparty-eccenca" ;
+    kgjobs:allowedHost "eccenca.com" ;
+    kgjobs:attributionText "Careers at eccenca" ;
+    kgjobs:attributionURL <https://eccenca.com/about-us/jobs> ;
+    kgjobs:careerProvider "same-site" ;
+    kgjobs:extractionMode "bounded-eccenca-html-detail" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 2 ;
+    kgjobs:maxRequestsPerRun 3 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://eccenca.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "eccenca.com" ;
+    kgjobs:termsURL <https://eccenca.com/privacy-policy> .
+
+kgjs:first-party-embl-ebi a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://community.workday.com/> ;
+    dcterms:identifier "first-party-embl-ebi" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/embl-s-european-bioinformatics-institute/> ;
+    dcterms:title "EMBL-EBI location-filtered Workday board"@en ;
+    dcat:endpointURL <https://embl.wd103.myworkdayjobs.com/wday/cxs/embl/EMBL/jobs?locations=e80afa7e65f5100729542eddd1ff0000> ;
+    dcat:landingPage <https://www.ebi.ac.uk/careers/> ;
+    kgjobs:adapter "firstparty-workday" ;
+    kgjobs:allowedHost "embl.wd103.myworkdayjobs.com" ;
+    kgjobs:attributionText "Jobs at EMBL-EBI" ;
+    kgjobs:attributionURL <https://www.ebi.ac.uk/careers/> ;
+    kgjobs:careerProvider "workday" ;
+    kgjobs:extractionMode "bounded-workday-cxs-public-api" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 40 ;
+    kgjobs:maxRequestsPerRun 42 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://embl.wd103.myworkdayjobs.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "embl" ;
+    kgjobs:termsURL <https://www.embl.org/about/info/privacy-policy/> .
+
+kgjs:first-party-enterprise-knowledge a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo schema:JobPosting ;
+    dcterms:identifier "first-party-enterprise-knowledge" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/enterprise-knowledge/> ;
+    dcterms:title "Enterprise Knowledge same-site openings"@en ;
+    dcat:endpointURL <https://enterprise-knowledge.com/careers/current-openings/> ;
+    dcat:landingPage <https://enterprise-knowledge.com/careers/current-openings/> ;
+    kgjobs:adapter "firstparty-schema" ;
+    kgjobs:allowedHost "enterprise-knowledge.com" ;
+    kgjobs:attributionText "Careers at Enterprise Knowledge" ;
+    kgjobs:attributionURL <https://enterprise-knowledge.com/careers/current-openings/> ;
+    kgjobs:careerProvider "same-site" ;
+    kgjobs:extractionMode "bounded-schema.org-jobposting" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://enterprise-knowledge.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "enterprise-knowledge.com" ;
+    kgjobs:termsURL <https://enterprise-knowledge.com/privacy-policy/> .
+
+kgjs:first-party-graphwise a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developer.wordpress.org/rest-api/reference/posts/> ;
+    dcterms:identifier "first-party-graphwise" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/graphwise/> ;
+    dcterms:title "Graphwise same-site careers page"@en ;
+    dcat:endpointURL <https://graphwise.ai/careers/> ;
+    dcat:landingPage <https://graphwise.ai/careers/> ;
+    kgjobs:adapter "firstparty-graphwise" ;
+    kgjobs:allowedHost "graphwise.ai" ;
+    kgjobs:attributionText "Careers at Graphwise" ;
+    kgjobs:attributionURL <https://graphwise.ai/careers/> ;
+    kgjobs:careerProvider "same-site" ;
+    kgjobs:extractionMode "bounded-graphwise-html-wordpress" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 2 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://graphwise.ai/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "graphwise.ai" ;
+    kgjobs:termsURL <https://graphwise.ai/privacy-policy/> .
+
+kgjs:first-party-institute-of-scientific-and-technical-information a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://emploi.cnrs.fr/Unites/UAR76/Offres.aspx> ;
+    dcterms:identifier "first-party-institute-of-scientific-and-technical-information" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/institute-of-scientific-and-technical-information/> ;
+    dcterms:title "INIST-CNRS unit-scoped job board"@en ;
+    dcat:endpointURL <https://emploi.cnrs.fr/Unites/UAR76/Offres.aspx> ;
+    dcat:landingPage <https://www.inist.fr/qui/inist-recrute/> ;
+    kgjobs:adapter "firstparty-cnrs-unit-detail" ;
+    kgjobs:allowedHost "emploi.cnrs.fr" ;
+    kgjobs:attributionText "Jobs at INIST-CNRS" ;
+    kgjobs:attributionURL <https://www.inist.fr/qui/inist-recrute/> ;
+    kgjobs:careerProvider "cnrs" ;
+    kgjobs:extractionMode "bounded-cnrs-unit-listing-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 30 ;
+    kgjobs:maxRequestsPerRun 32 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://emploi.cnrs.fr/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "UAR76" ;
+    kgjobs:termsURL <https://www.cnrs.fr/fr/cgu> .
+
+kgjs:first-party-inter-university-consortium-for-political-and-social-research a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://www.rssboard.org/rss-specification> ;
+    dcterms:identifier "first-party-inter-university-consortium-for-political-and-social-research" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/inter-university-consortium-for-political-and-social-research/> ;
+    dcterms:title "ICPSR department-filtered University of Michigan jobs feed"@en ;
+    dcat:endpointURL <https://careers.umich.edu/search/feed/advanced?career_interest=All&department=icpsr&job_id=&keyword=&position=All&regular_temporary=All&title=&work_location=All> ;
+    dcat:landingPage <https://www.icpsr.umich.edu/sites/icpsr/about/careers> ;
+    kgjobs:adapter "firstparty-drupal-rss-detail" ;
+    kgjobs:allowedHost "careers.umich.edu" ;
+    kgjobs:attributionText "Jobs at ICPSR" ;
+    kgjobs:attributionURL <https://www.icpsr.umich.edu/sites/icpsr/about/careers> ;
+    kgjobs:careerProvider "drupal-rss" ;
+    kgjobs:extractionMode "bounded-drupal-department-rss-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 50 ;
+    kgjobs:maxRequestsPerRun 64 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://careers.umich.edu/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "umich:department:icpsr" ;
+    kgjobs:termsURL <https://umich.edu/about/privacy/> .
+
+kgjs:first-party-jpmorgan-chase a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://docs.oracle.com/en/cloud/saas/human-resources/farws/api-recruiting-ce-job-requisitions.html> ;
+    dcterms:identifier "first-party-jpmorgan-chase" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/jpmorgan-chase/> ;
+    dcterms:title "JPMorganChase Oracle Recruiting knowledge-graph search"@en ;
+    dcat:endpointURL <https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?keyword=knowledge%20graph&siteNumber=CX_1001> ;
+    dcat:landingPage <https://careers.jpmorgan.com/> ;
+    kgjobs:adapter "firstparty-oracle-recruiting" ;
+    kgjobs:allowedHost "jpmc.fa.oraclecloud.com" ;
+    kgjobs:attributionText "Careers at JPMorganChase" ;
+    kgjobs:attributionURL <https://careers.jpmorgan.com/> ;
+    kgjobs:careerProvider "oracle-recruiting" ;
+    kgjobs:extractionMode "bounded-oracle-recruiting-keyword-detail" ;
+    kgjobs:lastVerified "2026-08-31"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 100 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 102 ;
+    kgjobs:maxResponseBytes 10000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://jpmc.fa.oraclecloud.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "CX_1001" ;
+    kgjobs:termsURL <https://www.jpmorganchase.com/terms> .
+
+kgjs:first-party-linux-foundation a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://html.spec.whatwg.org/multipage/> ;
+    dcterms:identifier "first-party-linux-foundation" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/linux-foundation/> ;
+    dcterms:title "Linux Foundation Teamtailor careers page"@en ;
+    dcat:endpointURL <https://careers.linuxfoundation.org/jobs> ;
+    dcat:landingPage <https://careers.linuxfoundation.org/> ;
+    kgjobs:adapter "firstparty-teamtailor" ;
+    kgjobs:allowedHost "careers.linuxfoundation.org" ;
+    kgjobs:attributionText "Jobs at Linux Foundation" ;
+    kgjobs:attributionURL <https://careers.linuxfoundation.org/> ;
+    kgjobs:careerProvider "teamtailor" ;
+    kgjobs:extractionMode "bounded-teamtailor-html-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 50 ;
+    kgjobs:maxRequestsPerRun 64 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://careers.linuxfoundation.org/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "linuxfoundation" ;
+    kgjobs:termsURL <https://careers.linuxfoundation.org/data-privacy> .
+
+kgjs:first-party-metaphacts a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo schema:JobPosting ;
+    dcterms:identifier "first-party-metaphacts" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/metaphacts/> ;
+    dcterms:title "metaphacts Digital Science career feed"@en ;
+    dcat:endpointURL <https://digitalscience.pinpointhq.com/postings.json> ;
+    dcat:landingPage <https://digitalscience.pinpointhq.com> ;
+    kgjobs:adapter "firstparty-pinpoint" ;
+    kgjobs:allowedHost "digitalscience.pinpointhq.com" ;
+    kgjobs:attributionText "Careers at metaphacts" ;
+    kgjobs:attributionURL <https://digitalscience.pinpointhq.com> ;
+    kgjobs:careerProvider "pinpoint" ;
+    kgjobs:extractionMode "bounded-pinpoint-metaphacts-json" ;
+    kgjobs:lastVerified "2026-10-15"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://digitalscience.pinpointhq.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "digitalscience:3706" ;
+    kgjobs:termsURL <https://digitalscience.pinpointhq.com/en/privacy_policy> .
+
+kgjs:first-party-metropolitan-museum-of-art a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://community.workday.com/> ;
+    dcterms:identifier "first-party-metropolitan-museum-of-art" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/metropolitan-museum-of-art/> ;
+    dcterms:title "Metropolitan Museum of Art Workday board"@en ;
+    dcat:endpointURL <https://metmuseum.wd5.myworkdayjobs.com/wday/cxs/metmuseum/metmuseumcareers/jobs> ;
+    dcat:landingPage <https://www.metmuseum.org/opportunities/careers> ;
+    kgjobs:adapter "firstparty-workday" ;
+    kgjobs:allowedHost "metmuseum.wd5.myworkdayjobs.com" ;
+    kgjobs:attributionText "Jobs at The Metropolitan Museum of Art" ;
+    kgjobs:attributionURL <https://www.metmuseum.org/opportunities/careers> ;
+    kgjobs:careerProvider "workday" ;
+    kgjobs:extractionMode "bounded-workday-cxs-public-api" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 40 ;
+    kgjobs:maxRequestsPerRun 42 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://metmuseum.wd5.myworkdayjobs.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "metmuseum" ;
+    kgjobs:termsURL <https://www.metmuseum.org/policies/terms-and-conditions> .
+
+kgjs:first-party-microsoft-research a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://www.microsoft.com/en-us/research/wp-json/microsoft-research/v1/faceted-search> ;
+    dcterms:identifier "first-party-microsoft-research" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/microsoft-research/> ;
+    dcterms:title "Microsoft Research faceted careers API"@en ;
+    dcat:endpointURL <https://www.microsoft.com/en-us/research/wp-json/microsoft-research/v1/faceted-search?facet%5Btax%5D%5Bmsr-post-type%5D=msr-job-opportunity&page=1&sort_by=most-recent> ;
+    dcat:landingPage <https://www.microsoft.com/en-us/research/careers/open-positions/> ;
+    kgjobs:adapter "firstparty-microsoft-research" ;
+    kgjobs:allowedHost "www.microsoft.com" ;
+    kgjobs:attributionText "Jobs at Microsoft Research" ;
+    kgjobs:attributionURL <https://www.microsoft.com/en-us/research/careers/open-positions/> ;
+    kgjobs:careerProvider "microsoft-research" ;
+    kgjobs:extractionMode "bounded-microsoft-research-faceted-api-complete-record" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 150 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 150 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://www.microsoft.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "microsoft-research:msr-job-opportunity" ;
+    kgjobs:termsURL <https://www.microsoft.com/en-us/legal/terms-of-use> .
+
+kgjs:first-party-national-library-of-norway a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://candidate.webcruiter.com/en-gb/userinfo> ;
+    dcterms:identifier "first-party-national-library-of-norway" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/national-library-of-norway/> ;
+    dcterms:title "National Library of Norway Webcruiter company board"@en ;
+    dcat:endpointURL <https://candidate.webcruiter.com/nb-no/Home/companyadverts?companylock=810013&link_source_ID=0> ;
+    dcat:landingPage <https://www.nb.no/om-nb/ledige-stillinger/> ;
+    kgjobs:adapter "firstparty-webcruiter" ;
+    kgjobs:allowedHost "candidate.webcruiter.com" ;
+    kgjobs:attributionText "Jobs at the National Library of Norway" ;
+    kgjobs:attributionURL <https://www.nb.no/om-nb/ledige-stillinger/> ;
+    kgjobs:careerProvider "webcruiter" ;
+    kgjobs:extractionMode "bounded-webcruiter-company-api" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 40 ;
+    kgjobs:maxRequestsPerRun 42 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://candidate.webcruiter.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "810013" ;
+    kgjobs:termsURL <https://candidate.webcruiter.com/en-gb/userinfo> .
+
+kgjs:first-party-neo4j a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developers.greenhouse.io/job-board.html> ;
+    dcterms:identifier "first-party-neo4j" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/neo4j-inc/> ;
+    dcterms:title "Neo4j public Greenhouse job board"@en ;
+    dcat:endpointURL <https://boards-api.greenhouse.io/v1/boards/neo4j/jobs> ;
+    dcat:landingPage <https://neo4j.com/careers/> ;
+    kgjobs:adapter "firstparty-greenhouse" ;
+    kgjobs:allowedHost "boards-api.greenhouse.io" ;
+    kgjobs:attributionText "Jobs at Neo4j" ;
+    kgjobs:attributionURL <https://neo4j.com/careers/> ;
+    kgjobs:careerProvider "greenhouse" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://boards-api.greenhouse.io/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "neo4j" ;
+    kgjobs:termsURL <https://developers.greenhouse.io/job-board.html> .
+
+kgjs:first-party-public-library-of-science a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developers.greenhouse.io/job-board.html> ;
+    dcterms:identifier "first-party-public-library-of-science" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/public-library-of-science/> ;
+    dcterms:title "Public Library of Science public Greenhouse job board"@en ;
+    dcat:endpointURL <https://boards-api.greenhouse.io/v1/boards/plos/jobs> ;
+    dcat:landingPage <https://plos.org/careers/> ;
+    kgjobs:adapter "firstparty-greenhouse" ;
+    kgjobs:allowedHost "boards-api.greenhouse.io" ;
+    kgjobs:attributionText "Jobs at PLOS" ;
+    kgjobs:attributionURL <https://plos.org/careers/> ;
+    kgjobs:careerProvider "greenhouse" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://boards-api.greenhouse.io/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "plos" ;
+    kgjobs:termsURL <https://developers.greenhouse.io/job-board.html> .
+
+kgjs:first-party-regenstrief-institute a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://recruiting2.ultipro.com/> ;
+    dcterms:identifier "first-party-regenstrief-institute" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/regenstrief-institute/> ;
+    dcterms:title "Regenstrief Institute UKG board"@en ;
+    dcat:endpointURL <https://recruiting2.ultipro.com/REG1003REGE/JobBoard/56d8ed29-910c-43cc-8539-a82becf08c7f/JobBoardView/LoadSearchResults> ;
+    dcat:landingPage <https://www.regenstrief.org/careers/> ;
+    kgjobs:adapter "firstparty-ukg" ;
+    kgjobs:allowedHost "recruiting2.ultipro.com" ;
+    kgjobs:attributionText "Jobs at Regenstrief Institute" ;
+    kgjobs:attributionURL <https://www.regenstrief.org/careers/> ;
+    kgjobs:careerProvider "ukg" ;
+    kgjobs:extractionMode "bounded-ukg-jobboard-api-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 20 ;
+    kgjobs:maxRequestsPerRun 21 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://recruiting2.ultipro.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "REG1003REGE" ;
+    kgjobs:termsURL <https://www.regenstrief.org/privacy-policy/> .
+
+kgjs:first-party-relationalai a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developers.greenhouse.io/job-board.html> ;
+    dcterms:identifier "first-party-relationalai" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/relationalai/> ;
+    dcterms:title "RelationalAI public Greenhouse job board"@en ;
+    dcat:endpointURL <https://boards-api.greenhouse.io/v1/boards/relationalai/jobs> ;
+    dcat:landingPage <https://www.relational.ai/careers> ;
+    kgjobs:adapter "firstparty-greenhouse" ;
+    kgjobs:allowedHost "boards-api.greenhouse.io" ;
+    kgjobs:attributionText "Jobs at RelationalAI" ;
+    kgjobs:attributionURL <https://www.relational.ai/careers> ;
+    kgjobs:careerProvider "greenhouse" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://boards-api.greenhouse.io/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "relationalai" ;
+    kgjobs:termsURL <https://developers.greenhouse.io/job-board.html> .
+
+kgjs:first-party-renaissance-computing-institute a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://unc.peopleadmin.com/postings/search> ;
+    dcterms:identifier "first-party-renaissance-computing-institute" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/renaissance-computing-institute/> ;
+    dcterms:title "RENCI organization-filtered PeopleAdmin board"@en ;
+    dcat:endpointURL <https://unc.peopleadmin.com/postings/search?utf8=%E2%9C%93&query=&query_v0_posted_at_date=&query_organizational_tier_3_id%5B%5D=2571&commit=Search> ;
+    dcat:landingPage <https://renci.org/about/careers/> ;
+    kgjobs:adapter "firstparty-peopleadmin" ;
+    kgjobs:allowedHost "unc.peopleadmin.com" ;
+    kgjobs:attributionText "Jobs at Renaissance Computing Institute" ;
+    kgjobs:attributionURL <https://renci.org/about/careers/> ;
+    kgjobs:careerProvider "peopleadmin" ;
+    kgjobs:extractionMode "bounded-peopleadmin-organization-filter-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 20 ;
+    kgjobs:maxRequestsPerBatch 21 ;
+    kgjobs:maxRequestsPerRun 40 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://unc.peopleadmin.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "unc:2571" ;
+    kgjobs:termsURL <https://unc.peopleadmin.com/> .
+
+kgjs:first-party-sage-publishing a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://html.spec.whatwg.org/multipage/> ;
+    dcterms:identifier "first-party-sage-publishing" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/sage-publishing/> ;
+    dcterms:title "Sage Publishing Teamtailor career board"@en ;
+    dcat:endpointURL <https://careers.sagepub.com/jobs> ;
+    dcat:landingPage <https://careers.sagepub.com/> ;
+    kgjobs:adapter "firstparty-teamtailor" ;
+    kgjobs:allowedHost "careers.sagepub.com" ;
+    kgjobs:attributionText "Jobs at Sage Publishing" ;
+    kgjobs:attributionURL <https://careers.sagepub.com/> ;
+    kgjobs:careerProvider "teamtailor" ;
+    kgjobs:extractionMode "bounded-teamtailor-html-detail" ;
+    kgjobs:lastVerified "2026-10-01"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 50 ;
+    kgjobs:maxRequestsPerRun 64 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://careers.sagepub.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "sagepub" ;
+    kgjobs:termsURL <https://careers.sagepub.com/data-privacy> .
+
+kgjs:first-party-sap a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://careers.sap.com/> ;
+    dcterms:identifier "first-party-sap" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/sap/> ;
+    dcterms:title "SAP SuccessFactors RMK ontology search"@en ;
+    dcat:endpointURL <https://careers.sap.com/search/?createNewAlert=false&locale=en_US&q=ontology> ;
+    dcat:landingPage <https://careers.sap.com/> ;
+    kgjobs:adapter "firstparty-successfactors-rmk-html" ;
+    kgjobs:allowedHost "careers.sap.com" ;
+    kgjobs:attributionText "Careers at SAP" ;
+    kgjobs:attributionURL <https://careers.sap.com/> ;
+    kgjobs:careerProvider "successfactors" ;
+    kgjobs:extractionMode "bounded-successfactors-rmk-keyword-html-detail" ;
+    kgjobs:lastVerified "2026-10-15"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 100 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 105 ;
+    kgjobs:maxResponseBytes 10000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://careers.sap.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "sap:en_US" ;
+    kgjobs:termsURL <https://www.sap.com/about/legal/privacy.html> .
+
+kgjs:first-party-sib-swiss-institute-of-bioinformatics a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://apply.refline.ch/499599/search.html> ;
+    dcterms:identifier "first-party-sib-swiss-institute-of-bioinformatics" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/sib-swiss-institute-of-bioinformatics/> ;
+    dcterms:title "SIB organization-filtered Refline board"@en ;
+    dcat:endpointURL <https://apply.refline.ch/499599/search.html?target=search&department=sib> ;
+    dcat:landingPage <https://www.sib.swiss/careers> ;
+    kgjobs:adapter "firstparty-refline" ;
+    kgjobs:allowedHost "apply.refline.ch" ;
+    kgjobs:attributionText "Jobs at SIB Swiss Institute of Bioinformatics" ;
+    kgjobs:attributionURL <https://www.sib.swiss/careers> ;
+    kgjobs:careerProvider "refline" ;
+    kgjobs:extractionMode "bounded-refline-organization-filter-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 20 ;
+    kgjobs:maxRequestsPerRun 21 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://apply.refline.ch/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "499599:sib" ;
+    kgjobs:termsURL <https://www.sib.swiss/privacy-policy> .
+
+kgjs:first-party-stanford-university-school-of-medicine a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://stanford.referrals.selectminds.com/jobs/search/> ;
+    dcterms:identifier "first-party-stanford-university-school-of-medicine" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/stanford-university-school-of-medicine/> ;
+    dcterms:title "Stanford University School of Medicine SelectMinds board"@en ;
+    dcat:endpointURL <https://stanford.referrals.selectminds.com/jobs/search/> ;
+    dcat:landingPage <https://stanford.referrals.selectminds.com/jobs/search/> ;
+    kgjobs:adapter "firstparty-selectminds" ;
+    kgjobs:allowedHost "stanford.referrals.selectminds.com" ;
+    kgjobs:attributionText "Jobs at Stanford University School of Medicine" ;
+    kgjobs:attributionURL <https://stanford.referrals.selectminds.com/jobs/search/> ;
+    kgjobs:careerProvider "taleo-selectminds" ;
+    kgjobs:extractionMode "bounded-selectminds-exact-location-facet-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 100 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 203 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://stanford.referrals.selectminds.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "default1696:location:79" ;
+    kgjobs:termsURL <https://www.stanford.edu/site/terms/> .
+
+kgjs:first-party-stardog a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://github.com/lever/postings-api> ;
+    dcterms:identifier "first-party-stardog" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/stardog-union/> ;
+    dcterms:title "Stardog public Lever postings feed"@en ;
+    dcat:endpointURL <https://api.lever.co/v0/postings/stardog> ;
+    dcat:landingPage <https://www.stardog.com/company/careers/> ;
+    kgjobs:adapter "firstparty-lever" ;
+    kgjobs:allowedHost "api.lever.co" ;
+    kgjobs:attributionText "Jobs at Stardog" ;
+    kgjobs:attributionURL <https://www.stardog.com/company/careers/> ;
+    kgjobs:careerProvider "lever" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://api.lever.co/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "stardog" ;
+    kgjobs:termsURL <https://github.com/lever/postings-api> .
+
+kgjs:first-party-the-open-university a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://jobs.open.ac.uk/> ;
+    dcterms:identifier "first-party-the-open-university" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/the-open-university/> ;
+    dcterms:title "Open University SuccessFactors board"@en ;
+    dcat:endpointURL <https://jobs.open.ac.uk/services/recruiting/v1/jobs> ;
+    dcat:landingPage <https://jobs.open.ac.uk/> ;
+    kgjobs:adapter "firstparty-successfactors" ;
+    kgjobs:allowedHost "jobs.open.ac.uk" ;
+    kgjobs:attributionText "Jobs at The Open University" ;
+    kgjobs:attributionURL <https://jobs.open.ac.uk/> ;
+    kgjobs:careerProvider "successfactors" ;
+    kgjobs:extractionMode "bounded-successfactors-rmk-api-detail" ;
+    kgjobs:lastVerified "2026-09-25"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 20 ;
+    kgjobs:maxRequestsPerRun 22 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://jobs.open.ac.uk/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "open-university" ;
+    kgjobs:termsURL <https://www.open.ac.uk/privacy> .
+
+kgjs:first-party-tigergraph a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developers.greenhouse.io/job-board.html> ;
+    dcterms:identifier "first-party-tigergraph" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/tigergraph/> ;
+    dcterms:title "TigerGraph public Greenhouse job board"@en ;
+    dcat:endpointURL <https://boards-api.greenhouse.io/v1/boards/tigergraph/jobs> ;
+    dcat:landingPage <https://www.tigergraph.com/join-us/> ;
+    kgjobs:adapter "firstparty-greenhouse" ;
+    kgjobs:allowedHost "boards-api.greenhouse.io" ;
+    kgjobs:attributionText "Jobs at TigerGraph" ;
+    kgjobs:attributionURL <https://www.tigergraph.com/join-us/> ;
+    kgjobs:careerProvider "greenhouse" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://boards-api.greenhouse.io/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "tigergraph" ;
+    kgjobs:termsURL <https://developers.greenhouse.io/job-board.html> .
+
+kgjs:first-party-topquadrant a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://ats.rippling.com/> ;
+    dcterms:identifier "first-party-topquadrant" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/topquadrant/> ;
+    dcterms:title "TopQuadrant Rippling-hosted career board"@en ;
+    dcat:endpointURL <https://ats.rippling.com/api/v2/board/topquadrant/jobs?groupJobsByLocation=true&page=0&pageSize=2> ;
+    dcat:landingPage <https://www.topquadrant.com/careers/> ;
+    kgjobs:adapter "firstparty-rippling" ;
+    kgjobs:allowedHost "ats.rippling.com" ;
+    kgjobs:attributionText "Careers at TopQuadrant" ;
+    kgjobs:attributionURL <https://www.topquadrant.com/careers/> ;
+    kgjobs:careerProvider "rippling" ;
+    kgjobs:extractionMode "bounded-rippling-public-api" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 2 ;
+    kgjobs:maxRequestsPerRun 3 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://ats.rippling.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "topquadrant" ;
+    kgjobs:termsURL <https://app.rippling.com/legal/user> .
+
+kgjs:first-party-triply a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://html.spec.whatwg.org/multipage/> ;
+    dcterms:identifier "first-party-triply" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/triply/> ;
+    dcterms:title "Triply same-site vacancy details"@en ;
+    dcat:endpointURL <https://triply.cc/en-US/join-us> ;
+    dcat:landingPage <https://triply.cc/en-US/join-us> ;
+    kgjobs:adapter "firstparty-same-site-detail" ;
+    kgjobs:allowedHost "triply.cc" ;
+    kgjobs:attributionText "Jobs at Triply" ;
+    kgjobs:attributionURL <https://triply.cc/en-US/join-us> ;
+    kgjobs:careerProvider "same-site" ;
+    kgjobs:extractionMode "bounded-same-site-html-detail" ;
+    kgjobs:lastVerified "2026-10-01"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 10 ;
+    kgjobs:maxRequestsPerRun 11 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://triply.cc/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "triply.cc" ;
+    kgjobs:termsURL <https://triply.cc/en-US/legal/terms-and-conditions> .
+
+kgjs:first-party-university-of-maryland a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://community.workday.com/> ;
+    dcterms:identifier "first-party-university-of-maryland" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/university-of-maryland/> ;
+    dcterms:title "University of Maryland Workday board"@en ;
+    dcat:endpointURL <https://umd.wd1.myworkdayjobs.com/wday/cxs/umd/UMCP/jobs> ;
+    dcat:landingPage <https://ejobs.umd.edu/> ;
+    kgjobs:adapter "firstparty-workday" ;
+    kgjobs:allowedHost "umd.wd1.myworkdayjobs.com" ;
+    kgjobs:attributionText "Jobs at the University of Maryland" ;
+    kgjobs:attributionURL <https://ejobs.umd.edu/> ;
+    kgjobs:careerProvider "workday" ;
+    kgjobs:extractionMode "bounded-workday-cxs-public-api" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 300 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 315 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://umd.wd1.myworkdayjobs.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "umd" ;
+    kgjobs:termsURL <https://umd.edu/privacy-notice> .
+
+kgjs:first-party-university-of-north-carolina-at-chapel-hill a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://unc.peopleadmin.com/postings/search> ;
+    dcterms:identifier "first-party-university-of-north-carolina-at-chapel-hill" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/university-of-north-carolina-at-chapel-hill/> ;
+    dcterms:title "University of North Carolina staff PeopleAdmin board"@en ;
+    dcat:endpointURL <https://unc.peopleadmin.com/postings/search?utf8=%E2%9C%93&query=&query_v0_posted_at_date=&1826%5B%5D=1&1826%5B%5D=2&commit=Search> ;
+    dcat:landingPage <https://hr.unc.edu/careers-at-carolina/> ;
+    kgjobs:adapter "firstparty-peopleadmin" ;
+    kgjobs:allowedHost "unc.peopleadmin.com" ;
+    kgjobs:attributionText "Jobs at the University of North Carolina at Chapel Hill" ;
+    kgjobs:attributionURL <https://hr.unc.edu/careers-at-carolina/> ;
+    kgjobs:careerProvider "peopleadmin" ;
+    kgjobs:extractionMode "bounded-peopleadmin-organization-board-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 400 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 800 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://unc.peopleadmin.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "unc:all-staff" ;
+    kgjobs:termsURL <https://unc.peopleadmin.com/> .
+
+kgjs:first-party-w3c a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo schema:JobPosting ;
+    dcterms:identifier "first-party-w3c" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/world-wide-web-consortium/> ;
+    dcterms:title "W3C same-site careers page"@en ;
+    dcat:endpointURL <https://www.w3.org/careers/> ;
+    dcat:landingPage <https://www.w3.org/careers/> ;
+    kgjobs:adapter "firstparty-schema" ;
+    kgjobs:allowedHost "www.w3.org" ;
+    kgjobs:attributionText "Careers at W3C" ;
+    kgjobs:attributionURL <https://www.w3.org/careers/> ;
+    kgjobs:careerProvider "same-site" ;
+    kgjobs:extractionMode "bounded-schema.org-jobposting" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://www.w3.org/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "www.w3.org" ;
+    kgjobs:termsURL <https://www.w3.org/policies/> .
+
+kgjs:first-party-weaviate a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developers.ashbyhq.com/docs/public-job-posting-api> ;
+    dcterms:identifier "first-party-weaviate" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/weaviate/> ;
+    dcterms:title "Weaviate public Ashby job-posting API"@en ;
+    dcat:endpointURL <https://api.ashbyhq.com/posting-api/job-board/weaviate> ;
+    dcat:landingPage <https://weaviate.io/company/careers> ;
+    kgjobs:adapter "firstparty-ashby" ;
+    kgjobs:allowedHost "api.ashbyhq.com" ;
+    kgjobs:attributionText "Jobs at Weaviate" ;
+    kgjobs:attributionURL <https://weaviate.io/company/careers> ;
+    kgjobs:careerProvider "ashby" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://api.ashbyhq.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "weaviate" ;
+    kgjobs:termsURL <https://developers.ashbyhq.com/docs/public-job-posting-api> .
+
+kgjs:first-party-wikimedia a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://developers.greenhouse.io/job-board.html> ;
+    dcterms:identifier "first-party-wikimedia" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/wikimedia-foundation/> ;
+    dcterms:title "Wikimedia Foundation public Greenhouse job board"@en ;
+    dcat:endpointURL <https://boards-api.greenhouse.io/v1/boards/wikimedia/jobs> ;
+    dcat:landingPage <https://wikimediafoundation.org/about/jobs/> ;
+    kgjobs:adapter "firstparty-greenhouse" ;
+    kgjobs:allowedHost "boards-api.greenhouse.io" ;
+    kgjobs:attributionText "Jobs at Wikimedia Foundation" ;
+    kgjobs:attributionURL <https://wikimediafoundation.org/about/jobs/> ;
+    kgjobs:careerProvider "greenhouse" ;
+    kgjobs:extractionMode "documented-public-json-api" ;
+    kgjobs:lastVerified "2026-08-26"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 250 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://boards-api.greenhouse.io/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "wikimedia" ;
+    kgjobs:termsURL <https://developers.greenhouse.io/job-board.html> .
+
+kgjs:first-party-wikimedia-deutschland a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo schema:JobPosting ;
+    dcterms:identifier "first-party-wikimedia-deutschland" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/wikimedia-deutschland/> ;
+    dcterms:title "Wikimedia Deutschland Softgarden board"@en ;
+    dcat:endpointURL <https://wikimedia-deutschland.softgarden.io/en/vacancies> ;
+    dcat:landingPage <https://wikimedia-deutschland.softgarden.io/en/vacancies> ;
+    kgjobs:adapter "firstparty-softgarden" ;
+    kgjobs:allowedHost "wikimedia-deutschland.softgarden.io" ;
+    kgjobs:attributionText "Jobs at Wikimedia Deutschland" ;
+    kgjobs:attributionURL <https://wikimedia-deutschland.softgarden.io/en/vacancies> ;
+    kgjobs:careerProvider "softgarden" ;
+    kgjobs:extractionMode "bounded-softgarden-html-schema-detail" ;
+    kgjobs:lastVerified "2026-08-27"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 20 ;
+    kgjobs:maxRequestsPerRun 21 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "production-approved" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://wikimedia-deutschland.softgarden.io/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "wikimedia-deutschland" ;
+    kgjobs:termsURL <https://wikimedia-deutschland.softgarden.io/en/data-security> .
+
+kgjs:first-party-workday-employer-review a dcat:DataService,
+        okg:CareerSource ;
+    dcterms:conformsTo <https://community.workday.com/> ;
+    dcterms:identifier "first-party-workday-employer-review" ;
+    dcterms:publisher <https://openknowledgegraphs.com/organization/workday/> ;
+    dcterms:title "Workday employer knowledge-graph careers review"@en ;
+    dcat:endpointURL <https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/jobs?searchText=knowledge%20graph> ;
+    dcat:landingPage <https://www.workday.com/en-us/company/careers/overview.html> ;
+    kgjobs:adapter "firstparty-workday-keyword" ;
+    kgjobs:allowedHost "workday.wd5.myworkdayjobs.com" ;
+    kgjobs:attributionText "Careers at Workday" ;
+    kgjobs:attributionURL <https://www.workday.com/en-us/company/careers/overview.html> ;
+    kgjobs:careerProvider "workday" ;
+    kgjobs:extractionMode "bounded-workday-cxs-keyword-api" ;
+    kgjobs:lastVerified "2026-08-31"^^xsd:date ;
+    kgjobs:maxRecordsPerRun 80 ;
+    kgjobs:maxRequestsPerBatch 64 ;
+    kgjobs:maxRequestsPerRun 84 ;
+    kgjobs:maxResponseBytes 8388608 ;
+    kgjobs:minRefreshIntervalSeconds 86400 ;
+    kgjobs:republicationStatus "local-review-only" ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:robotsURL <https://workday.wd5.myworkdayjobs.com/robots.txt> ;
+    kgjobs:sourceReviewStatus "evidence-reviewed" ;
+    kgjobs:tenantIdentifier "workday" ;
+    kgjobs:termsURL <https://www.workday.com/en-us/privacy.html> .
+
+kgjs:generated-data a dcat:Dataset ;
+    dcterms:description "The classifier's deterministic output: schema:JobPosting instances with kgjobs:classification and kgjobs:hasEvidence, generated from the synthetic fixture corpus. Regenerating against unchanged fixtures and vocabulary must produce semantically identical RDF and byte-identical JSON."@en ;
+    dcterms:title "KG Jobs Generated RDF and JSON Projection"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcterms:title "Generated RDF"@en ;
+            dcat:downloadURL <https://openknowledgegraphs.com/jobs/data/jobs.ttl> ;
+            dcat:mediaType "text/turtle" ],
+        [ a dcat:Distribution ;
+            dcterms:title "Generated JSON projection"@en ;
+            dcat:downloadURL <https://openknowledgegraphs.com/jobs/data/jobs.json> ;
+            dcat:mediaType "application/json" ] ;
+    prov:wasDerivedFrom kgjs:synthetic-fixtures ;
+    prov:wasGeneratedBy kgjs:generation-activity .
+
+kgjs:himalayas a dcat:Dataset ;
+    dcterms:description "Official no-authentication keyword-search API used as the preferred source for explicit local-only KG-job discovery. A small reviewed family of high-precision queries is declared here rather than issuing one request for every taxonomy term."@en ;
+    dcterms:identifier "himalayas" ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Himalayas" ] ;
+    dcterms:title "Himalayas Remote Jobs API"@en ;
+    dcat:distribution kgjs:himalayas-api-distribution ;
+    dcat:landingPage <https://himalayas.app/jobs/api> ;
+    kgjobs:adapter "himalayas" ;
+    kgjobs:allowedHost "himalayas.app" ;
+    kgjobs:attributionText "Himalayas" ;
+    kgjobs:attributionURL <https://himalayas.app/> ;
+    kgjobs:maxRecordsPerRun 80 ;
+    kgjobs:maxRequestsPerRun 4 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 86400.0 ;
+    kgjobs:networkFree false ;
+    kgjobs:productionEnabled true ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:retrievalMode "keyword-search-api" ;
+    kgjobs:searchEnabled true ;
+    kgjobs:sourceQuery kgjs:himalayas-query-knowledge-graph,
+        kgjs:himalayas-query-ontology,
+        kgjs:himalayas-query-semantic-web,
+        kgjs:himalayas-query-sparql ;
+    kgjobs:termsURL <https://himalayas.app/docs/remote-jobs-api> .
+
+kgjs:jobicy a dcat:Dataset ;
+    dcterms:description "Official no-authentication remote-jobs JSON API. Its `tag` parameter is a genuine keyword search, verified against the live API with a true-negative control query (a nonsense term correctly returned zero results). A small reviewed family of high-precision queries is declared here, the same pattern as Himalayas -- except the bare single words 'knowledge' and 'owl', which were found to silently fall back to an unfiltered result set rather than actually filtering, so 'knowledge graph' and 'ontology' are queried instead. Local RDF vocabulary classification remains the sole eligibility decision regardless."@en ;
+    dcterms:identifier "jobicy" ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Jobicy" ] ;
+    dcterms:title "Jobicy Remote Jobs API"@en ;
+    dcat:distribution kgjs:jobicy-api-distribution ;
+    dcat:landingPage <https://jobi.cy/apidocs> ;
+    kgjobs:adapter "jobicy" ;
+    kgjobs:allowedHost "jobicy.com" ;
+    kgjobs:attributionText "Jobicy" ;
+    kgjobs:attributionURL <https://jobicy.com/> ;
+    kgjobs:maxRecordsPerRun 160 ;
+    kgjobs:maxRequestsPerRun 8 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 3600.0 ;
+    kgjobs:networkFree false ;
+    kgjobs:productionEnabled true ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:retrievalMode "keyword-search-api" ;
+    kgjobs:searchEnabled true ;
+    kgjobs:sourceQuery kgjs:jobicy-query-knowledge-graph,
+        kgjs:jobicy-query-linkml,
+        kgjs:jobicy-query-ontology,
+        kgjs:jobicy-query-rdf,
+        kgjs:jobicy-query-semantic-web,
+        kgjs:jobicy-query-shacl,
+        kgjs:jobicy-query-skos,
+        kgjs:jobicy-query-sparql ;
+    kgjobs:termsURL <https://jobi.cy/apidocs> .
+
+kgjs:jooble a dcat:Dataset ;
+    dcterms:description "Keyed job-search aggregator API (500 requests on the free tier). The API key is issued instantly on request but is a real per-account credential, never stored in this registry -- scripts/live_pipeline.py reads it from the JOOBLE_API_KEY environment variable at request time. Jooble requires a POST request with a JSON body (verified directly: a GET with the same parameters returns nothing), so it is fetched through a dedicated code path in scripts/live_sources.py rather than the shared GET fetcher."@en ;
+    dcterms:identifier "jooble" ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Jooble" ] ;
+    dcterms:title "Jooble Job Search API"@en ;
+    dcat:distribution kgjs:jooble-api-distribution ;
+    dcat:landingPage <https://jooble.org/api/about> ;
+    kgjobs:adapter "jooble" ;
+    kgjobs:allowedHost "jooble.org" ;
+    kgjobs:attributionText "Jooble" ;
+    kgjobs:attributionURL <https://jooble.org/> ;
+    kgjobs:maxPostingAgeDays 45 ;
+    kgjobs:maxRecordsPerRun 240 ;
+    kgjobs:maxRequestsPerRun 8 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 21600.0 ;
+    kgjobs:networkFree false ;
+    kgjobs:productionEnabled true ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:retrievalMode "keyword-search-api" ;
+    kgjobs:searchEnabled true ;
+    kgjobs:sourceQuery kgjs:jooble-query-knowledge-graph,
+        kgjs:jooble-query-linkml,
+        kgjs:jooble-query-ontology,
+        kgjs:jooble-query-rdf,
+        kgjs:jooble-query-semantic-web,
+        kgjs:jooble-query-shacl,
+        kgjs:jooble-query-skos,
+        kgjs:jooble-query-sparql ;
+    kgjobs:termsURL <https://jooble.org/api/about> .
+
+kgjs:remotive a dcat:Dataset ;
+    dcterms:description "Public remote-job search API retained for explicit local review only. Remotive attribution and original listing links must be retained; the production gate remains false."@en ;
+    dcterms:identifier "remotive" ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Remotive" ] ;
+    dcterms:title "Remotive Public Remote Jobs API"@en ;
+    dcat:distribution kgjs:remotive-api-distribution ;
+    dcat:landingPage <https://remotive.com/remote-jobs/api> ;
+    kgjobs:adapter "remotive" ;
+    kgjobs:allowedHost "remotive.com" ;
+    kgjobs:attributionText "Remotive" ;
+    kgjobs:attributionURL <https://remotive.com/> ;
+    kgjobs:maxRecordsPerRun 100 ;
+    kgjobs:maxRequestsPerRun 1 ;
+    kgjobs:maxResponseBytes 5000000 ;
+    kgjobs:minRefreshIntervalSeconds 21600.0 ;
+    kgjobs:networkFree false ;
+    kgjobs:productionEnabled false ;
+    kgjobs:requestTimeoutSeconds 20 ;
+    kgjobs:retrievalMode "search-api" ;
+    kgjobs:searchEnabled true ;
+    kgjobs:sourceQuery kgjs:remotive-query-knowledge-graph ;
+    kgjobs:termsURL <https://remotive.com/remote-jobs/api> .
+
+kgjs:adzuna-api-distribution a dcat:Distribution ;
+    dcterms:title "Adzuna keyed job-search JSON endpoint (us)"@en ;
+    dcat:accessURL <https://api.adzuna.com/v1/api/jobs/us/search/1> ;
+    dcat:mediaType "application/json" .
+
+kgjs:adzuna-query-knowledge-graph a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-knowledge-graph ;
+    dcterms:title "Knowledge graph jobs query"@en ;
+    kgjobs:queryOrder 1 ;
+    kgjobs:queryText "knowledge graph" .
+
+kgjs:adzuna-query-ontology a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:role-ontologist,
+        kgjv:role-ontology-engineer ;
+    dcterms:title "Ontology jobs query"@en ;
+    kgjobs:queryOrder 2 ;
+    kgjobs:queryText "ontology" .
+
+kgjs:adzuna-query-semantic-web a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-semantic-web ;
+    dcterms:title "Semantic web jobs query"@en ;
+    kgjobs:queryOrder 3 ;
+    kgjobs:queryText "semantic web" .
+
+kgjs:adzuna-query-sparql a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-sparql ;
+    dcterms:title "SPARQL jobs query"@en ;
+    kgjobs:queryOrder 4 ;
+    kgjobs:queryText "SPARQL" .
+
+kgjs:arbeitnow-api-distribution a dcat:Distribution ;
+    dcterms:title "Arbeitnow public job-board JSON endpoint"@en ;
+    dcat:accessURL <https://www.arbeitnow.com/api/job-board-api> ;
+    dcat:mediaType "application/json" .
+
+kgjs:arbeitnow-query-all-active a kgjobs:QueryFamily ;
+    dcterms:description "The Arbeitnow adapter retrieves a bounded active-posting feed; the RDF vocabulary, not this retrieval scope, determines KG relevance."@en ;
+    dcterms:title "All active postings feed scope"@en ;
+    kgjobs:queryOrder 1 ;
+    kgjobs:queryText "all active postings; KG relevance classified locally" .
+
+kgjs:fixture-schema a dcterms:Standard ;
+    dcterms:description "Each fixture record has: id (string, stable fixture identifier), test_url (string, a test:// scheme canonical URL -- never a real URL), title, hiringOrganization, location (nullable), datePosted (nullable, ISO date), description, qualifications (nullable), responsibilities (nullable), expected_classification (one of qualified, review, not_match), and expected_concepts (array of kg-jobs.ttl concept local names, e.g. skill-rdf)."@en ;
+    dcterms:title "KG Jobs fixture record schema"@en .
+
+kgjs:generation-activity a prov:Activity ;
+    dcterms:description "Deterministic, network-free run of scripts/generate.py: loads match terms and strengths from vocabularies/kg-jobs.ttl, classifies each fixture, and writes data/jobs.ttl and data/jobs.json."@en ;
+    dcterms:title "kg-jobs classification run"@en ;
+    prov:used kgjs:synthetic-fixtures,
+        <https://openknowledgegraphs.com/jobs/vocab> .
+
+kgjs:himalayas-api-distribution a dcat:Distribution ;
+    dcterms:title "Himalayas official keyword-search JSON endpoint"@en ;
+    dcat:accessURL <https://himalayas.app/jobs/api/search> ;
+    dcat:mediaType "application/json" .
+
+kgjs:himalayas-query-knowledge-graph a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-knowledge-graph ;
+    dcterms:title "Knowledge graph jobs query"@en ;
+    kgjobs:queryOrder 1 ;
+    kgjobs:queryText "knowledge graph" .
+
+kgjs:himalayas-query-ontology a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:role-ontologist,
+        kgjv:role-ontology-engineer ;
+    dcterms:title "Ontology jobs query"@en ;
+    kgjobs:queryOrder 2 ;
+    kgjobs:queryText "ontology" .
+
+kgjs:himalayas-query-semantic-web a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-semantic-web ;
+    dcterms:title "Semantic web jobs query"@en ;
+    kgjobs:queryOrder 3 ;
+    kgjobs:queryText "semantic web" .
+
+kgjs:himalayas-query-sparql a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-sparql ;
+    dcterms:title "SPARQL jobs query"@en ;
+    kgjobs:queryOrder 4 ;
+    kgjobs:queryText "SPARQL" .
+
+kgjs:jobicy-api-distribution a dcat:Distribution ;
+    dcterms:title "Jobicy public remote-jobs JSON endpoint"@en ;
+    dcat:accessURL <https://jobicy.com/api/v2/remote-jobs> ;
+    dcat:mediaType "application/json" .
+
+kgjs:jobicy-query-knowledge-graph a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-knowledge-graph ;
+    dcterms:title "Knowledge graph jobs query"@en ;
+    kgjobs:queryOrder 8 ;
+    kgjobs:queryText "knowledge graph" .
+
+kgjs:jobicy-query-linkml a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-linkml ;
+    dcterms:title "LinkML jobs query"@en ;
+    kgjobs:queryOrder 6 ;
+    kgjobs:queryText "linkml" .
+
+kgjs:jobicy-query-ontology a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:role-ontologist,
+        kgjv:role-ontology-engineer ;
+    dcterms:title "Ontology jobs query"@en ;
+    kgjobs:queryOrder 2 ;
+    kgjobs:queryText "ontology" .
+
+kgjs:jobicy-query-rdf a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-rdf ;
+    dcterms:title "RDF jobs query"@en ;
+    kgjobs:queryOrder 1 ;
+    kgjobs:queryText "rdf" .
+
+kgjs:jobicy-query-semantic-web a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-semantic-web ;
+    dcterms:title "Semantic web jobs query"@en ;
+    kgjobs:queryOrder 7 ;
+    kgjobs:queryText "semantic web" .
+
+kgjs:jobicy-query-shacl a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-shacl ;
+    dcterms:title "SHACL jobs query"@en ;
+    kgjobs:queryOrder 5 ;
+    kgjobs:queryText "shacl" .
+
+kgjs:jobicy-query-skos a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-skos ;
+    dcterms:title "SKOS jobs query"@en ;
+    kgjobs:queryOrder 4 ;
+    kgjobs:queryText "skos" .
+
+kgjs:jobicy-query-sparql a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-sparql ;
+    dcterms:title "SPARQL jobs query"@en ;
+    kgjobs:queryOrder 3 ;
+    kgjobs:queryText "sparql" .
+
+kgjs:jooble-api-distribution a dcat:Distribution ;
+    dcterms:title "Jooble keyed job-search JSON endpoint"@en ;
+    dcat:accessURL <https://jooble.org/api/> ;
+    dcat:mediaType "application/json" .
+
+kgjs:jooble-query-knowledge-graph a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-knowledge-graph ;
+    dcterms:title "Knowledge graph jobs query"@en ;
+    kgjobs:queryOrder 8 ;
+    kgjobs:queryText "knowledge graph" .
+
+kgjs:jooble-query-linkml a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-linkml ;
+    dcterms:title "LinkML jobs query"@en ;
+    kgjobs:queryOrder 6 ;
+    kgjobs:queryText "linkml" .
+
+kgjs:jooble-query-ontology a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:role-ontologist,
+        kgjv:role-ontology-engineer ;
+    dcterms:title "Ontology jobs query"@en ;
+    kgjobs:queryOrder 2 ;
+    kgjobs:queryText "ontology" .
+
+kgjs:jooble-query-rdf a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-rdf ;
+    dcterms:title "RDF jobs query"@en ;
+    kgjobs:queryOrder 1 ;
+    kgjobs:queryText "rdf" .
+
+kgjs:jooble-query-semantic-web a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-semantic-web ;
+    dcterms:title "Semantic web jobs query"@en ;
+    kgjobs:queryOrder 7 ;
+    kgjobs:queryText "semantic web" .
+
+kgjs:jooble-query-shacl a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-shacl ;
+    dcterms:title "SHACL jobs query"@en ;
+    kgjobs:queryOrder 5 ;
+    kgjobs:queryText "shacl" .
+
+kgjs:jooble-query-skos a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-skos ;
+    dcterms:title "SKOS jobs query"@en ;
+    kgjobs:queryOrder 4 ;
+    kgjobs:queryText "skos" .
+
+kgjs:jooble-query-sparql a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-sparql ;
+    dcterms:title "SPARQL jobs query"@en ;
+    kgjobs:queryOrder 3 ;
+    kgjobs:queryText "sparql" .
+
+kgjs:remotive-api-distribution a dcat:Distribution ;
+    dcterms:title "Remotive public jobs JSON endpoint"@en ;
+    dcat:accessURL <https://remotive.com/api/remote-jobs> ;
+    dcat:mediaType "application/json" .
+
+kgjs:remotive-query-knowledge-graph a kgjobs:QueryFamily ;
+    dcterms:subject kgjv:skill-knowledge-graph ;
+    dcterms:title "Knowledge graph jobs query"@en ;
+    kgjobs:queryOrder 1 ;
+    kgjobs:queryText "knowledge graph" .
+
+kgjs:synthetic-fixtures-distribution a dcat:Distribution ;
+    dcterms:conformsTo kgjs:fixture-schema ;
+    dcterms:title "Fixture JSON file"@en ;
+    dcat:downloadURL <https://openknowledgegraphs.com/jobs/fixtures/jobs.json> ;
+    dcat:mediaType "application/json" .
+
+kgjs:synthetic-fixtures a dcat:Dataset ;
+    dcterms:created "2026-08-17"^^xsd:date ;
+    dcterms:creator [ a foaf:Agent ;
+            foaf:name "OKG KG Jobs test generator" ] ;
+    dcterms:description "20 invented job-posting records used only to exercise and test the KG Jobs classifier. Not live vacancies, not scraped, not sourced from any employer or job board."@en ;
+    dcterms:identifier "kg-jobs-fixtures-v1" ;
+    dcterms:title "KG Jobs Synthetic Fixture Corpus"@en ;
+    dcterms:type "synthetic-test-data"@en ;
+    dcat:distribution kgjs:synthetic-fixtures-distribution ;
+    kgjobs:networkFree true ;
+    kgjobs:retrievalMode "local-file" .

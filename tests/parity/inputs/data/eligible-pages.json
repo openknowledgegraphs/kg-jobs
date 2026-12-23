@@ -1,0 +1,21 @@
+{
+ "resource": {
+  "Q1751819": "rdf-schema",
+  "Q29377821": "shacl",
+  "Q4866972": "basic-formal-ontology",
+  "Q54871": "sparql",
+  "Q54872": "resource-description-framework",
+  "Q62213429": "prov-o-the-prov-ontology",
+  "Q826165": "web-ontology-language"
+ },
+ "software": {
+  "Q140443441": "tq-data-foundation",
+  "Q141112432": "data-world-data-catalog-platform",
+  "Q1628290": "neo4j",
+  "Q1686799": "apache-jena",
+  "Q28136436": "poolparty-semantic-suite",
+  "Q4731408": "allegrograph",
+  "Q48843359": "amazon-neptune",
+  "Q7276224": "rdflib"
+ }
+}
