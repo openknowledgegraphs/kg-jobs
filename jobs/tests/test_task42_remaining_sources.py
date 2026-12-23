@@ -1415,6 +1415,20 @@ def test_retired_source_leaves_with_the_next_refresh(tmp_path, monkeypatch, anyt
     # The source refreshed last is also named by itself in run.json.
     assert json.loads((runtime / "run.json").read_text(encoding="utf-8"))["sourceKey"] == RETIRED
     assert dataset in (runtime / "jobs.json").read_text(encoding="utf-8")
+    if anything_refreshed:
+        # Nothing published shares a job between sources yet, so add the retired one to others.
+        occurrence = {"sourceDataset": dataset, "sourceRecordId": "shared", "sourceUrl": "https://example.org/1"}
+        old = {**occurrence, "sourceDataset": live_pipeline.LEGACY_SOURCE_PREFIX + RETIRED}
+        planted = 0
+        for path in [runtime / "identity-history.json", *(runtime / "sources").glob("*.json")]:
+            value = json.loads(path.read_text(encoding="utf-8"))
+            rows = value if isinstance(value, list) else value["records"].values()
+            for row in rows:
+                if path.stem != RETIRED and row.get("sourceOccurrences"):
+                    row["sourceOccurrences"] += [occurrence, old]
+                    planted += 1
+            path.write_text(json.dumps(value), encoding="utf-8")
+        assert planted
     before = files(runtime)
 
     # Leave the registry as run_pipeline sees it, too.
@@ -1426,14 +1440,43 @@ def test_retired_source_leaves_with_the_next_refresh(tmp_path, monkeypatch, anyt
     night("2026-09-20T15:00:00Z", keys[:1] if anything_refreshed else [])
     after = files(runtime)
     if anything_refreshed:
-        for name in ("jobs.json", "jobs.ttl", "run.json"):
-            assert dataset.encode() not in after[Path(name)]
+        assert after != before
+        for name, content in after.items():
+            assert f"source/{RETIRED}".encode() not in content, name
         assert RETIRED.encode() not in after[Path("run.json")]
         assert not {Path(folder) / f"{RETIRED}.json" for folder in ("sources", "raw")} & set(after)
         assert Path("sources") / f"{keys[1]}.json" in after
     else:
         changed = {name for name in before | after if before.get(name) != after.get(name)}
         assert changed <= {Path("nightly-run.json")}
+
+
+def test_source_addresses_follow_the_rule_retirement_relies_on():
+    current, legacy = source_state.DATASET_PREFIXES
+    assert legacy == live_pipeline.LEGACY_SOURCE_PREFIX
+    for key, source in task42_nightly.production_sources().items():
+        assert source.dataset_uri == current + key
+
+
+def test_an_older_refresh_record_counts_the_same_in_both_checks(tmp_path):
+    key = "first-party-sap"
+    (tmp_path / "run.json").write_text(json.dumps(
+        {"sourceKey": key, "retrievedAt": "2026-08-01T00:00:00Z"}), encoding="utf-8")
+    source = task42_nightly.production_sources()[key]
+    history = live_pipeline.enforce_refresh_interval(tmp_path, source, "2026-09-01T00:00:00Z")
+    assert source_state._history(tmp_path) == history == {key: "2026-08-01T00:00:00Z"}
+    assert source_state.missing_sources(tmp_path) == [key]
+
+
+def test_a_single_refresh_also_refuses_an_unregistered_saved_file(tmp_path):
+    runtime = nightly_runtime(tmp_path)
+    (runtime / "sources" / "gone.json").write_text("[]", encoding="utf-8")
+    before = files(runtime)
+    with pytest.raises(live_pipeline.LivePipelineError, match="unregistered source: 'gone'"):
+        live_pipeline.run_pipeline(
+            source_key="first-party-sap", runtime_dir=runtime, retrieved_at="2026-09-20T15:00:00Z",
+            first_party_fetcher=lambda _source: fixture("first-party-sap"))
+    assert files(runtime) == before
 
 
 def test_a_source_that_fails_its_first_fetch_has_no_last_good_state(tmp_path):

@@ -11,6 +11,12 @@ RECOVERY_MARKERS = {"retained-multi-source-recovery": "2026-09-17T08:21:53Z"}
 # Without an entry here, saved state of an unregistered source stops the run.
 RETIRED_SOURCES: dict[str, str] = {}
 
+# A source's dataset address is a prefix and its key. The second form is from before Task 40.
+DATASET_PREFIXES = (
+    "https://openknowledgegraphs.com/jobs/source/",
+    "https://openknowledgegraphs.com/prototypes/kg-jobs/source/",
+)
+
 
 class SourceStateError(ValueError):
     """The saved source state cannot be used safely. Messages name only source keys."""
@@ -36,11 +42,16 @@ def _history(runtime):
     if not path.exists():
         return {}
     try:
-        history = json.loads(path.read_text(encoding="utf-8")).get("sourceRefreshes", {})
+        run = json.loads(path.read_text(encoding="utf-8"))
+        history = run.get("sourceRefreshes", {})
     except (ValueError, OSError, AttributeError) as exc:
         raise SourceStateError("saved run.json cannot be read") from exc
     if not isinstance(history, dict):
         raise SourceStateError("saved sourceRefreshes is not an object")
+    # The collector also counts this older record as a refresh (enforce_refresh_interval).
+    key, retrieved = run.get("sourceKey"), run.get("retrievedAt")
+    if isinstance(key, str) and key and isinstance(retrieved, str) and retrieved:
+        history = {key: retrieved, **history}
     return history
 
 
@@ -73,7 +84,9 @@ def check_saved_state(runtime, registered):
 
 
 def forget_sources(runtime, keys):
-    """Drop the refresh record and saved files of retired sources from a staged runtime."""
+    """Drop everything a staged runtime saved about retired sources."""
+    if not keys:
+        return
     runtime = Path(runtime)
     for key in keys:
         for folder in ("sources", "raw"):
@@ -85,4 +98,40 @@ def forget_sources(runtime, keys):
             key: value for key, value in run.get("sourceRefreshes", {}).items() if key not in keys}
         if run.get("sourceKey") in keys:
             del run["sourceKey"]  # or the refresh history would be rebuilt from it
-        path.write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")
+        _write(path, run)
+
+    # Other sources' jobs, and the history of past jobs, can name a retired source too.
+    datasets = {prefix + key for prefix in DATASET_PREFIXES for key in keys}
+    for path in [runtime/"jobs.json", *sorted((runtime/"sources").glob("*.json"))]:
+        if path.exists():
+            rows = json.loads(path.read_text(encoding="utf-8"))
+            kept = [_without(row, datasets) for row in rows if row.get("sourceDataset") not in datasets]
+            if kept != rows:
+                _write(path, kept)
+    path = runtime/"identity-history.json"
+    if path.exists():
+        history = json.loads(path.read_text(encoding="utf-8"))
+        records = {}
+        for key, record in history["records"].items():
+            left = _without(record, datasets)
+            # A record without any occurrence cannot be merged with a later job.
+            if left == record or left.get("sourceOccurrences"):
+                records[key] = left
+        if records != history["records"]:
+            _write(path, {**history, "records": records})
+
+
+def _without(record, datasets):
+    """Return a saved job without the occurrences that come from these datasets."""
+    occurrences = record.get("sourceOccurrences")
+    if not occurrences:
+        return record
+    left = [row for row in occurrences if row.get("sourceDataset") not in datasets]
+    if len(left) == len(occurrences):
+        return record
+    counted = {"sourceOccurrenceCount": len(left)} if "sourceOccurrenceCount" in record else {}
+    return {**record, "sourceOccurrences": left, **counted}
+
+
+def _write(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

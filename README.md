@@ -75,9 +75,10 @@ names the sources and changes nothing when:
   Restore the saved state;
 - the state names a source that is not registered. If it was removed on purpose, add
   it to `RETIRED_SOURCES` in `jobs/scripts/source_state.py` with the date and the
-  reason. The next run that refreshes any source then drops its jobs and saved state.
+  reason. The next run that refreshes any source then drops its jobs, its saved state and
+  every mention of it in other jobs and in the job history.
 
-A runtime without any refresh history passes, because it looks like a first run. So
+A runtime without any refresh record passes, because it looks like a first run. So
 losing the whole state is not detected here.
 
 ## Tests
