@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from urllib.parse import quote
 
@@ -18,7 +19,9 @@ REF = 'refs/heads/dataset-snapshots/jobs'
 URL = 'https://github.com/' + PRODUCER + '.git'
 FILES = frozenset({'data/jobs/jobs.json', 'data/jobs/jobs.ttl', 'data/jobs/run.json',
                    'data/jobs/identity-history.json', 'input-provenance.json'})
-MAX_FILE_BYTES = 128 * 1024 * 1024
+# GitHub rejects a pushed file over 100 MiB. Stop below that, and warn well before.
+MAX_FILE_BYTES = 95 * 1024 * 1024
+WARN_FILE_BYTES = 80 * 1024 * 1024
 MAX_TOTAL_BYTES = 384 * 1024 * 1024
 SCHEMA = Namespace('https://schema.org/')
 
@@ -55,6 +58,30 @@ def timestamp(value):
     return parsed
 
 
+def mib(size):
+    return f'{size / 1024 / 1024:.1f} MiB'
+
+
+def check_sizes(sizes):
+    """Raise if a file, or all files together, are over the limit."""
+    for name, size in sorted(sizes.items()):
+        if size > MAX_FILE_BYTES:
+            raise ValueError(f'Snapshot exceeds size limit: {name} is {mib(size)} '
+                             f'({size} bytes); the limit for one file is {mib(MAX_FILE_BYTES)}')
+    total = sum(sizes.values())
+    if total > MAX_TOTAL_BYTES:
+        raise ValueError(f'Snapshot exceeds size limit: all files together are {mib(total)} '
+                         f'({total} bytes); the limit is {mib(MAX_TOTAL_BYTES)}')
+
+
+def warn_sizes(sizes):
+    """Name files near the limit. On stderr, because commands print JSON on stdout."""
+    for name, size in sorted(sizes.items()):
+        if size >= WARN_FILE_BYTES:
+            print(f'Warning: snapshot file {name} is {mib(size)}; '
+                  f'the limit for one file is {mib(MAX_FILE_BYTES)}', file=sys.stderr)
+
+
 def verify(root, expected=None):
     root = Path(root).resolve()
     for path in root.rglob('*'):
@@ -63,8 +90,9 @@ def verify(root, expected=None):
     actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
     if actual != FILES | {'snapshot.json'}:
         raise ValueError('Missing or unlisted snapshot file')
-    if any((root/p).stat().st_size > MAX_FILE_BYTES for p in actual) or sum((root/p).stat().st_size for p in actual) > MAX_TOTAL_BYTES:
-        raise ValueError('Snapshot exceeds size limit')
+    sizes = {p: (root/p).stat().st_size for p in actual}
+    check_sizes(sizes)
+    warn_sizes(sizes)
     m = read(root/'snapshot.json')
     if m.get('schemaVersion') != 3 or m.get('dataset') != 'jobs' or m.get('stage') != 'collected':
         raise ValueError('Unsupported collection snapshot contract')
@@ -221,16 +249,16 @@ def fetch_snapshot(request, destination, previous=None):
                 raise ValueError('Out-of-order or rewritten jobs snapshot history')
         entries = subprocess.check_output(['git', 'ls-tree', '-rz', commit], cwd=repo)
         blobs = {}
-        total = 0
+        sizes = {}
         for entry in entries.split(b'\0'):
             if not entry: continue
             meta, name = entry.split(b'\t', 1)
             mode, kind, oid = meta.decode().split(); name = name.decode()
             if mode != '100644' or kind != 'blob' or name not in FILES | {'snapshot.json'}:
                 raise ValueError('Unexpected snapshot Git object')
-            size = int(git(repo, 'cat-file', '-s', oid)); total += size
-            if size > MAX_FILE_BYTES or total > MAX_TOTAL_BYTES: raise ValueError('Snapshot exceeds size limit')
+            sizes[name] = int(git(repo, 'cat-file', '-s', oid))
             blobs[name] = oid
+        check_sizes(sizes)  # before any file is written; verify() below also warns
         stage = repo/'bundle'; stage.mkdir()
         for name, oid in blobs.items():
             p = stage/name; p.parent.mkdir(parents=True, exist_ok=True)
