@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_ROOT = ROOT.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from catalog_inputs import eligible_pages  # noqa: E402
 from catalog_mentions import (  # noqa: E402
     add_catalog_mentions,
     build_match_index,
@@ -306,9 +305,10 @@ def test_multi_tool_fixture_adds_tq_data_world_and_sparql_only():
     ]
     # Admission is intentionally page-backed. Scheduled catalog refreshes may
     # remove a page without changing the fixture or its supported mentions.
-    page_backed = {
-        qid for pages in eligible_pages(REPO_ROOT).values() for qid in pages
-    }
+    # Read the input file itself, not the loader the collector uses, so a loader
+    # that drops a page fails here.
+    pages = json.loads((REPO_ROOT / "data/eligible-pages.json").read_text())
+    page_backed = {qid for kind in ("resource", "software") for qid in pages[kind]}
     assert qids == [qid for qid in expected if qid in page_backed]
     assert "Q124653370" not in qids
     assert "Q124653384" not in qids
