@@ -82,7 +82,7 @@ python tools/replay_night.py --workspace /tmp/kg-jobs-workspace \
 ended. Each source that night refreshed gets its saved response again; the others fail or
 wait as they did. The clock is that night's. The report lists what came out differently in
 the jobs, the history, the files in `sources/` and what the night reported about each
-source, apart from timings. With the same code and catalog, that is nothing.
+source, apart from timings and request diagnostics. With the same code and catalog, that is nothing.
 
 Take care to give the right `--before`: a saved night does not say which state it started
 from. The tool stops if the night tried other sources than that state calls for, but it
