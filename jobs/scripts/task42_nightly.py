@@ -26,7 +26,12 @@ REPO_ROOT = ROOT.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import source_progress  # noqa: E402
-from source_state import has_last_good  # noqa: E402
+from source_state import (  # noqa: E402
+    SourceStateError,
+    check_saved_state,
+    forget_sources,
+    has_last_good,
+)
 
 from career_discovery_monitor import (  # noqa: E402
     MAX_WORKERS as DISCOVERY_WORKERS,
@@ -152,7 +157,7 @@ def _error_text(exc: Exception) -> str:
     """
     ours = (
         NightlyRunError, LivePipelineError, FirstPartySourceError,
-        SourceScheduleError, JobIdentityError,
+        SourceScheduleError, JobIdentityError, SourceStateError,
     )
     message = exc if isinstance(exc, ours) else "unexpected failure"
     return f"{source_progress.error_name(exc)}: {message}"
@@ -352,6 +357,10 @@ def run_nightly(
             f"nightly worst-case budget {budget}s reaches the workflow timeout"
         )
 
+    # Every source, even when one is selected: a refresh rebuilds all jobs from all files.
+    # A failed source keeps its last good state, so an error raised later would not stop the run.
+    retired = check_saved_state(runtime_dir, sources)
+
     due: dict[str, object] = {}
     not_due = []
     for key, source in selected.items():
@@ -384,6 +393,7 @@ def run_nightly(
     ]
     last_refreshed_source = None
     try:
+        forget_sources(candidate, retired)
         for key in sorted(due):
             outcome = outcomes.get(key) or {
                 "error": "missing source worker outcome", "rawPayload": None
@@ -439,6 +449,12 @@ def run_nightly(
 
         if last_refreshed_source is not None:
             materialize_snapshot(candidate, last_refreshed_source)
+            for key in retired:
+                source_progress.emit("source-retired", sourceKey=key)
+        elif retired:
+            # Nothing rebuilt the jobs, so keep the retired state until a night that does.
+            shutil.rmtree(candidate)
+            candidate = _candidate_runtime(runtime_dir)
 
         with source_progress.phase("careers-discovery", pages=EXPECTED_DISCOVERY_COUNT):
             monitor = monitor_runner(

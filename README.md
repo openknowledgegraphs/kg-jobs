@@ -68,6 +68,18 @@ outputs. It never promotes or publishes those outputs. New workspaces do not
 inherit previous runtime automatically: migrate reviewed last-good source state
 and identity history explicitly before any production use.
 
+The nightly run checks the saved source state before it requests anything. It stops,
+names the sources and changes nothing when:
+
+- a source was refreshed before but its file in `sources/` is missing or invalid.
+  Restore the saved state;
+- the state names a source that is not registered. If it was removed on purpose, add
+  it to `RETIRED_SOURCES` in `jobs/scripts/source_state.py` with the date and the
+  reason. The next run that refreshes any source then drops its jobs and saved state.
+
+A runtime without any refresh history passes, because it looks like a first run. So
+losing the whole state is not detected here.
+
 ## Tests
 
 ```sh
@@ -126,6 +138,10 @@ Not compared:
   pauses, the first and last page in the progress record, and, when the source fails,
   which pages it had asked for (their number is compared);
 - what the collector prints, apart from the summary line.
+
+One difference is on purpose. When saved source files are lost, main carries on and this
+collector stops. For the nights with lost files, the test checks that it stops, then
+turns that check off to compare the rest of the night.
 
 `tests/parity/MAIN_COMMIT` holds the main commit that the recording and the catalog
 come from. It must be a public commit; the last step of the `Tests` workflow checks

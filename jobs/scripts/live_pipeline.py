@@ -526,7 +526,7 @@ def run_pipeline(
     source_snapshots = {}
     for declared_key, prior_records in load_source_snapshots(runtime_dir).items():
         if declared_key not in sources:
-            continue
+            raise LivePipelineError(f"saved snapshot of an unregistered source: {declared_key!r}")
         migrated_records = []
         for record in prior_records:
             actual_key, migrated = _migrate_record_source_iris(record, sources)

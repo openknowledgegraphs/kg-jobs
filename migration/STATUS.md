@@ -100,6 +100,18 @@ own advert, so night 4 adds one to a saved row to test that merge. Where the mad
 listing and job page agree, as for some titles and places, the test cannot tell which
 one the collector used. It says nothing about how real sites behave today.
 
+## Saved source state — December 23, 2026
+
+The nightly run now stops before any request when a source with a refresh record has no
+valid saved file, or when the state names an unregistered source. Before, the first case
+published without that source's jobs if its fetch failed, and the second dropped the
+jobs silently. Removing a source needs an entry in `RETIRED_SOURCES`.
+
+Main does neither, so this is the one intended difference from main's collector. Still
+missing: detecting that the whole state is gone, comparing the files with the published
+snapshot, and an explicit entry for a new source's first run. They need the state bundle
+that kg-jobs does not make yet.
+
 ## Adapter split — December 23, 2026
 
 The record parsers from `first_party_sources.py` now live in
