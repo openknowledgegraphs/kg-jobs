@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Pinned OKG catalog commit the inputs are exported from (the extraction baseline).
-  OKG_COMMIT: 57861bb8954562c0e926c6bb518eab96dfcbe97e
+  # Pinned OKG catalog commit the inputs are exported from.
+  OKG_COMMIT: 2362b7cf52f3cd68386bf4c6c409cb45f8339dac
   OKG_REPOSITORY: https://github.com/openknowledgegraphs/open-knowledge-graphs.git
 
 jobs:
