@@ -12,7 +12,7 @@ Prepared:
 - Input-contract rejection tests and unchanged-adapter fixture verification.
 
 Still required before production cutover:
-- Finish adapting the monorepo-dependent review utilities and tests; keep
+- Finish adapting the monorepo-dependent review utilities; keep
   publisher-only operations in OKG. `rebuild_catalog_mentions.py`,
   `repair_job_provenance.py` and `task46_review_rebuild.py` are inherited utilities
   that reference root catalog code and are not standalone entry points.
@@ -59,3 +59,13 @@ Local audit/transfer tooling and seven offline tests cover exact state copy,
 rollback into a fresh runtime, mismatched runs/history/checksums, missing source
 state, symlinks and overwrite rejection. See [CUTOVER.md](CUTOVER.md). This does
 not enable production workflows or claim a scheduler/publication rollback test.
+
+## Full collector suite — December 22, 2026
+
+All of `jobs/tests` now runs in the prepared standalone workspace, and the
+`Tests` workflow is set to run all of it. A local run of the workflow's steps on
+Python 3.11 gave 508 passed and 15 skipped. The skipped tests read the private
+audit bundle, which is not committed here or in OKG.
+
+Tests of the OKG publisher, site and refresh workflow stay in OKG. The checks on
+the text of `update-jobs.yml` need to move here with the production workflow.

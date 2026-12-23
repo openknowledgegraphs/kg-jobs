@@ -55,18 +55,7 @@ jobs:
           python tools/prepare_workspace.py --inputs "$RUNNER_TEMP/inputs" \
             --expected-commit "$OKG_COMMIT" --destination "$RUNNER_TEMP/workspace"
 
-      # The collector subset verified in migration/STATUS.md. Widen it as
-      # legacy tests are adapted to the standalone layout.
-      - name: Collector tests (verified subset)
+      # Skips are tests that read the private audit bundle; -rs lists them.
+      - name: Collector tests (full suite)
         working-directory: ${{ runner.temp }}/workspace
-        run: >-
-          python -m pytest -q -n auto -p no:cacheprovider
-          jobs/tests/test_first_party_sources.py
-          jobs/tests/test_workday_transport.py
-          jobs/tests/test_live_pipeline.py
-          jobs/tests/test_live_normalization.py
-          jobs/tests/test_live_source_registry.py
-          jobs/tests/test_reconciliation.py
-          jobs/tests/test_emply_decoding.py
-          jobs/tests/test_overnight_source_recovery.py
-          jobs/tests/test_rdf_homonym_context.py
+        run: python -m pytest jobs/tests -q -rs -n auto --dist loadfile -p no:cacheprovider

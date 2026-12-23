@@ -8,7 +8,6 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO_ROOT = ROOT.parent
 FIXTURES = ROOT / "tests" / "fixtures" / "first-party-pilot"
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -108,7 +107,7 @@ def test_refreshed_same_id_wins_once_and_output_order_is_deterministic():
 def test_run_pilot_replaces_a_successfully_refreshed_selected_source(
     tmp_path, monkeypatch
 ):
-    committed = json.loads((REPO_ROOT / "data" / "jobs" / "jobs.json").read_text())
+    committed = json.loads((ROOT / "tests" / "fixtures" / "jobs-snapshot.json").read_text())
     neo4j_source = (
         "https://openknowledgegraphs.com/jobs/source/first-party-neo4j"
     )

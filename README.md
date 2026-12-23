@@ -21,7 +21,7 @@ Job pages and integrated catalog publication will remain on openknowledgegraphs.
 
 The `jobs/` layout and adapters are intentionally retained. The optional adapter
 split in #640 can follow extraction; it is not a prerequisite. Some inherited
-review and site-generation utilities/tests still assume the old monorepo and are
+review and site-generation utilities still assume the old monorepo and are
 not part of the supported collector entry point. See [migration status](migration/STATUS.md).
 
 ## Local preparation
@@ -77,12 +77,12 @@ python -m pytest -q tests/test_catalog_inputs.py
 The `Tests` workflow runs on pushes and pull requests with no secrets and no
 network access to job sources. It runs the input-contract tests, exports inputs
 from the pinned OKG commit (trees only; blobs are fetched on demand), prepares a
-workspace, and runs the verified collector subset there.
+workspace, and runs all of `jobs/tests` there.
 
 Collector fixture tests run inside the prepared workspace. Fixtures inject
-responses; they do not require credentials or scrape employers. The migration
-status lists the verified subset and parity result. Broader legacy suite
-adaptation remains tracked; passing that subset does not claim migration complete.
+responses; they do not require credentials or scrape employers. Tests that read
+the private audit bundle are skipped. The migration status lists what the suite
+covers and the parity result; passing it does not claim migration complete.
 
 ## Ownership and provenance
 

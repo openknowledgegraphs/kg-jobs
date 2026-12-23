@@ -2,9 +2,7 @@
 
 import copy
 import json
-import os
 import sys
-import tempfile
 from pathlib import Path
 from urllib.parse import quote
 
@@ -22,11 +20,8 @@ from catalog_mentions import (  # noqa: E402
 from live_records import build_graph  # noqa: E402
 from live_sources import load_source_registry  # noqa: E402
 from job_normalization import add_job_tags  # noqa: E402
-from rebuild_catalog_mentions import _publish_verified_snapshot  # noqa: E402
 
 REPO_ROOT = ROOT.parent
-sys.path.insert(0, str(REPO_ROOT / "scripts"))
-from catalog_snapshot import verify_jobs_manifest, write_jobs_manifest  # noqa: E402
 
 FIXTURE_PATH = ROOT / "tests" / "fixtures" / "catalog-mentions.json"
 POLICY_PATH = ROOT / "catalog-mention-policy.json"
@@ -267,69 +262,6 @@ def test_neo4j_catalog_mention_and_cypher_tag_coexist_in_json_and_rdf():
     assert (job, SCHEMA.keywords, Literal("Cypher")) in graph
     assert (job, SCHEMA.keywords, Literal("SPARQL")) in graph
     assert (job, KGJOBS.relatedCatalogPage, neo4j) in graph
-
-
-def _manifest_fixture(root: Path) -> None:
-    jobs = root / "data" / "jobs"
-    jobs.mkdir(parents=True)
-    (jobs / "jobs.json").write_text("[]\n", encoding="utf-8")
-    (jobs / "jobs.ttl").write_text("@prefix ex: <https://example.test/> .\n", encoding="utf-8")
-    (jobs / "run.json").write_text('{}\n', encoding="utf-8")
-    write_jobs_manifest(
-        root,
-        started_at="2026-08-24T12:00:00Z",
-        source_retrieved_at="2026-08-24T12:00:01Z",
-        completed_at="2026-08-24T12:00:02Z",
-    )
-
-
-def test_offline_publish_updates_and_verifies_the_jobs_manifest():
-    with tempfile.TemporaryDirectory() as directory:
-        root = Path(directory)
-        _manifest_fixture(root)
-        manifest = _publish_verified_snapshot(
-            root,
-            b'[ {"id": "changed"} ]\n',
-            b'@prefix ex: <https://example.test/> . ex:job ex:name "Changed" .\n',
-            completed_at="2026-08-24T12:00:03Z",
-        )
-        assert verify_jobs_manifest(root) == manifest
-        assert manifest["completedAt"] == "2026-08-24T12:00:03Z"
-
-
-def test_offline_publish_rolls_back_a_partial_replacement(monkeypatch):
-    with tempfile.TemporaryDirectory() as directory:
-        root = Path(directory)
-        _manifest_fixture(root)
-        paths = [
-            root / "data" / "jobs" / name
-            for name in ("jobs.json", "jobs.ttl", "manifest.json")
-        ]
-        before = {path: path.read_bytes() for path in paths}
-        real_replace = os.replace
-        failed = False
-
-        def fail_once(source, destination):
-            nonlocal failed
-            if not failed and Path(destination) == paths[1]:
-                failed = True
-                raise OSError("simulated second-file publication failure")
-            return real_replace(source, destination)
-
-        monkeypatch.setattr(os, "replace", fail_once)
-        try:
-            _publish_verified_snapshot(
-                root,
-                b'[ {"id": "changed"} ]\n',
-                b'@prefix ex: <https://example.test/> . ex:job ex:name "Changed" .\n',
-                completed_at="2026-08-24T12:00:03Z",
-            )
-        except OSError as exc:
-            assert "simulated" in str(exc)
-        else:
-            raise AssertionError("partial publication failure was not raised")
-        assert {path: path.read_bytes() for path in paths} == before
-        verify_jobs_manifest(root)
 
 
 def test_equal_opportunity_boilerplate_is_not_a_resource_requirement():

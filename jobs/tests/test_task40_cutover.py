@@ -163,7 +163,7 @@ def test_root_sources_distinguish_aggregators_from_first_party_career_services()
 def test_first_refresh_migrates_legacy_source_iris_without_dropping_other_sources(tmp_path):
     runtime = tmp_path / "runtime"
     runtime.mkdir()
-    committed = json.loads((REPO_ROOT / "data" / "jobs" / "jobs.json").read_text())
+    committed = json.loads((ROOT / "tests" / "fixtures" / "jobs-snapshot.json").read_text())
     prior = [
         # Only published classifications are carried forward into jobs.json.
         dict(next(row for row in committed if row["sourceDataset"].endswith("/adzuna")
@@ -203,22 +203,7 @@ def test_first_refresh_migrates_legacy_source_iris_without_dropping_other_source
         occurrence["sourceDataset"].startswith("https://openknowledgegraphs.com/jobs/source/")
         for record in published for occurrence in record.get("sourceOccurrences", [])
     )
-
-
-def test_finalized_catalog_manifest_includes_root_organization_registry():
-    manifest = json.loads((REPO_ROOT / "data" / "manifest.json").read_text())
-    assert "organizations.ttl" in {entry["path"] for entry in manifest["artifacts"]}
-
-
-def test_public_snapshot_contains_no_prototype_job_iris():
-    outputs = [
-        REPO_ROOT / "data" / "jobs" / "jobs.json",
-        REPO_ROOT / "data" / "jobs" / "jobs.ttl",
-        REPO_ROOT / "data" / "jobs" / "run.json",
-        *(REPO_ROOT / "data" / "jobs" / "raw").glob("*.json"),
-    ]
     assert not [
-        path.relative_to(REPO_ROOT).as_posix()
-        for path in outputs
-        if b"/prototypes/kg-jobs/" in path.read_bytes()
+        name for name in ("jobs.json", "jobs.ttl", "run.json")
+        if b"/prototypes/kg-jobs/" in (runtime / name).read_bytes()
     ]

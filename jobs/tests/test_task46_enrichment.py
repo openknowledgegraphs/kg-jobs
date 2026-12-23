@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_ROOT = ROOT.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from catalog_inputs import eligible_pages  # noqa: E402
 from catalog_mentions import (  # noqa: E402
     add_catalog_mentions,
     build_match_index,
@@ -26,8 +27,6 @@ from first_party_classifier import (  # noqa: E402
 from first_party_sources import load_production_first_party_sources  # noqa: E402
 from first_party_pilot import preserve_partial_pilot_records  # noqa: E402
 from job_normalization import add_job_tags  # noqa: E402
-from rebuild_catalog_mentions import build_candidate  # noqa: E402
-import task46_review_rebuild  # noqa: E402
 
 
 def index():
@@ -138,13 +137,6 @@ def test_unadmitted_anzograph_and_neptune_never_emit_pills():
         "description": "Ontology and graph database tools: AnzoGraph, Amazon Neptune, AWS Neptune, Neptune.",
     }], unadmitted)[0]["catalogMentions"]
     assert result == []
-
-
-def test_neptune_canonical_choice_preserves_both_reserved_uris_without_fake_redirect():
-    registry = json.loads((REPO_ROOT / "data/uri_registry.json").read_text())
-    assert registry["software"]["Q48843359"] == "amazon-neptune"
-    assert registry["software"]["Q124653384"] == "aws-neptune"
-    assert not (REPO_ROOT / "site/software/aws-neptune/index.html").exists()
 
 
 @pytest.mark.skipif(not (ROOT / "audits/task46-page-admission.json").exists(), reason="Private admission audit is not installed")
@@ -314,11 +306,8 @@ def test_multi_tool_fixture_adds_tq_data_world_and_sparql_only():
     ]
     # Admission is intentionally page-backed. Scheduled catalog refreshes may
     # remove a page without changing the fixture or its supported mentions.
-    pages = json.loads((REPO_ROOT / "data/page_qids.json").read_text())
     page_backed = {
-        qid for kind in ("resource", "software")
-        for qid, slug in pages.get(kind, {}).items()
-        if (REPO_ROOT / "site" / kind / slug / "index.html").is_file()
+        qid for pages in eligible_pages(REPO_ROOT).values() for qid in pages
     }
     assert qids == [qid for qid in expected if qid in page_backed]
     assert "Q124653370" not in qids
@@ -329,7 +318,3 @@ def test_multi_tool_fixture_adds_tq_data_world_and_sparql_only():
         assert sparql_tag not in enriched.get("jobTags", [])
     else:
         assert sparql_tag in enriched.get("jobTags", [])
-
-
-def test_standard_and_temporary_review_rebuild_share_one_candidate_builder():
-    assert task46_review_rebuild.build_candidate is build_candidate
