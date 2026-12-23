@@ -15,6 +15,7 @@ from pathlib import Path
 NOT_DUE = 'refresh-interval-retained'
 NETWORK = ('socket.connect', 'socket.getaddrinfo', 'socket.getnameinfo', 'socket.gethostby',
            'socket.sendto', 'socket.sendmsg')
+TIMINGS = {'diagnostics', 'replayElapsedSeconds', 'workerElapsedSeconds'}
 JOB_FILES = ('jobs.json', 'jobs.ttl', 'run.json', 'identity-history.json')
 
 
@@ -52,6 +53,9 @@ def replay(workspace, before, night, output, expected_commit):
     verify(workspace, expected_commit=expected_commit)
     import task42_nightly
 
+    provenance = night / 'input-provenance.json'
+    if provenance.is_file() and read(provenance)['producerCommit'] != expected_commit:
+        raise ValueError('That night used another catalog commit: ' + read(provenance)['producerCommit'])
     summary = read(night / 'nightly-run.json')
     saved = {row['sourceKey']: row for row in summary['sourceResults']}
     tried = {key for key, row in saved.items() if row['status'] != NOT_DUE}
@@ -85,6 +89,8 @@ def replay(workspace, before, night, output, expected_commit):
     with tempfile.TemporaryDirectory(prefix='.replay-', dir=output.parent) as folder:
         runtime = Path(folder) / 'runtime'
         shutil.copytree(before, runtime)
+        # Nothing may take this for a collected night: a snapshot needs the provenance file.
+        (runtime / 'input-provenance.json').unlink(missing_ok=True)
         # The logs go to stderr, so that stdout holds only the report.
         task42_nightly.run_nightly(
             runtime_dir=runtime, retrieved_at=summary['retrievedAt'],
@@ -99,8 +105,6 @@ def replay(workspace, before, night, output, expected_commit):
         if tried != replayed:
             raise ValueError('That night also tried ' + ', '.join(sorted(tried - replayed))
                              + '. Is --before the state it started from?')
-        # Nothing may take this for a collected night: a snapshot needs the provenance file.
-        (runtime / 'input-provenance.json').unlink(missing_ok=True)
         result = read(runtime / 'nightly-run.json')
         (runtime / 'nightly-run.json').write_text(
             json.dumps({**result, 'mode': 'offline-replay'}, indent=2, sort_keys=True) + '\n',
@@ -111,7 +115,7 @@ def replay(workspace, before, night, output, expected_commit):
 
 
 def differences(old, new):
-    """What the replay changed: files, sources whose status changed, and jobs."""
+    """What the replay changed: files, jobs, and what the night reported about its sources."""
     from rdflib import Graph
     from rdflib.compare import isomorphic
 
@@ -127,22 +131,29 @@ def differences(old, new):
 
     names = {*JOB_FILES, *(path.relative_to(root).as_posix() for root in (old, new)
                            for path in (root / 'sources').glob('*.json'))}
-    rows = [{row['sourceKey']: row for row in read(root / 'nightly-run.json')['sourceResults']}
-            for root in (old, new)]
+    def changes(first, second, ignored=frozenset()):
+        return sorted(name for name in (first.keys() | second.keys()) - ignored
+                      if (name in first, first.get(name)) != (name in second, second.get(name)))
+
+    nights = [read(root / 'nightly-run.json') for root in (old, new)]
+    rows = [{row['sourceKey']: row for row in night['sourceResults']} for night in nights]
+    sources = {}
+    for key in sorted(rows[0].keys() | rows[1].keys()):
+        first, second = (side.get(key, {}) for side in rows)
+        fields = changes(first, second, TIMINGS)
+        if fields:
+            sources[key] = {'before': first.get('status'), 'after': second.get('status'),
+                            'error': second.get('error'), 'fields': fields}
     jobs = [{row['id']: row for row in read(root / 'jobs.json')} for root in (old, new)]
     changed = {}
     for key in sorted(jobs[0].keys() & jobs[1].keys()):
-        first, second = jobs[0][key], jobs[1][key]
-        fields = sorted(name for name in first.keys() | second.keys()
-                        if (name in first, first.get(name)) != (name in second, second.get(name)))
+        fields = changes(jobs[0][key], jobs[1][key])
         if fields:
             changed[key] = fields
     report = {
         'changedFiles': sorted(name for name in names if not same(name)),
-        'changedSources': {
-            key: {'before': rows[0][key]['status'], 'after': row['status'], 'error': row['error']}
-            for key, row in sorted(rows[1].items())
-            if (row['status'], row['error']) != (rows[0][key]['status'], rows[0][key]['error'])},
+        'changedSummary': changes(*nights, {'mode', 'sourceResults', 'executedBatches'}),
+        'changedSources': sources,
         'jobsAdded': sorted(jobs[1].keys() - jobs[0].keys()),
         'jobsRemoved': sorted(jobs[0].keys() - jobs[1].keys()),
         'jobsChanged': changed,

@@ -158,7 +158,7 @@ def test_a_saved_night_can_be_run_again_offline(replay, tmp_path):
     done = replay_night(built, before, night, tmp_path / "same")
     assert done.returncode == 0, done.stderr[-3000:]
     report = json.loads(done.stdout)
-    assert report == {"same": True, "changedFiles": [], "changedSources": {},
+    assert report == {"same": True, "changedFiles": [], "changedSummary": [], "changedSources": {},
                       "jobsAdded": [], "jobsRemoved": [], "jobsChanged": {}}
     # It cannot be sealed as a collected night.
     assert not (tmp_path / "same" / "input-provenance.json").exists()
@@ -190,6 +190,29 @@ def test_a_replay_refuses_another_starting_point(replay, tmp_path):
     done = replay_night(built, night, night, tmp_path / "output")
     assert done.returncode and "Is --before the state it started from?" in done.stderr
     assert not list(tmp_path.iterdir())
+
+
+def test_a_replay_reports_what_the_night_said_about_its_sources(replay, tmp_path):
+    night, other = replay[0] / "jobs" / "runtime", tmp_path / "other"
+    shutil.copytree(night, other)
+    summary = json.loads((other / "nightly-run.json").read_text())
+    first, second, *_, last = summary["sourceResults"]
+    first["completeSourceSnapshot"] = "changed"
+    second["workerElapsedSeconds"] = 999
+    last["sourceKey"] = "made-up"
+    summary["sourceFailures"] += 1
+    (other / "nightly-run.json").write_text(json.dumps(summary))
+    code = ("import json, sys\nfrom pathlib import Path\nfrom replay_night import differences\n"
+            "print(json.dumps(differences(*map(Path, sys.argv[1:]))))")
+    done = subprocess.run([sys.executable, "-c", code, str(night), str(other)], text=True,
+                          capture_output=True, cwd=ROOT / "tools", timeout=60)
+    report = json.loads(done.stdout)
+    assert not report["same"] and report["changedSummary"] == ["sourceFailures"]
+    gone = (set(report["changedSources"]) - {first["sourceKey"], "made-up"}).pop()
+    assert len(report["changedSources"]) == 3
+    assert report["changedSources"][first["sourceKey"]]["fields"] == ["completeSourceSnapshot"]
+    assert report["changedSources"]["made-up"]["before"] is None
+    assert report["changedSources"][gone]["after"] is None
 
 
 def test_a_replay_cannot_use_the_network():
