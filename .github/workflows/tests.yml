@@ -66,6 +66,7 @@ jobs:
           jobs/tests/test_live_pipeline.py
           jobs/tests/test_live_normalization.py
           jobs/tests/test_live_source_registry.py
+          jobs/tests/test_saved_error_detail.py
           jobs/tests/test_reconciliation.py
           jobs/tests/test_emply_decoding.py
           jobs/tests/test_overnight_source_recovery.py
