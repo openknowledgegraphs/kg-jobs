@@ -744,6 +744,7 @@ def test_all_viable_sources_run_network_free_without_publishing(tmp_path):
     assert {row["sourceKey"] for row in run["sourceResults"]} == TASK42_SOURCE_KEYS
     assert all(row["status"] == "refreshed" for row in run["sourceResults"])
     assert run["publicationPerformed"] is False
+    assert run["aggregatorRecordCount"] == 7  # at most two per source from jobs-snapshot.json
     assert published_jobs() == before
 
 
@@ -822,16 +823,10 @@ def test_nightly_batches_cover_every_production_source():
 
 
 @pytest.mark.skipif(not DISCOVERY.exists() or not AUDIT.exists() or not NIGHTLY_PLAN.exists() or not APPROVAL.exists(), reason="Private source audit bundle is not installed")
-def test_nightly_operational_contract_chains_into_catalog_generation_with_fallback():
+def test_nightly_schedule_matches_the_recorded_operational_plan():
     sources = task42_nightly.production_sources()
     batches = task42_nightly.bounded_parallel_batches(sources)
     plan = json.loads(NIGHTLY_PLAN.read_text(encoding="utf-8"))
-    jobs_workflow = (
-        REPO_ROOT / ".github" / "workflows" / "update-jobs.yml"
-    ).read_text(encoding="utf-8")
-    catalog_workflow = (
-        REPO_ROOT / ".github" / "workflows" / "update-data.yml"
-    ).read_text(encoding="utf-8")
 
     assert len(sources) == plan["fullIngestion"]["productionSourceCount"]
     assert len(batches) == plan["fullIngestion"]["batchCount"]
@@ -841,23 +836,6 @@ def test_nightly_operational_contract_chains_into_catalog_generation_with_fallba
     assert plan["fullIngestion"]["batchRequestCap"] == 128
     assert plan["discoveryMonitor"]["pageCount"] == 68
     assert plan["uncoveredOrganizations"] == 22
-    # The Task 42 plan records the original rollout. The current schedule is
-    # owned by the combined refresh workflow, not the individual jobs/publisher.
-    batch_workflow = (
-        REPO_ROOT / ".github" / "workflows" / "refresh-catalog-data.yml"
-    ).read_text(encoding="utf-8")
-    assert 'cron: "0 6 * * *"' in batch_workflow
-    assert 'uses: ./.github/workflows/update-jobs.yml' in batch_workflow
-    assert "secrets: inherit" in batch_workflow
-    assert "workflow_call:" in jobs_workflow
-    assert "schedule:" not in jobs_workflow
-    assert "schedule:" not in catalog_workflow
-    assert 'workflows: ["Refresh Resources Software and Jobs"]' in catalog_workflow
-    assert "github.event.workflow_run.conclusion == 'success'" in catalog_workflow
-    assert "UPSTREAM_CONCLUSION:" in catalog_workflow
-    assert "UPSTREAM_EVENT:" in catalog_workflow
-    assert "catalog_publication_gate.py" in catalog_workflow
-    assert "timeout-minutes: 192" in jobs_workflow
     assert plan["workflowOverheadBudgetSeconds"] == 720
     assert plan["worstCaseSeconds"] == task42_nightly.worst_case_seconds(
         source_batches=len(batches)

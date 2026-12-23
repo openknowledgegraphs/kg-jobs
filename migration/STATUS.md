@@ -68,4 +68,4 @@ Python 3.11 gave 508 passed and 15 skipped. The skipped tests read the private
 audit bundle, which is not committed here or in OKG.
 
 Tests of the OKG publisher, site and refresh workflow stay in OKG. The checks on
-the text of `update-jobs.yml` need to move here with the production workflow.
+the text of the refresh workflows need to move here with those workflows.
