@@ -77,6 +77,9 @@ names the sources and changes nothing when:
   it to `RETIRED_SOURCES` in `jobs/scripts/source_state.py` with the date and the
   reason. The next run that refreshes any source then drops its jobs, its saved state and
   every mention of it in other jobs and in the job history.
+  Until then, a single-source live run stops on that saved state. If the source is in
+  `TASK42_SOURCE_KEYS` (`jobs/scripts/task42_source_audit.py`), take it out there too
+  and lower the counts that go with it, or the nightly run stops.
 
 A runtime without any refresh record passes, because it looks like a first run. So
 losing the whole state is not detected here.
