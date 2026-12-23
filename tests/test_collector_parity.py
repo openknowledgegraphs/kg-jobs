@@ -191,6 +191,13 @@ def test_a_replay_refuses_another_starting_point(replay, tmp_path):
     assert done.returncode and "Is --before the state it started from?" in done.stderr
     assert not list(tmp_path.iterdir())
 
+    other = tmp_path / "other"
+    shutil.copytree(night, other)
+    provenance = json.loads((other / "input-provenance.json").read_text())
+    (other / "input-provenance.json").write_text(json.dumps({**provenance, "producerCommit": "0" * 40}))
+    done = replay_night(built, night, other, tmp_path / "output")
+    assert done.returncode and "used another catalog commit" in done.stderr
+
 
 def test_a_replay_reports_what_the_night_said_about_its_sources(replay, tmp_path):
     night, other = replay[0] / "jobs" / "runtime", tmp_path / "other"
