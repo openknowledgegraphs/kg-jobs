@@ -1,6 +1,7 @@
 import copy
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
@@ -113,3 +114,89 @@ def test_store_fetch_duplicate_and_out_of_order_offline(tmp_path, monkeypatch):
 def test_unknown_ref_rejected_before_network(tmp_path):
     with pytest.raises(ValueError, match='Untrusted'):
         c.fetch_snapshot({'producerRepository':c.PRODUCER,'ref':'refs/heads/main'}, tmp_path/'out')
+
+
+MIB = 1024 * 1024
+TTL = 'data/jobs/jobs.ttl'
+
+
+def test_file_limits_stay_below_what_github_accepts():
+    assert (c.WARN_FILE_BYTES, c.MAX_FILE_BYTES, c.MAX_TOTAL_BYTES) == (80*MIB, 95*MIB, 384*MIB)
+    assert c.MAX_FILE_BYTES < 100*MIB
+
+
+class PastSizeCheck(Exception):
+    pass
+
+
+@pytest.mark.parametrize('size,warns,fails', [
+    (80*MIB - 1, False, False), (80*MIB, True, False), (95*MIB, True, False), (95*MIB + 1, False, True)])
+def test_verify_at_the_real_thresholds(tmp_path, monkeypatch, capsys, size, warns, fails):
+    b = tmp_path/'bundle'; c.seal(runtime(tmp_path/'runtime'), b, 'b'*40)
+    with (b/TTL).open('r+b') as file:
+        file.truncate(size)  # sparse: takes no space on disk
+
+    def stop(_path):  # the next step after the size check; the file is not real Turtle
+        raise PastSizeCheck
+
+    monkeypatch.setattr(c, 'read', stop)
+    capsys.readouterr()
+    if fails:
+        with pytest.raises(ValueError, match=rf'size limit: {TTL} is 95\.0 MiB \({size} bytes\)'):
+            c.verify(b)
+    else:
+        with pytest.raises(PastSizeCheck):
+            c.verify(b)
+    out, err = capsys.readouterr()
+    assert out == ''
+    assert err == (f'Warning: snapshot file {TTL} is {size/MIB:.1f} MiB; '
+                   'the limit for one file is 95.0 MiB\n' if warns else '')
+
+
+def test_total_limit_still_applies(tmp_path, monkeypatch):
+    b = tmp_path/'bundle'; c.seal(runtime(tmp_path/'runtime'), b, 'b'*40)
+    total = sum(p.stat().st_size for p in b.rglob('*') if p.is_file())
+    monkeypatch.setattr(c, 'MAX_TOTAL_BYTES', total)
+    c.verify(b)
+    monkeypatch.setattr(c, 'MAX_TOTAL_BYTES', total - 1)
+    with pytest.raises(ValueError, match='all files together'):
+        c.verify(b)
+
+
+def test_fetch_checks_size_before_writing_and_warns_once(tmp_path, monkeypatch, capsys):
+    remote = tmp_path/'remote.git'; subprocess.run(['git', 'init', '--bare', '-q', str(remote)], check=True)
+    monkeypatch.setattr(c, 'URL', str(remote))
+    b = tmp_path/'bundle'; m = c.seal(runtime(tmp_path/'runtime'), b, 'b'*40)
+    pin = request(m, c.store_snapshot(b))
+    sizes = {name: (b/name).stat().st_size for name in c.FILES | {'snapshot.json'}}
+    name = max(sizes, key=sizes.get)
+    assert list(sizes.values()).count(sizes[name]) == 1
+    capsys.readouterr()
+
+    monkeypatch.setattr(c, 'MAX_FILE_BYTES', sizes[name])
+    monkeypatch.setattr(c, 'WARN_FILE_BYTES', sizes[name])
+    assert c.fetch_snapshot(pin, tmp_path/'at-limit') == m
+    out, err = capsys.readouterr()
+    assert out == '' and err.count('Warning') == 1 and name in err
+
+    monkeypatch.setattr(c, 'MAX_FILE_BYTES', sizes[name] - 1)
+    monkeypatch.setattr(Path, 'write_bytes', lambda *_: pytest.fail('a file was written before the size check'))
+    with pytest.raises(ValueError, match=f'size limit: {name} is'):
+        c.fetch_snapshot(pin, tmp_path/'over-limit')
+    assert not (tmp_path/'over-limit').exists()
+
+
+@pytest.mark.parametrize('command', ['seal', 'verify', 'store'])
+def test_commands_print_only_json_on_stdout_when_a_file_is_large(tmp_path, monkeypatch, capsys, command):
+    remote = tmp_path/'remote.git'; subprocess.run(['git', 'init', '--bare', '-q', str(remote)], check=True)
+    monkeypatch.setattr(c, 'URL', str(remote))
+    r = runtime(tmp_path/'runtime'); b = tmp_path/'bundle'; c.seal(r, b, 'b'*40)
+    arguments = [str(b)] if command != 'seal' else [
+        '--runtime', str(r), '--destination', str(tmp_path/'sealed'), '--code', 'b'*40]
+    monkeypatch.setattr(c, 'WARN_FILE_BYTES', 1)
+    monkeypatch.setattr(sys, 'argv', ['kg_jobs_contract', command, *arguments])
+    capsys.readouterr()
+    runpy.run_module('kg_jobs_contract', run_name='__main__')
+    out, err = capsys.readouterr()
+    assert isinstance(json.loads(out), dict)
+    assert err.count('Warning') == len(c.FILES) + 1 and TTL in err

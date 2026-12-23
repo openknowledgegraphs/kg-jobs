@@ -64,7 +64,10 @@ Omit `--parent` only for first creation. Storage uses compare-and-swap against
 fails rather than overwriting another snapshot. Consumers accept only that repository
 and ref, pin the exact commit/code/snapshot/input identities, verify Git ancestry and
 reject stale or rewritten delivery. Duplicate selection is safe. Artifact sizes and
-paths are bounded; producer code is never executed during consumption.
+paths are bounded; producer code is never executed during consumption. One file may be
+at most 95 MiB, because GitHub rejects files over 100 MiB, and all files together at
+most 384 MiB. From 80 MiB a file gives a warning on stderr, which does not fail the
+command or change its JSON output.
 
 The reviewable request JSON contains `producerRepository`, `ref`, `commit`, `code`,
 `snapshotId` and `inputCatalog` (commit, generationId, manifestSha256). It is a trusted
