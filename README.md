@@ -68,6 +68,26 @@ outputs. It never promotes or publishes those outputs. New workspaces do not
 inherit previous runtime automatically: migrate reviewed last-good source state
 and identity history explicitly before any production use.
 
+### Run a saved night again, offline
+
+To see what a code change does to real responses, without asking any source:
+
+```sh
+python tools/replay_night.py --workspace /tmp/kg-jobs-workspace \
+  --expected-commit FULL_40_CHARACTER_COMMIT \
+  --before /path/to/runtime-before --night /path/to/runtime-after --output /tmp/replayed
+```
+
+`--before` is a copy of `jobs/runtime` as that night started, `--night` a copy as it
+ended. Each source that night refreshed gets its saved response again; the others fail or
+wait as they did. The clock is that night's. The report lists the files, sources and jobs
+that came out differently; with the same code and catalog, that is nothing.
+
+The network is refused in the process, and no keys are needed. A replay cannot be sealed
+as a snapshot. It starts from the saved response, so it does not cover how a response is
+requested. A source that failed that night has no saved response, so a fix for it
+does not show.
+
 ## Tests
 
 ```sh
