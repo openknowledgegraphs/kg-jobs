@@ -1,0 +1,2456 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T06:03:02Z",
+  "method": "one bounded GET per careers page; see jobs/scripts/source_coverage.py",
+  "note": "Leads for review. No entry admits a source; admission goes through sources.ttl review. \"unreachable\" means one automated request on the probe date did not return a usable page; it says nothing about the organization, or whether the page opens in a browser.",
+  "counts": {
+    "connected": 39,
+    "source in review": 1,
+    "connect now": 3,
+    "needs an adapter": 5,
+    "bespoke page": 13,
+    "no listings found": 36,
+    "unreachable": 16,
+    "no careers page": 40,
+    "not checked": 0
+  },
+  "organizations": [
+    {
+      "identifier": "academia-valenciana-de-la-llengua",
+      "name": "Acadèmia Valenciana de la Llengua",
+      "organizationIri": "https://openknowledgegraphs.com/organization/academia-valenciana-de-la-llengua/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "accenture",
+      "name": "Accenture",
+      "organizationIri": "https://openknowledgegraphs.com/organization/accenture/",
+      "careersPage": "https://www.accenture.com/us-en/careers",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-accenture",
+            "adapter": "firstparty-workday-keyword"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "african-studies-centre-leiden",
+      "name": "African Studies Centre Leiden",
+      "organizationIri": "https://openknowledgegraphs.com/organization/african-studies-centre-leiden/",
+      "careersPage": "https://careers.universiteitleiden.nl/search/",
+      "reviewStatus": "unreviewed",
+      "status": "connect now",
+      "evidence": {
+        "url": "https://careers.universiteitleiden.nl/search/",
+        "finalUrl": "https://careers.universiteitleiden.nl/search/",
+        "httpStatus": 200,
+        "platforms": [
+          "successfactors"
+        ],
+        "platformLinks": [
+          "https://rmkcdn.successfactors.com/240eb92a/155e6850-7d70-4aa0-a9a8-9.ico",
+          "https://rmkcdn.successfactors.com/240eb92a/bf7e0b5e-b3ec-4dc5-9074-4.css"
+        ],
+        "adapter": [
+          "successfactors"
+        ],
+        "careersMonitorBaseline": {
+          "finalUrl": "https://careers.universiteitleiden.nl/search/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "agence-bibliographique-de-l-enseignement-superieur",
+      "name": "Agence bibliographique de l'enseignement supérieur",
+      "organizationIri": "https://openknowledgegraphs.com/organization/agence-bibliographique-de-l-enseignement-superieur/",
+      "careersPage": "https://abes.fr/l-abes/abes-pratique/l-abes-recrute/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://abes.fr/l-abes/abes-pratique/l-abes-recrute/",
+        "finalUrl": "https://abes.fr/l-abes/abes-pratique/l-abes-recrute/",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://abes.fr/l-abes/abes-pratique/l-abes-recrute/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "allotrope-foundation",
+      "name": "Allotrope Foundation",
+      "organizationIri": "https://openknowledgegraphs.com/organization/allotrope-foundation/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "amazon",
+      "name": "Amazon",
+      "organizationIri": "https://openknowledgegraphs.com/organization/amazon/",
+      "careersPage": "https://www.amazon.jobs/en/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-amazon",
+            "adapter": "firstparty-amazon-jobs"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "american-association-for-state-and-local-history",
+      "name": "American Association for State and Local History",
+      "organizationIri": "https://openknowledgegraphs.com/organization/american-association-for-state-and-local-history/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "american-folklife-center",
+      "name": "American Folklife Center",
+      "organizationIri": "https://openknowledgegraphs.com/organization/american-folklife-center/",
+      "careersPage": "https://www.loc.gov/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.loc.gov/careers/",
+        "finalUrl": "https://www.loc.gov/careers/",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.loc.gov/careers/",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "american-folklore-society",
+      "name": "American Folklore Society",
+      "organizationIri": "https://openknowledgegraphs.com/organization/american-folklore-society/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "american-psychiatric-association",
+      "name": "American Psychiatric Association",
+      "organizationIri": "https://openknowledgegraphs.com/organization/american-psychiatric-association/",
+      "careersPage": "https://www.psychiatry.org/about-apa/work-at-apa",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.psychiatry.org/about-apa/work-at-apa",
+        "finalUrl": "https://www.psychiatry.org/about-apa/work-at-apa",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.psychiatry.org/about-apa/work-at-apa",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "andalusian-institute-of-historical-heritage",
+      "name": "Andalusian Institute of Historical Heritage",
+      "organizationIri": "https://openknowledgegraphs.com/organization/andalusian-institute-of-historical-heritage/",
+      "careersPage": "https://www.juntadeandalucia.es/organismos/iaph/estructura/transparencia/empleo-publico/ofertas-empleo.html",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.juntadeandalucia.es/organismos/iaph/estructura/transparencia/empleo-publico/ofertas-empleo.html",
+        "finalUrl": "https://www.juntadeandalucia.es/organismos/iaph/estructura/transparencia/empleo-publico/ofertas-empleo.html",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.juntadeandalucia.es/organismos/iaph/estructura/transparencia/empleo-publico/ofertas-empleo.html",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "apache-software-foundation",
+      "name": "Apache Software Foundation",
+      "organizationIri": "https://openknowledgegraphs.com/organization/apache-software-foundation/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "arcade-data-ltd",
+      "name": "Arcade Data Ltd",
+      "organizationIri": "https://openknowledgegraphs.com/organization/arcade-data-ltd/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "artsy",
+      "name": "Artsy",
+      "organizationIri": "https://openknowledgegraphs.com/organization/artsy/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-artsy",
+            "adapter": "firstparty-ashby"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "australian-institute-of-aboriginal-and-torres-strait-islander-studies",
+      "name": "Australian Institute of Aboriginal and Torres Strait Islander Studies",
+      "organizationIri": "https://openknowledgegraphs.com/organization/australian-institute-of-aboriginal-and-torres-strait-islander-studies/",
+      "careersPage": "https://aiatsis.gov.au/about/work-us/current-vacancies",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://aiatsis.gov.au/about/work-us/current-vacancies",
+        "finalUrl": "https://aiatsis.gov.au/about/work-us/current-vacancies",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://aiatsis.gov.au/about/work-us/current-vacancies",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "baidu",
+      "name": "Baidu",
+      "organizationIri": "https://openknowledgegraphs.com/organization/baidu/",
+      "careersPage": "https://talent.baidu.com/jobs/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://talent.baidu.com/jobs/",
+        "finalUrl": "https://talent.baidu.com/jobs/",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://talent.baidu.com/jobs/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "bibliographic-standards-committee-of-the-rare-books-and-manuscripts-section",
+      "name": "Bibliographic Standards Committee of the Rare Books and Manuscripts Section",
+      "organizationIri": "https://openknowledgegraphs.com/organization/bibliographic-standards-committee-of-the-rare-books-and-manuscripts-section/",
+      "careersPage": "https://www.ala.org/aboutala/contactus/workatala",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.ala.org/aboutala/contactus/workatala",
+        "finalUrl": "https://www.ala.org/aboutala/contactus/workatala",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.ala.org/aboutala/contactus/workatala",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "biblioteca-nacional-de-espana",
+      "name": "Biblioteca Nacional de España",
+      "organizationIri": "https://openknowledgegraphs.com/organization/biblioteca-nacional-de-espana/",
+      "careersPage": "https://www.bne.es/convocatorias",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.bne.es/convocatorias",
+        "finalUrl": "https://www.bne.es/convocatorias",
+        "httpStatus": 403,
+        "retrievalError": "DiscoveryMonitorError:response-exceeded-512000-byte-cap",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.bne.es/convocatorias",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "biblioteksentralen",
+      "name": "Biblioteksentralen",
+      "organizationIri": "https://openknowledgegraphs.com/organization/biblioteksentralen/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "bibliotheque-de-l-universite-laval",
+      "name": "Bibliothèque de l'Université Laval",
+      "organizationIri": "https://openknowledgegraphs.com/organization/bibliotheque-de-l-universite-laval/",
+      "careersPage": "https://www.rh.ulaval.ca/travailler-a-luniversite-laval/carriere-en-ressources-informationnelles-et-archivistiques",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.rh.ulaval.ca/travailler-a-luniversite-laval/carriere-en-ressources-informationnelles-et-archivistiques",
+        "finalUrl": "https://www.rh.ulaval.ca/travailler-a-luniversite-laval/carriere-en-ressources-informationnelles-et-archivistiques",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.rh.ulaval.ca/travailler-a-luniversite-laval/carriere-en-ressources-informationnelles-et-archivistiques",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "bibliotheque-nationale-de-france",
+      "name": "Bibliothèque nationale de France",
+      "organizationIri": "https://openknowledgegraphs.com/organization/bibliotheque-nationale-de-france/",
+      "careersPage": "https://emploi.bnf.fr/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://emploi.bnf.fr/",
+        "finalUrl": "https://emploi.bnf.fr/",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://emploi.bnf.fr/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "blackcat-informatics-inc",
+      "name": "Blackcat Informatics Inc.",
+      "organizationIri": "https://openknowledgegraphs.com/organization/blackcat-informatics-inc/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "bloomberg",
+      "name": "Bloomberg L.P.",
+      "organizationIri": "https://openknowledgegraphs.com/organization/bloomberg/",
+      "careersPage": "https://www.bloomberg.com/company/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.bloomberg.com/company/careers/",
+        "finalUrl": "https://www.bloomberg.com/company/careers/",
+        "httpStatus": 403,
+        "retrievalError": "http-403"
+      }
+    },
+    {
+      "identifier": "british-museum",
+      "name": "British Museum",
+      "organizationIri": "https://openknowledgegraphs.com/organization/british-museum/",
+      "careersPage": "https://www.britishmuseum.org/about-us/jobs",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.britishmuseum.org/about-us/jobs",
+        "finalUrl": "https://www.britishmuseum.org/about-us/jobs",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.britishmuseum.org/about-us/jobs",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "cambridge-semantics",
+      "name": "Cambridge Semantics",
+      "organizationIri": "https://openknowledgegraphs.com/organization/cambridge-semantics/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "canadian-heritage-information-network",
+      "name": "Canadian Heritage Information Network",
+      "organizationIri": "https://openknowledgegraphs.com/organization/canadian-heritage-information-network/",
+      "careersPage": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page2440?classificationInfos=&departments=93&locationsFilter=&log=false&officialLanguage=&search=Search+jobs&selectionProcessNumber=&tab=2&title=&toggleLanguage=en",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page2440?classificationInfos=&departments=93&locationsFilter=&log=false&officialLanguage=&search=Search+jobs&selectionProcessNumber=&tab=2&title=&toggleLanguage=en",
+        "finalUrl": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page2440?classificationInfos=&departments=93&locationsFilter=&log=false&officialLanguage=&search=Search+jobs&selectionProcessNumber=&tab=2&title=&toggleLanguage=en",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://emploisfp-psjobs.cfp-psc.gc.ca/psrs-srfp/applicant/page2440?classificationInfos=&departments=93&locationsFilter=&log=false&officialLanguage=&search=Search+jobs&selectionProcessNumber=&tab=2&title=&toggleLanguage=en",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "capital-one",
+      "name": "Capital One",
+      "organizationIri": "https://openknowledgegraphs.com/organization/capital-one/",
+      "careersPage": "https://www.capitalonecareers.com/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-capital-one",
+            "adapter": "firstparty-workday-keyword"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "centre-international-detude-des-textiles-anciens",
+      "name": "Centre International d’Etude des Textiles Anciens",
+      "organizationIri": "https://openknowledgegraphs.com/organization/centre-international-detude-des-textiles-anciens/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "cochrane",
+      "name": "Cochrane",
+      "organizationIri": "https://openknowledgegraphs.com/organization/cochrane/",
+      "careersPage": "https://www.cochrane.org/about-us/jobs",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://www.cochrane.org/about-us/jobs",
+        "finalUrl": "https://www.cochrane.org/about-us/jobs",
+        "httpStatus": 206,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.cochrane.org/about-us/jobs",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "consejo-nacional-de-investigaciones-cientificas-y-tecnicas-centro-argentino-de-informacion-cientifica-y-tecnologica",
+      "name": "Consejo Nacional de Investigaciones Científicas y Técnicas, Centro Argentino de Información Científica y Tecnológica",
+      "organizationIri": "https://openknowledgegraphs.com/organization/consejo-nacional-de-investigaciones-cientificas-y-tecnicas-centro-argentino-de-informacion-cientifica-y-tecnologica/",
+      "careersPage": "https://convocatorias.conicet.gov.ar/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://convocatorias.conicet.gov.ar/",
+        "finalUrl": "https://convocatorias.conicet.gov.ar/",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://convocatorias.conicet.gov.ar/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "creative-commons-uruguay",
+      "name": "Creative Commons Uruguay",
+      "organizationIri": "https://openknowledgegraphs.com/organization/creative-commons-uruguay/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "crowdstrike",
+      "name": "CrowdStrike",
+      "organizationIri": "https://openknowledgegraphs.com/organization/crowdstrike/",
+      "careersPage": "https://www.crowdstrike.com/en-us/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-crowdstrike",
+            "adapter": "firstparty-workday-keyword"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "danish-bibliographic-centre",
+      "name": "Danish Bibliographic Centre",
+      "organizationIri": "https://openknowledgegraphs.com/organization/danish-bibliographic-centre/",
+      "careersPage": "https://dbcdigital.dk/karriere/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-danish-bibliographic-centre",
+            "adapter": "firstparty-emply"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "data-world",
+      "name": "data.world",
+      "organizationIri": "https://openknowledgegraphs.com/organization/data-world/",
+      "careersPage": "https://data.world/company/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "connect now",
+      "evidence": {
+        "url": "https://data.world/company/careers/",
+        "finalUrl": "https://data.world/company/careers/",
+        "httpStatus": 206,
+        "platforms": [
+          "greenhouse"
+        ],
+        "platformLinks": [
+          "https://boards.greenhouse.io/embed/job_board/js?for=dataworld"
+        ],
+        "adapter": [
+          "greenhouse"
+        ],
+        "careersMonitorBaseline": {
+          "finalUrl": "https://data.world/company/careers/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "databricks",
+      "name": "Databricks",
+      "organizationIri": "https://openknowledgegraphs.com/organization/databricks/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-databricks",
+            "adapter": "firstparty-greenhouse"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "defense-logistics-agency",
+      "name": "Defense Logistics Agency",
+      "organizationIri": "https://openknowledgegraphs.com/organization/defense-logistics-agency/",
+      "careersPage": "https://www.dla.mil/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.dla.mil/careers/",
+        "finalUrl": "https://www.dla.mil/careers/",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.dla.mil/careers/",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "eccenca",
+      "name": "eccenca",
+      "organizationIri": "https://openknowledgegraphs.com/organization/eccenca/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-eccenca",
+            "adapter": "firstparty-eccenca"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "election-assistance-commission",
+      "name": "Election Assistance Commission",
+      "organizationIri": "https://openknowledgegraphs.com/organization/election-assistance-commission/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "elnet-consortium",
+      "name": "ELNET Consortium",
+      "organizationIri": "https://openknowledgegraphs.com/organization/elnet-consortium/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "embl-s-european-bioinformatics-institute",
+      "name": "EMBL's European Bioinformatics Institute",
+      "organizationIri": "https://openknowledgegraphs.com/organization/embl-s-european-bioinformatics-institute/",
+      "careersPage": "https://www.ebi.ac.uk/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-embl-ebi",
+            "adapter": "firstparty-workday"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "enterprise-knowledge",
+      "name": "Enterprise Knowledge",
+      "organizationIri": "https://openknowledgegraphs.com/organization/enterprise-knowledge/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-enterprise-knowledge",
+            "adapter": "firstparty-schema"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "european-commission",
+      "name": "European Commission",
+      "organizationIri": "https://openknowledgegraphs.com/organization/european-commission/",
+      "careersPage": "https://commission.europa.eu/get-involved/jobs-european-commission_en",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://commission.europa.eu/get-involved/jobs-european-commission_en",
+        "finalUrl": "https://commission.europa.eu/about/careers_en",
+        "httpStatus": 206,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://commission.europa.eu/get-involved/jobs-european-commission_en",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "european-holocaust-research-infrastructure",
+      "name": "European Holocaust Research Infrastructure",
+      "organizationIri": "https://openknowledgegraphs.com/organization/european-holocaust-research-infrastructure/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "european-institute-for-gender-equality",
+      "name": "European Institute for Gender Equality",
+      "organizationIri": "https://openknowledgegraphs.com/organization/european-institute-for-gender-equality/",
+      "careersPage": "https://eige.europa.eu/about/recruitment",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://eige.europa.eu/about/recruitment",
+        "finalUrl": "https://eige.europa.eu/about/recruitment",
+        "httpStatus": 206,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://eige.europa.eu/about/recruitment",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "finnish-terminology-centre-tsk",
+      "name": "Finnish Terminology Centre",
+      "organizationIri": "https://openknowledgegraphs.com/organization/finnish-terminology-centre-tsk/",
+      "careersPage": "https://sanastokeskus.fi/tsk/fi/avoimet_ty%C3%B6paikat-35.html",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://sanastokeskus.fi/tsk/fi/avoimet_ty%C3%B6paikat-35.html",
+        "finalUrl": "https://sanastokeskus.fi/tsk/fi/avoimet_ty%C3%B6paikat-35.html",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://sanastokeskus.fi/tsk/fi/avoimet_ty%C3%B6paikat-35.html",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "franz-inc",
+      "name": "Franz Inc.",
+      "organizationIri": "https://openknowledgegraphs.com/organization/franz-inc/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "free-university-of-bozen-bolzano",
+      "name": "Free University of Bozen-Bolzano",
+      "organizationIri": "https://openknowledgegraphs.com/organization/free-university-of-bozen-bolzano/",
+      "careersPage": "https://www.unibz.it/it/home/position-calls/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.unibz.it/it/home/position-calls/",
+        "finalUrl": "https://www.unibz.it/it/home/position-calls",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.unibz.it/it/home/position-calls",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "french-interministerial-service-of-archives",
+      "name": "French Interministerial Service of Archives",
+      "organizationIri": "https://openknowledgegraphs.com/organization/french-interministerial-service-of-archives/",
+      "careersPage": "https://francearchives.gouv.fr/fr/emplois",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://francearchives.gouv.fr/fr/emplois",
+        "finalUrl": "https://francearchives.gouv.fr/fr/emplois",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://francearchives.gouv.fr/fr/emplois",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "general-services-administration",
+      "name": "General Services Administration",
+      "organizationIri": "https://openknowledgegraphs.com/organization/general-services-administration/",
+      "careersPage": "https://www.gsa.gov/about-gsa/find-apply-for-and-land-a-job-at-gsa",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.gsa.gov/about-gsa/find-apply-for-and-land-a-job-at-gsa",
+        "finalUrl": "https://www.gsa.gov/about-gsa/careers",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.gsa.gov/about-gsa/find-apply-for-and-land-a-job-at-gsa",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "geoscience-terminology-working-group",
+      "name": "Geoscience Terminology Working Group",
+      "organizationIri": "https://openknowledgegraphs.com/organization/geoscience-terminology-working-group/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "german-national-library",
+      "name": "German National Library",
+      "organizationIri": "https://openknowledgegraphs.com/organization/german-national-library/",
+      "careersPage": "https://www.dnb.de/sinnvollesschaffen",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.dnb.de/sinnvollesschaffen",
+        "finalUrl": "https://www.dnb.de/DE/Beruf-Karriere/berufKarriere_node.html",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.dnb.de/DE/Beruf-Karriere/berufKarriere_node.html",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "getty-research-institute",
+      "name": "Getty Research Institute",
+      "organizationIri": "https://openknowledgegraphs.com/organization/getty-research-institute/",
+      "careersPage": "https://jobs-getty.icims.com/jobs/intro",
+      "reviewStatus": "unreviewed",
+      "status": "needs an adapter",
+      "evidence": {
+        "url": "https://jobs-getty.icims.com/jobs/intro",
+        "finalUrl": "https://jobs-getty.icims.com/jobs/intro",
+        "httpStatus": 200,
+        "platforms": [
+          "icims"
+        ],
+        "platformLinks": [
+          "https://cdn02.icims.com/a/images.icims.com/content/platform_190.1.0.261130-7a1b5bca3a7-11-pg-2/script/common/icims.js",
+          "https://cdn02.icims.com/a/images.icims.com/content/platform_190.1.0.261130-7a1b5bca3a7-11-pg-2/script/lib/domreplacement/domReplacement.js",
+          "https://cdn02.icims.com/a/images.icims.com/content/platform_190.1.0.261130-7a1b5bca3a7-11-pg-2/script/portal/utils.js",
+          "https://jobs-getty.icims.com/",
+          "https://jobs-getty.icims.com/Search/"
+        ],
+        "careersMonitorBaseline": {
+          "finalUrl": "https://jobs-getty.icims.com/jobs/intro",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "graphwise",
+      "name": "Graphwise",
+      "organizationIri": "https://openknowledgegraphs.com/organization/graphwise/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-graphwise",
+            "adapter": "firstparty-graphwise"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "helsinki-university-library",
+      "name": "Helsinki University Library",
+      "organizationIri": "https://openknowledgegraphs.com/organization/helsinki-university-library/",
+      "careersPage": "https://www.helsinki.fi/en/about-us/careers/open-positions",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://www.helsinki.fi/en/about-us/careers/open-positions",
+        "finalUrl": "https://www.helsinki.fi/en/about-us/careers/open-positions",
+        "httpStatus": 206,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.helsinki.fi/en/about-us/careers/open-positions",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "hp-labs",
+      "name": "HP Labs",
+      "organizationIri": "https://openknowledgegraphs.com/organization/hp-labs/",
+      "careersPage": "https://jobs.hp.com/",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://jobs.hp.com/",
+        "finalUrl": "https://jobs.hp.com/",
+        "httpStatus": 200,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://jobs.hp.com/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "hungarian-academy-of-sciences",
+      "name": "Hungarian Academy of Sciences",
+      "organizationIri": "https://openknowledgegraphs.com/organization/hungarian-academy-of-sciences/",
+      "careersPage": "https://mta.hu/allasok",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://mta.hu/allasok",
+        "finalUrl": "https://mta.hu/allasok",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://mta.hu/allasok",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "iab-technology-laboratory",
+      "name": "IAB Technology Laboratory",
+      "organizationIri": "https://openknowledgegraphs.com/organization/iab-technology-laboratory/",
+      "careersPage": "https://iabtechlab.com/tech-lab-careers/",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://iabtechlab.com/tech-lab-careers/",
+        "finalUrl": "https://iabtechlab.com/tech-lab-careers/",
+        "httpStatus": 406,
+        "retrievalError": "http-406",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://iabtechlab.com/tech-lab-careers/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "ilo-library",
+      "name": "ILO Library",
+      "organizationIri": "https://openknowledgegraphs.com/organization/ilo-library/",
+      "careersPage": "https://www.ilo.org/about-ilo/employment-opportunities",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://www.ilo.org/about-ilo/employment-opportunities",
+        "finalUrl": "https://www.ilo.org/about-ilo/employment-opportunities",
+        "httpStatus": 206,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.ilo.org/about-ilo/employment-opportunities",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "institute-of-electrical-and-electronics-engineers",
+      "name": "Institute of Electrical and Electronics Engineers",
+      "organizationIri": "https://openknowledgegraphs.com/organization/institute-of-electrical-and-electronics-engineers/",
+      "careersPage": "https://ieee.taleo.net/careersection/2/jobsearch.ftl?lang=en",
+      "reviewStatus": "unreviewed",
+      "status": "needs an adapter",
+      "evidence": {
+        "url": "https://ieee.taleo.net/careersection/2/jobsearch.ftl?lang=en",
+        "finalUrl": "https://ieee.taleo.net/careersection/2/jobsearch.ftl?lang=en",
+        "httpStatus": 200,
+        "platforms": [
+          "taleo"
+        ],
+        "platformLinks": [
+          "https://ieee.taleo.net/careersection/2/jobsearch.ftl?lang=en",
+          "https://ieee.taleo.net/careersection/2/mysearches.ftl",
+          "https://ieee.taleo.net/careersection/2026PRD.1.6.9.3.0/UIStyleSheet.dcss?styleSheet=FSIEEE+Theme+v4×tamp=1796703612054",
+          "https://ieee.taleo.net/careersection/2026PRD.1.6.9.3.0/css/advanced-search-panel.css",
+          "https://ieee.taleo.net/careersection/2026PRD.1.6.9.3.0/css/faceted_search.css"
+        ],
+        "careersMonitorBaseline": {
+          "finalUrl": "https://ieee.taleo.net/careersection/2/jobsearch.ftl?lang=en",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "institute-of-scientific-and-technical-information",
+      "name": "Institute of Scientific and Technical Information",
+      "organizationIri": "https://openknowledgegraphs.com/organization/institute-of-scientific-and-technical-information/",
+      "careersPage": "https://www.inist.fr/qui/inist-recrute/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-institute-of-scientific-and-technical-information",
+            "adapter": "firstparty-cnrs-unit-detail"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "institute-of-scientific-and-technical-information-of-china",
+      "name": "Institute of Scientific and Technical Information of China",
+      "organizationIri": "https://openknowledgegraphs.com/organization/institute-of-scientific-and-technical-information-of-china/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "inter-university-consortium-for-political-and-social-research",
+      "name": "Inter-university Consortium for Political and Social Research",
+      "organizationIri": "https://openknowledgegraphs.com/organization/inter-university-consortium-for-political-and-social-research/",
+      "careersPage": "https://www.icpsr.umich.edu/sites/icpsr/about/careers",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-inter-university-consortium-for-political-and-social-research",
+            "adapter": "firstparty-drupal-rss-detail"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "international-commission-on-stratigraphy",
+      "name": "International Commission on Stratigraphy",
+      "organizationIri": "https://openknowledgegraphs.com/organization/international-commission-on-stratigraphy/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "jpmorgan-chase",
+      "name": "JPMorganChase",
+      "organizationIri": "https://openknowledgegraphs.com/organization/jpmorgan-chase/",
+      "careersPage": "https://careers.jpmorgan.com/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-jpmorgan-chase",
+            "adapter": "firstparty-oracle-recruiting"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "laboratory-for-telecommunication-sciences",
+      "name": "Laboratory for Telecommunication Sciences",
+      "organizationIri": "https://openknowledgegraphs.com/organization/laboratory-for-telecommunication-sciences/",
+      "careersPage": "https://www.ltsnet.net/careers.html",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://www.ltsnet.net/careers.html",
+        "finalUrl": "https://www.ltsnet.net/careers.html",
+        "httpStatus": 206,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.ltsnet.net/careers.html",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "library-and-archives-canada",
+      "name": "Library and Archives Canada",
+      "organizationIri": "https://openknowledgegraphs.com/organization/library-and-archives-canada/",
+      "careersPage": "https://www.canada.ca/en/library-archives/corporate/join-team/career.html",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.canada.ca/en/library-archives/corporate/join-team/career.html",
+        "finalUrl": "https://www.canada.ca/en/library-archives/corporate/join-team/career.html",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.canada.ca/en/library-archives/corporate/join-team/career.html",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "library-network-of-western-switzerland",
+      "name": "Library Network of Western Switzerland",
+      "organizationIri": "https://openknowledgegraphs.com/organization/library-network-of-western-switzerland/",
+      "careersPage": "https://www.rero.ch/en/a-propos/jobs",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.rero.ch/en/a-propos/jobs",
+        "finalUrl": "https://www.rero.ch/en/a-propos/jobs",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.rero.ch/en/a-propos/jobs",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "library-of-congress",
+      "name": "Library of Congress",
+      "organizationIri": "https://openknowledgegraphs.com/organization/library-of-congress/",
+      "careersPage": "https://www.loc.gov/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.loc.gov/careers/",
+        "finalUrl": "https://www.loc.gov/careers/",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.loc.gov/careers/",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "linux-foundation",
+      "name": "Linux Foundation",
+      "organizationIri": "https://openknowledgegraphs.com/organization/linux-foundation/",
+      "careersPage": "https://careers.linuxfoundation.org/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-linux-foundation",
+            "adapter": "firstparty-teamtailor"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "mariano-moreno-national-library",
+      "name": "Mariano Moreno National Library",
+      "organizationIri": "https://openknowledgegraphs.com/organization/mariano-moreno-national-library/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "marklogic",
+      "name": "MarkLogic",
+      "organizationIri": "https://openknowledgegraphs.com/organization/marklogic/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "memgraph",
+      "name": "Memgraph",
+      "organizationIri": "https://openknowledgegraphs.com/organization/memgraph/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "metaphacts",
+      "name": "metaphacts",
+      "organizationIri": "https://openknowledgegraphs.com/organization/metaphacts/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-metaphacts",
+            "adapter": "firstparty-pinpoint"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "metaweb",
+      "name": "Metaweb",
+      "organizationIri": "https://openknowledgegraphs.com/organization/metaweb/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "metropolitan-museum-of-art",
+      "name": "Metropolitan Museum of Art",
+      "organizationIri": "https://openknowledgegraphs.com/organization/metropolitan-museum-of-art/",
+      "careersPage": "https://www.metmuseum.org/opportunities/careers",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-metropolitan-museum-of-art",
+            "adapter": "firstparty-workday"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "microsoft-research",
+      "name": "Microsoft Research",
+      "organizationIri": "https://openknowledgegraphs.com/organization/microsoft-research/",
+      "careersPage": "https://www.microsoft.com/en-us/research/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-microsoft-research",
+            "adapter": "firstparty-microsoft-research"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "ministry-of-justice",
+      "name": "Ministry of Justice",
+      "organizationIri": "https://openknowledgegraphs.com/organization/ministry-of-justice/",
+      "careersPage": "https://valtiolle.fi/en/employers/ministry-for-justice/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://valtiolle.fi/en/employers/ministry-for-justice/",
+        "finalUrl": "https://valtiolle.fi/en/employers/ministry-for-justice/",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://valtiolle.fi/en/employers/ministry-for-justice/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "museum-of-the-city-of-rio-de-janeiro",
+      "name": "Museum of the City of Rio de Janeiro",
+      "organizationIri": "https://openknowledgegraphs.com/organization/museum-of-the-city-of-rio-de-janeiro/",
+      "careersPage": "https://rio.rj.gov.br/web/portaldeconcursos/home",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://rio.rj.gov.br/web/portaldeconcursos/home",
+        "finalUrl": "https://rio.rj.gov.br/web/portaldeconcursos/home",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://rio.rj.gov.br/web/portaldeconcursos/home",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-australia",
+      "name": "National Library of Australia",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-australia/",
+      "careersPage": "https://www.library.gov.au/visit/about-us/work-us",
+      "reviewStatus": "unreviewed",
+      "status": "needs an adapter",
+      "evidence": {
+        "url": "https://www.library.gov.au/visit/about-us/work-us",
+        "finalUrl": "https://www.library.gov.au/visit/about-us/work-us",
+        "httpStatus": 206,
+        "platforms": [
+          "nga"
+        ],
+        "platformLinks": [
+          "https://nla.nga.net.au/cp/"
+        ],
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.library.gov.au/visit/about-us/work-us",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-brazil",
+      "name": "National Library of Brazil",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-brazil/",
+      "careersPage": "https://www.gov.br/bn/pt-br/acesso-a-informacao-2/servidores",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.gov.br/bn/pt-br/acesso-a-informacao-2/servidores",
+        "finalUrl": "https://www.gov.br/bn/pt-br/acesso-a-informacao-2/servidores",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.gov.br/bn/pt-br/acesso-a-informacao-2/servidores",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-catalonia",
+      "name": "National Library of Catalonia",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-catalonia/",
+      "careersPage": "https://www.bnc.cat/Treballar-a-la-BC",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.bnc.cat/Treballar-a-la-BC",
+        "finalUrl": null,
+        "httpStatus": null,
+        "retrievalError": "SSLError:certificate-verify-failed",
+        "careersMonitorBaseline": {
+          "finalUrl": null,
+          "httpStatus": null
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-colombia",
+      "name": "National Library of Colombia",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-colombia/",
+      "careersPage": "https://mincultura.gov.co/secretaria-general/grupo-de-gestion-humana/Paginas/default.aspx",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://mincultura.gov.co/secretaria-general/grupo-de-gestion-humana/Paginas/default.aspx",
+        "finalUrl": "https://mincultura.gov.co/secretaria-general/grupo-de-gestion-humana/Paginas/default.aspx",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://mincultura.gov.co/secretaria-general/grupo-de-gestion-humana/Paginas/default.aspx",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-finland",
+      "name": "National Library of Finland",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-finland/",
+      "careersPage": "https://www.kansalliskirjasto.fi/fi/tietoa-kansalliskirjastosta/kansalliskirjasto-tyonantajana",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.kansalliskirjasto.fi/fi/tietoa-kansalliskirjastosta/kansalliskirjasto-tyonantajana",
+        "finalUrl": "https://www.kansalliskirjasto.fi/fi/tietoa-kansalliskirjastosta/kansalliskirjasto-tyonantajana",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.kansalliskirjasto.fi/fi/tietoa-kansalliskirjastosta/kansalliskirjasto-tyonantajana",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-luxembourg",
+      "name": "National Library of Luxembourg",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-luxembourg/",
+      "careersPage": "https://bnl.public.lu/fr/support/offres-emploi.html",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://bnl.public.lu/fr/support/offres-emploi.html",
+        "finalUrl": "https://bnl.public.lu/fr/support/offres-emploi.html",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://bnl.public.lu/fr/support/offres-emploi.html",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-norway",
+      "name": "National Library of Norway",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-norway/",
+      "careersPage": "https://www.nb.no/om-nb/ledige-stillinger/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-national-library-of-norway",
+            "adapter": "firstparty-webcruiter"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "national-library-of-portugal",
+      "name": "National Library of Portugal",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-portugal/",
+      "careersPage": "https://www.bnportugal.gov.pt/index.php?option=com_content&view=article&id=83&Itemid=92&lang=pt",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.bnportugal.gov.pt/index.php?option=com_content&view=article&id=83&Itemid=92&lang=pt",
+        "finalUrl": "https://www.bnportugal.gov.pt/index.php?option=com_content&view=article&id=83&Itemid=92&lang=pt",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.bnportugal.gov.pt/index.php?option=com_content&view=article&id=83&Itemid=92&lang=pt",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-romania",
+      "name": "National Library of Romania",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-romania/",
+      "careersPage": "https://bibnat.ro/angajari/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://bibnat.ro/angajari/",
+        "finalUrl": "https://bibnat.ro/angajari/",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://bibnat.ro/angajari/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-russia",
+      "name": "National Library of Russia",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-russia/",
+      "careersPage": "https://nlr.ru/nlr_visit/RA4698/vakansii",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://nlr.ru/nlr_visit/RA4698/vakansii",
+        "finalUrl": null,
+        "httpStatus": null,
+        "retrievalError": "ConnectTimeout",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://nlr.ru/nlr_visit/RA4698/vakansii",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-the-czech-republic",
+      "name": "National Library of the Czech Republic",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-the-czech-republic/",
+      "careersPage": "https://www.nkp.cz/kontakty/kariera",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.nkp.cz/kontakty/kariera",
+        "finalUrl": "https://www.nkp.cz/kontakty/kariera",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.nkp.cz/kontakty/kariera",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-library-of-uruguay",
+      "name": "National Library of Uruguay",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-library-of-uruguay/",
+      "careersPage": "https://www.gub.uy/ministerio-educacion-cultura/institucional/concursos",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.gub.uy/ministerio-educacion-cultura/institucional/concursos",
+        "finalUrl": "https://www.gub.uy/ministerio-educacion-cultura/institucional/concursos",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.gub.uy/ministerio-educacion-cultura/institucional/concursos",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "national-szechenyi-library",
+      "name": "National Széchényi Library",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-szechenyi-library/",
+      "careersPage": "https://oszk.hu/en/allas",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://oszk.hu/en/allas",
+        "finalUrl": "https://oszk.hu/en/allas",
+        "httpStatus": 404,
+        "retrievalError": "http-404",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://oszk.hu/en/allas",
+          "httpStatus": 404
+        }
+      }
+    },
+    {
+      "identifier": "national-wildfire-coordinating-group",
+      "name": "National Wildfire Coordinating Group",
+      "organizationIri": "https://openknowledgegraphs.com/organization/national-wildfire-coordinating-group/",
+      "careersPage": "https://www.nifc.gov/careers",
+      "reviewStatus": "unreviewed",
+      "status": "needs an adapter",
+      "evidence": {
+        "url": "https://www.nifc.gov/careers",
+        "finalUrl": "https://www.nifc.gov/careers",
+        "httpStatus": 206,
+        "platforms": [
+          "usajobs"
+        ],
+        "platformLinks": [
+          "https://doifirescareers.usajobs.gov/",
+          "https://doifirescareers.usajobs.gov/search/results/?d=IN&j=0150&j=0193&j=0301&j=0343&j=0391&j=0404&j=0408&j=0456&j=0462&j=0499&j=0560&j=0856&j=5716&k=wildland+fire&s=startdate&sd=desc&p=1",
+          "https://help.usajobs.gov/faq/application/documents/resume/page-limit"
+        ],
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.nifc.gov/careers",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "neo4j-inc",
+      "name": "Neo4j, Inc.",
+      "organizationIri": "https://openknowledgegraphs.com/organization/neo4j-inc/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-neo4j",
+            "adapter": "firstparty-greenhouse"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "nfdi4culture",
+      "name": "NFDI4Culture",
+      "organizationIri": "https://openknowledgegraphs.com/organization/nfdi4culture/",
+      "careersPage": "https://www.nfdi.de/jobs/",
+      "reviewStatus": "unreviewed",
+      "status": "needs an adapter",
+      "evidence": {
+        "url": "https://www.nfdi.de/jobs/",
+        "finalUrl": "https://www.nfdi.de/jobs/",
+        "httpStatus": 200,
+        "platforms": [
+          "hrworks"
+        ],
+        "platformLinks": [
+          "https://jobapplication.hrworks.de/?companyId=ar4a5c39"
+        ],
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.nfdi.de/jobs/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "oasis-open",
+      "name": "OASIS Open",
+      "organizationIri": "https://openknowledgegraphs.com/organization/oasis-open/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "object-management-group",
+      "name": "Object Management Group",
+      "organizationIri": "https://openknowledgegraphs.com/organization/object-management-group/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "ontopic",
+      "name": "Ontopic",
+      "organizationIri": "https://openknowledgegraphs.com/organization/ontopic/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "ontotext",
+      "name": "Ontotext",
+      "organizationIri": "https://openknowledgegraphs.com/organization/ontotext/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "openlink-software",
+      "name": "OpenLink Software",
+      "organizationIri": "https://openknowledgegraphs.com/organization/openlink-software/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "oracle",
+      "name": "Oracle",
+      "organizationIri": "https://openknowledgegraphs.com/organization/oracle/",
+      "careersPage": "https://www.oracle.com/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.oracle.com/careers/",
+        "finalUrl": "https://www.oracle.com/careers/",
+        "httpStatus": 403,
+        "retrievalError": "http-403"
+      }
+    },
+    {
+      "identifier": "pistoia-alliance",
+      "name": "Pistoia Alliance",
+      "organizationIri": "https://openknowledgegraphs.com/organization/pistoia-alliance/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "prime-minister-s-office",
+      "name": "Prime Minister's Office",
+      "organizationIri": "https://openknowledgegraphs.com/organization/prime-minister-s-office/",
+      "careersPage": "https://valtiolle.fi/en/employers/prime-ministers-office/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://valtiolle.fi/en/employers/prime-ministers-office/",
+        "finalUrl": "https://valtiolle.fi/en/employers/prime-ministers-office/",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://valtiolle.fi/en/employers/prime-ministers-office/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "protein-information-resource",
+      "name": "Protein Information Resource",
+      "organizationIri": "https://openknowledgegraphs.com/organization/protein-information-resource/",
+      "careersPage": "https://careers.georgetown.edu/",
+      "reviewStatus": "unreviewed",
+      "status": "connect now",
+      "evidence": {
+        "url": "https://careers.georgetown.edu/",
+        "finalUrl": "https://careers.georgetown.edu/",
+        "httpStatus": 200,
+        "platforms": [
+          "interfolio",
+          "workday"
+        ],
+        "platformLinks": [
+          "https://apply.interfolio.com/11780/positions",
+          "https://georgetown.wd1.myworkdayjobs.com/Georgetown_Admin_Careers"
+        ],
+        "adapter": [
+          "workday"
+        ],
+        "careersMonitorBaseline": {
+          "finalUrl": "https://careers.georgetown.edu/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "public-library-of-science",
+      "name": "Public Library of Science",
+      "organizationIri": "https://openknowledgegraphs.com/organization/public-library-of-science/",
+      "careersPage": "https://plos.org/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-public-library-of-science",
+            "adapter": "firstparty-greenhouse"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "publications-office-of-the-european-union",
+      "name": "Publications Office of the European Union",
+      "organizationIri": "https://openknowledgegraphs.com/organization/publications-office-of-the-european-union/",
+      "careersPage": "https://eu-careers.europa.eu/en",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://eu-careers.europa.eu/en",
+        "finalUrl": "https://eu-careers.europa.eu/index_en",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://eu-careers.europa.eu/en",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "q107620349",
+      "name": "Bokbasen",
+      "organizationIri": "https://openknowledgegraphs.com/organization/q107620349/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "regenstrief-institute",
+      "name": "Regenstrief Institute",
+      "organizationIri": "https://openknowledgegraphs.com/organization/regenstrief-institute/",
+      "careersPage": "https://www.regenstrief.org/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-regenstrief-institute",
+            "adapter": "firstparty-ukg"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "relationalai",
+      "name": "RelationalAI",
+      "organizationIri": "https://openknowledgegraphs.com/organization/relationalai/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-relationalai",
+            "adapter": "firstparty-greenhouse"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "renaissance-computing-institute",
+      "name": "Renaissance Computing Institute",
+      "organizationIri": "https://openknowledgegraphs.com/organization/renaissance-computing-institute/",
+      "careersPage": "https://renci.org/about/careers/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-renaissance-computing-institute",
+            "adapter": "firstparty-peopleadmin"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "rero",
+      "name": "RERO+",
+      "organizationIri": "https://openknowledgegraphs.com/organization/rero/",
+      "careersPage": "https://www.rero.ch/en/a-propos/jobs",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.rero.ch/en/a-propos/jobs",
+        "finalUrl": "https://www.rero.ch/en/a-propos/jobs",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.rero.ch/en/a-propos/jobs",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "rhein-kreis-neuss",
+      "name": "Rhein-Kreis Neuss",
+      "organizationIri": "https://openknowledgegraphs.com/organization/rhein-kreis-neuss/",
+      "careersPage": "https://www.rhein-kreis-neuss.de/de/verwaltung-politik/ausbildung-und-karriere/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.rhein-kreis-neuss.de/de/verwaltung-politik/ausbildung-und-karriere/",
+        "finalUrl": "https://www.rhein-kreis-neuss.de/de/verwaltung-politik/ausbildung-und-karriere/",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.rhein-kreis-neuss.de/de/verwaltung-politik/ausbildung-und-karriere/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "rimant-repertorium-instrumentorum-musicorum-antiquorum",
+      "name": "RIMAnt (Repertorium Instrumentorum Musicorum Antiquorum)",
+      "organizationIri": "https://openknowledgegraphs.com/organization/rimant-repertorium-instrumentorum-musicorum-antiquorum/",
+      "careersPage": "https://www.unibo.it/en/university/work-with-us",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://www.unibo.it/en/university/work-with-us",
+        "finalUrl": "https://www.unibo.it/en/university/work-with-us",
+        "httpStatus": 206,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.unibo.it/en/university/work-with-us",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "royal-commission-on-the-historical-monuments-of-england",
+      "name": "Royal Commission on the Historical Monuments of England",
+      "organizationIri": "https://openknowledgegraphs.com/organization/royal-commission-on-the-historical-monuments-of-england/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "sage-publishing",
+      "name": "Sage Publishing",
+      "organizationIri": "https://openknowledgegraphs.com/organization/sage-publishing/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-sage-publishing",
+            "adapter": "firstparty-teamtailor"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "salesforce",
+      "name": "Salesforce",
+      "organizationIri": "https://openknowledgegraphs.com/organization/salesforce/",
+      "careersPage": "https://careers.salesforce.com/en/jobs/",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://careers.salesforce.com/en/jobs/",
+        "finalUrl": "https://www.salesforce.com/company/careers/jobs/?bc=DB",
+        "httpStatus": 206,
+        "openingMarkers": true
+      }
+    },
+    {
+      "identifier": "sap",
+      "name": "SAP",
+      "organizationIri": "https://openknowledgegraphs.com/organization/sap/",
+      "careersPage": "https://jobs.sap.com/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-sap",
+            "adapter": "firstparty-successfactors-rmk-html"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "semantic-computing-research-group",
+      "name": "Semantic Computing Research Group",
+      "organizationIri": "https://openknowledgegraphs.com/organization/semantic-computing-research-group/",
+      "careersPage": "https://www.aalto.fi/en/careers-at-aalto",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://www.aalto.fi/en/careers-at-aalto",
+        "finalUrl": "https://www.aalto.fi/en/careers-at-aalto",
+        "httpStatus": 200,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.aalto.fi/en/careers-at-aalto",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "semantic-web-company",
+      "name": "Semantic Web Company",
+      "organizationIri": "https://openknowledgegraphs.com/organization/semantic-web-company/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "servicenow",
+      "name": "ServiceNow",
+      "organizationIri": "https://openknowledgegraphs.com/organization/servicenow/",
+      "careersPage": "https://careers.servicenow.com/",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://careers.servicenow.com/",
+        "finalUrl": "https://careers.servicenow.com/",
+        "httpStatus": 200,
+        "openingMarkers": true
+      }
+    },
+    {
+      "identifier": "sib-swiss-institute-of-bioinformatics",
+      "name": "SIB Swiss Institute of Bioinformatics",
+      "organizationIri": "https://openknowledgegraphs.com/organization/sib-swiss-institute-of-bioinformatics/",
+      "careersPage": "https://www.sib.swiss/careers",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-sib-swiss-institute-of-bioinformatics",
+            "adapter": "firstparty-refline"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "siemens",
+      "name": "Siemens",
+      "organizationIri": "https://openknowledgegraphs.com/organization/siemens/",
+      "careersPage": "https://jobs.siemens.com/",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://jobs.siemens.com/",
+        "finalUrl": "https://jobs.siemens.com/en_US/externaljobs",
+        "httpStatus": 200,
+        "openingMarkers": true
+      }
+    },
+    {
+      "identifier": "slovak-national-library",
+      "name": "Slovak National Library",
+      "organizationIri": "https://openknowledgegraphs.com/organization/slovak-national-library/",
+      "careersPage": "https://snk.sk/en/o-nas",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://snk.sk/en/o-nas",
+        "finalUrl": "https://snk.sk/en/o-nas",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://snk.sk/en/o-nas",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "smithsonian-american-art-museum",
+      "name": "Smithsonian American Art Museum",
+      "organizationIri": "https://openknowledgegraphs.com/organization/smithsonian-american-art-museum/",
+      "careersPage": "https://www.si.edu/ohr/jobs",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.si.edu/ohr/jobs",
+        "finalUrl": "https://www.si.edu/ohr/jobs",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.si.edu/ohr/jobs",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "sparna",
+      "name": "Sparna",
+      "organizationIri": "https://openknowledgegraphs.com/organization/sparna/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "stanford-university-school-of-medicine",
+      "name": "Stanford University School of Medicine",
+      "organizationIri": "https://openknowledgegraphs.com/organization/stanford-university-school-of-medicine/",
+      "careersPage": "https://medcareers.stanford.edu/search-jobs?orgIds=27938",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-stanford-university-school-of-medicine",
+            "adapter": "firstparty-selectminds"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "stardog-union",
+      "name": "Stardog Union",
+      "organizationIri": "https://openknowledgegraphs.com/organization/stardog-union/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-stardog",
+            "adapter": "firstparty-lever"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "state-treasury",
+      "name": "State Treasury",
+      "organizationIri": "https://openknowledgegraphs.com/organization/state-treasury/",
+      "careersPage": "https://valtiolle.fi/en/employers/state-treasury/",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://valtiolle.fi/en/employers/state-treasury/",
+        "finalUrl": "https://valtiolle.fi/en/employers/state-treasury/",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://valtiolle.fi/en/employers/state-treasury/",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "swedish-competition-authority",
+      "name": "Swedish Competition Authority",
+      "organizationIri": "https://openknowledgegraphs.com/organization/swedish-competition-authority/",
+      "careersPage": "https://www.konkurrensverket.se/om-oss/jobba-hos-oss/lediga-jobb/",
+      "reviewStatus": "unreviewed",
+      "status": "unreachable",
+      "evidence": {
+        "url": "https://www.konkurrensverket.se/om-oss/jobba-hos-oss/lediga-jobb/",
+        "finalUrl": "https://www.konkurrensverket.se/om-oss/jobba-hos-oss/lediga-jobb/",
+        "httpStatus": 403,
+        "retrievalError": "http-403",
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.konkurrensverket.se/om-oss/jobba-hos-oss/lediga-jobb/",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "identifier": "swedish-institute-for-language-and-folklore",
+      "name": "Swedish Institute for Language and Folklore",
+      "organizationIri": "https://openknowledgegraphs.com/organization/swedish-institute-for-language-and-folklore/",
+      "careersPage": "https://www.isof.se/aktuellt/lediga-tjanster",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.isof.se/aktuellt/lediga-tjanster",
+        "finalUrl": "https://www.isof.se/aktuellt/lediga-tjanster",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.isof.se/aktuellt/lediga-tjanster",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "terminusdb",
+      "name": "TerminusDB",
+      "organizationIri": "https://openknowledgegraphs.com/organization/terminusdb/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "the-open-university",
+      "name": "The Open University",
+      "organizationIri": "https://openknowledgegraphs.com/organization/the-open-university/",
+      "careersPage": "https://jobs.open.ac.uk/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-the-open-university",
+            "adapter": "firstparty-successfactors"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "the-qa-company",
+      "name": "The QA Company",
+      "organizationIri": "https://openknowledgegraphs.com/organization/the-qa-company/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "tigergraph",
+      "name": "TigerGraph",
+      "organizationIri": "https://openknowledgegraphs.com/organization/tigergraph/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-tigergraph",
+            "adapter": "firstparty-greenhouse"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "topquadrant",
+      "name": "TopQuadrant",
+      "organizationIri": "https://openknowledgegraphs.com/organization/topquadrant/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-topquadrant",
+            "adapter": "firstparty-rippling"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "triply",
+      "name": "Triply",
+      "organizationIri": "https://openknowledgegraphs.com/organization/triply/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-triply",
+            "adapter": "firstparty-same-site-detail"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "typedb",
+      "name": "TypeDB",
+      "organizationIri": "https://openknowledgegraphs.com/organization/typedb/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "united-nations-group-of-experts-on-geographical-names",
+      "name": "United Nations Group of Experts on Geographical Names",
+      "organizationIri": "https://openknowledgegraphs.com/organization/united-nations-group-of-experts-on-geographical-names/",
+      "careersPage": "https://careers.un.org/jobs",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://careers.un.org/jobs",
+        "finalUrl": "https://careers.un.org/jobs",
+        "httpStatus": 206,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://careers.un.org/jobs",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "united-states-national-library-of-medicine",
+      "name": "United States National Library of Medicine",
+      "organizationIri": "https://openknowledgegraphs.com/organization/united-states-national-library-of-medicine/",
+      "careersPage": "https://www.nlm.nih.gov/careers/jobopenings.html",
+      "reviewStatus": "unreviewed",
+      "status": "bespoke page",
+      "evidence": {
+        "url": "https://www.nlm.nih.gov/careers/jobopenings.html",
+        "finalUrl": "https://www.nlm.nih.gov/careers/jobopenings.html",
+        "httpStatus": 200,
+        "openingMarkers": true,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.nlm.nih.gov/careers/jobopenings.html",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "university-of-bonn",
+      "name": "University of Bonn",
+      "organizationIri": "https://openknowledgegraphs.com/organization/university-of-bonn/",
+      "careersPage": "https://www.uni-bonn.de/en/university/working-at-the-university/job-opportunities?set_language=en",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.uni-bonn.de/en/university/working-at-the-university/job-opportunities?set_language=en",
+        "finalUrl": "https://www.uni-bonn.de/en/university/working-at-the-university/job-opportunities?set_language=en",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.uni-bonn.de/en/university/working-at-the-university/job-opportunities?set_language=en",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "university-of-maryland",
+      "name": "University of Maryland",
+      "organizationIri": "https://openknowledgegraphs.com/organization/university-of-maryland/",
+      "careersPage": "https://ejobs.umd.edu/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-university-of-maryland",
+            "adapter": "firstparty-workday"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "university-of-north-carolina-at-chapel-hill",
+      "name": "University of North Carolina at Chapel Hill",
+      "organizationIri": "https://openknowledgegraphs.com/organization/university-of-north-carolina-at-chapel-hill/",
+      "careersPage": "https://unc.peopleadmin.com/",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-university-of-north-carolina-at-chapel-hill",
+            "adapter": "firstparty-peopleadmin"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "valencian-library",
+      "name": "Valencian Library",
+      "organizationIri": "https://openknowledgegraphs.com/organization/valencian-library/",
+      "careersPage": "https://sede.gva.es/es/cercador-ocupacio-publica",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://sede.gva.es/es/cercador-ocupacio-publica",
+        "finalUrl": "https://sede.gva.es/es/cercador-ocupacio-publica",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://sede.gva.es/es/cercador-ocupacio-publica",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "weaviate",
+      "name": "Weaviate",
+      "organizationIri": "https://openknowledgegraphs.com/organization/weaviate/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-weaviate",
+            "adapter": "firstparty-ashby"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "wikidata-editors",
+      "name": "Wikidata editors",
+      "organizationIri": "https://openknowledgegraphs.com/organization/wikidata-editors/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "wikimedia-community",
+      "name": "Wikimedia community",
+      "organizationIri": "https://openknowledgegraphs.com/organization/wikimedia-community/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "wikimedia-czech-republic",
+      "name": "Wikimedia Czech Republic",
+      "organizationIri": "https://openknowledgegraphs.com/organization/wikimedia-czech-republic/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "wikimedia-deutschland",
+      "name": "Wikimedia Deutschland",
+      "organizationIri": "https://openknowledgegraphs.com/organization/wikimedia-deutschland/",
+      "careersPage": "https://wikimedia-deutschland.softgarden.io/en/vacancies",
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-wikimedia-deutschland",
+            "adapter": "firstparty-softgarden"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "wikimedia-foundation",
+      "name": "Wikimedia Foundation",
+      "organizationIri": "https://openknowledgegraphs.com/organization/wikimedia-foundation/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-wikimedia",
+            "adapter": "firstparty-greenhouse"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "wikimedia-uruguay",
+      "name": "Wikimedia Uruguay‎",
+      "organizationIri": "https://openknowledgegraphs.com/organization/wikimedia-uruguay/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    },
+    {
+      "identifier": "workday",
+      "name": "Workday",
+      "organizationIri": "https://openknowledgegraphs.com/organization/workday/",
+      "careersPage": "https://www.workday.com/en-us/company/careers/overview.html",
+      "reviewStatus": "unreviewed",
+      "status": "source in review",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-workday-employer-review",
+            "adapter": "firstparty-workday-keyword",
+            "reviewStatus": "evidence-reviewed"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "world-health-organization",
+      "name": "World Health Organization",
+      "organizationIri": "https://openknowledgegraphs.com/organization/world-health-organization/",
+      "careersPage": "https://www.who.int/careers",
+      "reviewStatus": "unreviewed",
+      "status": "no listings found",
+      "evidence": {
+        "url": "https://www.who.int/careers",
+        "finalUrl": "https://www.who.int/careers",
+        "httpStatus": 200,
+        "openingMarkers": false,
+        "careersMonitorBaseline": {
+          "finalUrl": "https://www.who.int/careers",
+          "httpStatus": 200
+        }
+      }
+    },
+    {
+      "identifier": "world-wide-web-consortium",
+      "name": "World Wide Web Consortium",
+      "organizationIri": "https://openknowledgegraphs.com/organization/world-wide-web-consortium/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "connected",
+      "evidence": {
+        "sources": [
+          {
+            "key": "first-party-w3c",
+            "adapter": "firstparty-schema"
+          }
+        ]
+      }
+    },
+    {
+      "identifier": "zazuko",
+      "name": "Zazuko",
+      "organizationIri": "https://openknowledgegraphs.com/organization/zazuko/",
+      "careersPage": null,
+      "reviewStatus": "unreviewed",
+      "status": "no careers page",
+      "evidence": {
+        "organizationRecord": "no careersPage"
+      }
+    }
+  ]
+}

@@ -1184,6 +1184,7 @@ def made_up_discovery(tmp_path, monkeypatch) -> Path:
 def test_audit_requires_successful_complete_runtime_diagnostics(tmp_path, made_up_discovery):
     runtime = nightly_runtime(tmp_path)
     audit = build_audit(runtime, made_up_discovery)
+    assert audit["counts"]["uncoveredOrganizations"] == 22
     assert all(row["classification"] == "qualified" for row in audit["proposedPublicJobs"])
     assert all(row["classification"] == "review" for row in audit["managerReviewJobs"])
     run_path = runtime / "run.json"
