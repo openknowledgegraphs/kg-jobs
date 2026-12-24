@@ -3,7 +3,7 @@
 
 Workers fetch and validate sources in isolated runtimes. The parent replays only
 successful raw payloads into one candidate runtime, so a failed source retains
-its previous records and evidence. The 68-page careers monitor is run into that
+its previous records and evidence. The careers monitor is run into that
 candidate but never contributes records to the public jobs snapshot.
 """
 
@@ -31,6 +31,9 @@ from source_state import has_last_good  # noqa: E402
 from career_discovery_monitor import (  # noqa: E402
     MAX_WORKERS as DISCOVERY_WORKERS,
     TIMEOUT_SECONDS as DISCOVERY_TIMEOUT_SECONDS,
+    DiscoveryMonitorError,
+    monitored_pages,
+    reviewed_identifiers,
     run_monitor,
 )
 from first_party_sources import (  # noqa: E402
@@ -52,7 +55,12 @@ from source_schedule import (  # noqa: E402
     SourceScheduleError,
     bounded_weight_batches,
 )
-from task42_source_audit import TASK42_SOURCE_KEYS  # noqa: E402
+from task42_source_audit import (  # noqa: E402
+    TASK42_SOURCE_KEYS,
+    AuditError,
+    fixed_cohort,
+    uncovered_count,
+)
 
 TARGET_CRON = "0 3 * * *"
 CATALOG_CRON = "23 6 * * *"
@@ -63,9 +71,9 @@ BATCH_REQUEST_CAP = DEFAULT_BATCH_REQUEST_CAP
 SOURCE_TIMEOUT_SECONDS = 12 * 60
 TARGET_WORKFLOW_TIMEOUT_SECONDS = 192 * 60
 WORKFLOW_OVERHEAD_BUDGET_SECONDS = 12 * 60
+# Guards the reviewed list TASK42_SOURCE_KEYS in the code, not the settings: a key
+# lost from that list would otherwise look like any other source in sources.ttl.
 EXPECTED_TASK42_SOURCE_COUNT = 17
-EXPECTED_DISCOVERY_COUNT = 68
-EXPECTED_UNCOVERED_COUNT = 22
 DEFAULT_RUNTIME = ROOT / "runtime"
 
 
@@ -103,6 +111,32 @@ def production_sources() -> dict[str, object]:
     return dict(sorted(sources.items()))
 
 
+def discovery_identifiers() -> set[str]:
+    """Return the organizations whose careers pages the monitor must visit.
+
+    Two separate files must agree: the monitor's reviewed baseline, and the
+    pages the organization registry gives once ingested sources are left out.
+    """
+    try:
+        reviewed = reviewed_identifiers()
+        monitored = {page["identifier"] for page in monitored_pages()}
+    except (AuditError, DiscoveryMonitorError) as exc:
+        raise NightlyRunError(f"careers monitor settings are inconsistent: {exc}") from exc
+    if reviewed != monitored:
+        raise NightlyRunError(
+            "careers monitor settings are inconsistent: "
+            + _set_difference(reviewed, monitored)
+        )
+    return reviewed
+
+
+def _set_difference(expected: set[str], found: set[str]) -> str:
+    return (
+        f"missing: {', '.join(sorted(expected - found)) or 'none'}; "
+        f"unexpected: {', '.join(sorted(found - expected)) or 'none'}"
+    )
+
+
 def bounded_parallel_batches(
     sources: dict[str, object], *, request_cap: int = BATCH_REQUEST_CAP,
     max_parallel: int = MAX_PARALLEL_SOURCES,
@@ -123,9 +157,11 @@ def bounded_parallel_batches(
 
 
 def worst_case_seconds(
-    *, source_batches: int, discovery_count: int = EXPECTED_DISCOVERY_COUNT,
+    *, source_batches: int, discovery_count: int | None = None,
     source_timeout_seconds: int = SOURCE_TIMEOUT_SECONDS,
 ) -> int:
+    if discovery_count is None:
+        discovery_count = len(discovery_identifiers())
     discovery_waves = ceil(discovery_count / DISCOVERY_WORKERS)
     discovery_budget = discovery_waves * DISCOVERY_TIMEOUT_SECONDS
     if discovery_budget > WORKFLOW_OVERHEAD_BUDGET_SECONDS:
@@ -343,8 +379,12 @@ def run_nightly(
     planned_batches = bounded_parallel_batches(
         selected, request_cap=batch_request_cap, max_parallel=max_parallel
     )
+    # Checked before any request, so inconsistent settings cannot waste a run.
+    discovery = discovery_identifiers()
+    uncovered = uncovered_count(fixed_cohort())
     budget = worst_case_seconds(
         source_batches=len(planned_batches),
+        discovery_count=len(discovery),
         source_timeout_seconds=source_timeout_seconds,
     )
     if budget >= TARGET_WORKFLOW_TIMEOUT_SECONDS:
@@ -440,16 +480,18 @@ def run_nightly(
         if last_refreshed_source is not None:
             materialize_snapshot(candidate, last_refreshed_source)
 
-        with source_progress.phase("careers-discovery", pages=EXPECTED_DISCOVERY_COUNT):
+        with source_progress.phase("careers-discovery", pages=len(discovery)):
             monitor = monitor_runner(
                 output=candidate / "careers-discovery" / "run.json",
                 retrieved_at=retrieved_at,
             )
         monitored_count = (monitor.get("counts") or {}).get("pages")
-        if monitored_count != EXPECTED_DISCOVERY_COUNT:
+        visited = {row["identifier"] for row in monitor.get("pages", [])}
+        if monitored_count != len(discovery) or (visited and visited != discovery):
             raise NightlyRunError(
-                f"nightly discovery drift: expected {EXPECTED_DISCOVERY_COUNT}, "
+                f"nightly discovery drift: expected {len(discovery)}, "
                 f"found {monitored_count}"
+                + (f"; {_set_difference(discovery, visited)}" if visited else "")
             )
         failures = [
             row for row in source_results
@@ -481,7 +523,7 @@ def run_nightly(
             "sourceResults": sorted(source_results, key=lambda row: row["sourceKey"]),
             "discovery": monitor.get("counts"),
             "discoveryPublicationPerformed": False,
-            "uncoveredOrganizations": EXPECTED_UNCOVERED_COUNT,
+            "uncoveredOrganizations": uncovered,
         }
         if (candidate / "jobs.json").exists() and not (candidate / "jobs.ttl").is_file():
             raise NightlyRunError("refusing to install an unmaterialized jobs candidate")

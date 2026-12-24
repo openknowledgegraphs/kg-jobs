@@ -230,6 +230,12 @@ def fixed_cohort() -> list[dict]:
     return sorted(rows, key=lambda row: row["identifier"])
 
 
+def uncovered_count(cohort: list[dict]) -> int:
+    """Cohort organizations with no recorded careers page."""
+
+    return sum(not row.get("careersPage") for row in cohort)
+
+
 def task42_review_sources(cohort: list[dict] | None = None):
     """Return the fixed reviewed Task 42 source set across approval stages."""
 
@@ -583,7 +589,7 @@ def build_audit(runtime_dir: Path, discovery_path: Path = DEFAULT_DISCOVERY) -> 
             "organizations": 107,
             "proposedPublicJobs": len(by_classification["qualified"]),
             "reviewJobs": len(by_classification["review"]),
-            "uncoveredOrganizations": 22,
+            "uncoveredOrganizations": uncovered_count(cohort),
             "pipelineReadySources": len(sources),
             "blockedOrganizations": sum(blocked.values()),
             "blockedByReason": dict(sorted(blocked.items())),

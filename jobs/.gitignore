@@ -4,3 +4,4 @@
 /.runtime-previous/
 /.pytest_cache/
 **/__pycache__/
+*.partial-probes.json
