@@ -99,3 +99,10 @@ From today's sources, no aggregator advert can share a requisition with the empl
 own advert, so night 4 adds one to a saved row to test that merge. Where the made-up
 listing and job page agree, as for some titles and places, the test cannot tell which
 one the collector used. It says nothing about how real sites behave today.
+
+## Adapter split — December 23, 2026
+
+The record parsers from `first_party_sources.py` now live in
+`jobs/scripts/first_party_adapters/`, one module per platform, with every
+definition unchanged. `first_party_sources.py` keeps the source loader,
+dispatchers and fetch functions, and still exports every moved name.
