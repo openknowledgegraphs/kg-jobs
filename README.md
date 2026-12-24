@@ -19,8 +19,8 @@ Job pages and integrated catalog publication will remain on openknowledgegraphs.
 - Produces the existing local JSON/RDF runtime outputs. External snapshot
   delivery and the OKG consumer integration are the next migration stage.
 
-The `jobs/` layout and adapters are intentionally retained. The optional adapter
-split in #640 can follow extraction; it is not a prerequisite. Some inherited
+The `jobs/` layout and adapters are intentionally retained. The employer adapters
+are split into one module per platform in `jobs/scripts/first_party_adapters/`. Some inherited
 review and site-generation utilities still assume the old monorepo and are
 not part of the supported collector entry point. See [migration status](migration/STATUS.md).
 
