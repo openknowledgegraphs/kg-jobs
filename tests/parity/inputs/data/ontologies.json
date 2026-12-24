@@ -1,0 +1,70 @@
+{
+ "generatedAt": "2026-12-23T06:26:38Z",
+ "items": [
+  {
+   "aliases": [
+    "RDF Schema Vocabulary (RDFS)",
+    "RDF schema",
+    "RDF(S)",
+    "RDF-S",
+    "RDF/S",
+    "RDFS",
+    "The RDF Schema Vocabulary (RDFS)",
+    "rdfs"
+   ],
+   "title": "RDF Schema",
+   "wikidataId": "https://www.wikidata.org/wiki/Q1751819"
+  },
+  {
+   "aliases": [
+    "Shapes Constraint Language",
+    "shapes constraint language"
+   ],
+   "title": "SHACL",
+   "wikidataId": "https://www.wikidata.org/wiki/Q29377821"
+  },
+  {
+   "aliases": [
+    "BFO"
+   ],
+   "title": "Basic Formal Ontology",
+   "wikidataId": "https://www.wikidata.org/wiki/Q4866972"
+  },
+  {
+   "aliases": [
+    "SPARQL Protocol and RDF Query Language",
+    "SPARQL Query Language",
+    "Simple Protocol RDF Query Language"
+   ],
+   "title": "SPARQL",
+   "wikidataId": "https://www.wikidata.org/wiki/Q54871"
+  },
+  {
+   "aliases": [
+    "RDF"
+   ],
+   "title": "Resource Description Framework",
+   "wikidataId": "https://www.wikidata.org/wiki/Q54872"
+  },
+  {
+   "aliases": [
+    "PROV (Provenance)"
+   ],
+   "title": "PROV",
+   "wikidataId": "https://www.wikidata.org/wiki/Q60747003"
+  },
+  {
+   "aliases": [],
+   "title": "PROV-O: The PROV Ontology",
+   "wikidataId": "https://www.wikidata.org/wiki/Q62213429"
+  },
+  {
+   "aliases": [
+    "OWL",
+    "Web ontology language"
+   ],
+   "title": "Web Ontology Language",
+   "wikidataId": "https://www.wikidata.org/wiki/Q826165"
+  }
+ ]
+}

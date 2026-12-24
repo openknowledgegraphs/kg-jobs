@@ -16,11 +16,6 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # Pinned OKG catalog commit the inputs are exported from.
-  OKG_COMMIT: 2362b7cf52f3cd68386bf4c6c409cb45f8339dac
-  OKG_REPOSITORY: https://github.com/openknowledgegraphs/open-knowledge-graphs.git
-
 jobs:
   tests:
     runs-on: ubuntu-latest
@@ -42,20 +37,33 @@ jobs:
       - name: Input-contract tests
         run: python -m pytest -q tests/test_catalog_inputs.py tests/test_output_contract.py tests/test_transfer_state.py jobs/tests/test_source_state.py
 
-      - name: Fetch the pinned OKG commit (trees only; blobs on demand)
-        run: |
-          git init -q "$RUNNER_TEMP/okg"
-          git -C "$RUNNER_TEMP/okg" remote add origin "$OKG_REPOSITORY"
-          git -C "$RUNNER_TEMP/okg" fetch -q --depth=1 --filter=blob:none origin "$OKG_COMMIT"
+      # Compares with a committed recording, so it needs no main checkout.
+      - name: Collector parity with the main repository
+        run: python -m pytest -q tests/test_collector_parity.py
 
-      - name: Export inputs and prepare the workspace
+      # The catalog of the commit in tests/parity/MAIN_COMMIT, trimmed to what is read.
+      - name: Prepare the workspace from the committed catalog
         run: |
-          python tools/export_okg_inputs.py --source "$RUNNER_TEMP/okg" \
-            --commit "$OKG_COMMIT" --destination "$RUNNER_TEMP/inputs"
+          python tools/catalog_fixture.py unpack "$RUNNER_TEMP/inputs"
           python tools/prepare_workspace.py --inputs "$RUNNER_TEMP/inputs" \
-            --expected-commit "$OKG_COMMIT" --destination "$RUNNER_TEMP/workspace"
+            --expected-commit "$(head -n 1 tests/parity/MAIN_COMMIT)" \
+            --destination "$RUNNER_TEMP/workspace"
 
       # Skips are tests that read the private audit bundle; -rs lists them.
       - name: Collector tests (full suite)
         working-directory: ${{ runner.temp }}/workspace
         run: python -m pytest jobs/tests -q -rs -n auto --dist loadfile -p no:cacheprovider
+
+      # Asks for the commit alone, no files. Runs even if a test failed, so that this
+      # message never hides a test result, or the other way round.
+      - name: The pinned main commit must be public
+        if: ${{ !cancelled() }}
+        env:
+          OKG_REPOSITORY: https://github.com/openknowledgegraphs/open-knowledge-graphs.git
+        run: |
+          commit="$(head -n 1 tests/parity/MAIN_COMMIT)"
+          git init -q "$RUNNER_TEMP/okg"
+          if ! git -C "$RUNNER_TEMP/okg" fetch -q --depth=1 --filter=tree:0 "$OKG_REPOSITORY" "$commit"; then
+            echo "::error file=tests/parity/MAIN_COMMIT::Could not fetch $commit from the main repository. If it is not public yet, do not merge: put a public commit in MAIN_COMMIT, then rebuild the catalog fixture and the parity baseline (see README)."
+            exit 1
+          fi
