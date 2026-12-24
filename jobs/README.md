@@ -24,6 +24,64 @@ stable deployment contract.
 The organization audit page under `site/organizations.html` is local review
 tooling and is not included in the public site.
 
+## Source coverage ledger
+
+`source-coverage.json` gives each organization one coverage status with
+evidence; `scripts/source_coverage.py` builds it. Every entry is a lead for
+review and admits no source. It lists all 153 organizations and is complete
+without a live run. `generatedAt` dates the probe results: 8 December 2026
+(UTC). OASIS Open and the Pistoia Alliance were added later without probing;
+neither organization record has a `careersPage`.
+
+`unreachable` means one automated request on the probe date did not return a
+usable page. It says nothing about the organization, or whether the page opens in
+a browser. A page that has never been requested is `not checked`; the committed
+ledger has none.
+
+A ledger with an unrecognised status or error string is refused and left as it
+is (only `--replace-probes` with a new probe overwrites it). Error strings in
+saved probes that are not in a fixed form are replaced.
+
+The script needs `data/organizations.json`, so run it from a prepared collector
+workspace (see the top-level README) and point `--output` back at the checkout.
+From the repository root, this rebuilds the ledger from the current records and
+keeps earlier probe results, with no requests:
+
+```bash
+python /tmp/kg-jobs-workspace/jobs/scripts/source_coverage.py \
+  --output "$PWD/jobs/source-coverage.json"
+```
+
+### Probing again
+
+A full re-probe is a separate step that needs its own approval:
+
+```bash
+python /tmp/kg-jobs-workspace/jobs/scripts/source_coverage.py \
+  --live --replace-probes --output "$PWD/jobs/source-coverage.json"
+```
+
+It probes each organization that has a careers page and no registered source:
+73 pages at input commit `0f79b4fef3e1cfd0b9853f05d6d0b6fc1883d7c1`, at most
+438 HTTP requests. That is up to 6 per page because one GET may follow 5
+redirects, each a further request. Pages are probed one at a time, 1 second
+apart; redirects are followed without a pause.
+
+Each page is read only up to 512 KB and then closed. The body of a redirect
+response is not covered: the HTTP library reads it whole. The 15 second timeout
+applies to connecting and to each read, not to the whole request. An error on
+one page is recorded as that page's result.
+
+Over a ledger that holds probe results, `--live` and `--probes` do nothing
+without `--replace-probes`. With it, earlier results are replaced.
+
+Results are saved after each page to
+`jobs/source-coverage.json.partial-probes.json` (ignored by Git), which is
+removed once the ledger is written. To finish an interrupted run without
+requesting those pages again, add
+`--probes "$PWD/jobs/source-coverage.json.partial-probes.json"` to the command
+above.
+
 ## Source admission
 
 Aggregator discovery and production admission are separate RDF decisions.
