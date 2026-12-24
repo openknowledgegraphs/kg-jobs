@@ -69,3 +69,40 @@ audit bundle, which is not committed here or in OKG.
 
 Tests of the OKG publisher, site and refresh workflow stay in OKG. The checks on
 the text of the refresh workflows need to move here with those workflows.
+
+## Collector parity — December 23, 2026
+
+`tests/test_collector_parity.py` runs this collector offline through six made-up
+nights, and one more through the production command with real worker processes, and
+compares it with a recording of main's collector at the commit in
+`tests/parity/MAIN_COMMIT`. No differences were found. The test covers every
+production source: all first-party adapter types and the five production aggregators,
+with failed and partial fetches, a crashed worker, retired and retained jobs,
+first-seen dates, identity history, lost state, request budgets and promotion. The
+README lists what is compared and what is not.
+
+It does not run:
+
+- most checks that reject bad input. The first-party adapters and their shared code
+  raise errors in 424 places. The six nights reach 23 of them, and with the full suite
+  76. Not reached, for example: a posting on an unapproved host, a SelectMinds
+  search that does not match its filter, and a snapshot that fails SHACL validation;
+- the limit on a worker's running time;
+- the Remotive adapter, which is not in production;
+- reviewed employer and requisition corrections, and the unlisted-job guard for
+  Rippling;
+- main's `restore_source_state.py`, which only audits restored state and is not in
+  this repository, and the steps after promotion;
+- the way main decides which catalog pages exist when it exports them.
+
+From today's sources, no aggregator advert can share a requisition with the employer's
+own advert, so night 4 adds one to a saved row to test that merge. Where the made-up
+listing and job page agree, as for some titles and places, the test cannot tell which
+one the collector used. It says nothing about how real sites behave today.
+
+## Adapter split — December 23, 2026
+
+The record parsers from `first_party_sources.py` now live in
+`jobs/scripts/first_party_adapters/`, one module per platform, with every
+definition unchanged. `first_party_sources.py` keeps the source loader,
+dispatchers and fetch functions, and still exports every moved name.

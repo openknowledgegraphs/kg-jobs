@@ -19,8 +19,8 @@ Job pages and integrated catalog publication will remain on openknowledgegraphs.
 - Produces the existing local JSON/RDF runtime outputs. External snapshot
   delivery and the OKG consumer integration are the next migration stage.
 
-The `jobs/` layout and adapters are intentionally retained. The optional adapter
-split in #640 can follow extraction; it is not a prerequisite. Some inherited
+The `jobs/` layout and adapters are intentionally retained. The employer adapters
+are split into one module per platform in `jobs/scripts/first_party_adapters/`. Some inherited
 review and site-generation utilities still assume the old monorepo and are
 not part of the supported collector entry point. See [migration status](migration/STATUS.md).
 
@@ -75,14 +75,85 @@ python -m pytest -q tests/test_catalog_inputs.py
 ```
 
 The `Tests` workflow runs on pushes and pull requests with no secrets and no
-network access to job sources. It runs the input-contract tests, exports inputs
-from the pinned OKG commit (trees only; blobs are fetched on demand), prepares a
-workspace, and runs all of `jobs/tests` there.
+network access to job sources. It runs the input-contract tests and the parity
+test, prepares a workspace from a committed catalog, and runs all of `jobs/tests`
+there. Its last step checks that the pinned main commit is public.
+
+That catalog, `tests/fixtures/catalog-inputs.tar.gz`, comes from the commit in
+`tests/parity/MAIN_COMMIT` and holds only what the collector and its tests read: of
+each catalog item its title, aliases and Wikidata ID, and empty files in place of the
+tag and category vocabularies, which must be present but are not read.
+`catalog-inputs.json` beside it holds the commit and the hash. To run the full suite
+as CI does, or to rebuild the catalog:
+
+```sh
+python tools/catalog_fixture.py unpack /tmp/inputs
+python tools/catalog_fixture.py build --okg-checkout PATH_TO_MAIN_CLONE
+```
 
 Collector fixture tests run inside the prepared workspace. Fixtures inject
 responses; they do not require credentials or scrape employers. Tests that read
 the private audit bundle are skipped. The migration status lists what the suite
 covers and the parity result; passing it does not claim migration complete.
+
+### Collector parity
+
+`tests/test_collector_parity.py` checks that this collector does what the main
+repository's collector does. It runs the real nightly refresh offline through six
+made-up nights (`tests/parity/scenario.py`), with invented responses shaped like
+each adapter's real format. One more night runs through the production command, with
+real worker processes, and through `tools/run_collector.py`. The results are compared
+with `tests/parity/baseline.json`, recorded from main. The test needs no main checkout
+and takes one to two minutes.
+
+Compared, by value and type:
+
+- each request: method, address and body, in order, with the headers the collector
+  sets, timeout, streaming, certificate check and redirect setting; the number of
+  requests; and the pauses between them (for the careers monitor, a count and a hash
+  for each kind of request);
+- each JSON file in the runtime directory, and the hash of its bytes unless it holds
+  a masked value; the hash of each raw response; `jobs.ttl` as a set of statements
+  for each subject;
+- from the production command: its summary, its GitHub output, and the bytes of the
+  files it promotes.
+
+Not compared:
+
+- four measured durations, which are never the same twice: `elapsedSeconds`,
+  `lastRequestSeconds`, `replayElapsedSeconds` and `workerElapsedSeconds`;
+- for Workday, which asks for job pages on several threads: the order of requests and
+  pauses, the first and last page in the progress record, and, when the source fails,
+  which pages it had asked for (their number is compared);
+- what the collector prints, apart from the summary line.
+
+`tests/parity/MAIN_COMMIT` holds the main commit that the recording and the catalog
+come from. It must be a public commit; the last step of the `Tests` workflow checks
+that. After changing the commit, the scenario or `sources.ttl`, record again:
+
+```sh
+python tools/record_parity_baseline.py --okg-checkout PATH_TO_MAIN_CLONE
+```
+
+The command prints what changed since the last recording, and refuses to record if
+two runs differ or the scenario no longer shows what it claims. Never record from
+this repository's own collector: that would hide a difference.
+
+#### How to review a new recording
+
+Do not read the raw JSON diff. List what changed, one line each, by night, file, job
+and field, with the old and new values. Each line should follow from the change to the
+scenario or to main:
+
+```sh
+git show BASE:tests/parity/baseline.json > /tmp/old.json
+python tests/parity/baseline.py /tmp/old.json tests/parity/baseline.json
+```
+
+If this collector must differ from main on purpose, add the exact path and value
+to `tests/parity/expected_differences.json` as
+`{"path": ..., "produced": ..., "reason": ...}`. The list is empty now, and an entry
+that stops applying fails the test.
 
 ## Ownership and provenance
 

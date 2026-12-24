@@ -14,3 +14,6 @@ data/
 jobs/runtime/
 jobs/site/
 jobs/data/
+# The parity test commits its small frozen inputs.
+!tests/parity/inputs/
+!tests/parity/inputs/data/
