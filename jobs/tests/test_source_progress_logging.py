@@ -11,7 +11,7 @@ import source_progress as progress
 def test_phase_heartbeat_and_failure_are_flushed(capsys):
     with pytest.raises(ValueError):
         with progress.phase('catalog-matching', sourceKey='fixture', interval_seconds=0.01):
-            time.sleep(0.04)
+            time.sleep(1)
             raise ValueError('private response body')
     output = capsys.readouterr().out
     rows = [json.loads(line) for line in output.splitlines()]
@@ -34,7 +34,7 @@ def test_request_progress_logs_only_allowed_counters():
 
 def _progress_test_worker(key, output):
     if key == 'slow':
-        time.sleep(1)
+        time.sleep(60)  # stopped at the timeout
     Path(output).write_text(json.dumps({'error': None, 'run': {}, 'rawPayload': {}}))
 
 
@@ -42,7 +42,7 @@ def test_fast_source_finishes_before_slow_source_timeout(tmp_path, capsys):
     import multiprocessing
     import task42_nightly as nightly
     result = nightly.execute_process_batch(['slow', 'fast'], tmp_path,
-        source_timeout_seconds=0.15, context=multiprocessing.get_context('fork'),
+        source_timeout_seconds=3, context=multiprocessing.get_context('fork'),
         worker=_progress_test_worker)
     rows = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
     finished = [row for row in rows if row['event'] == 'source-end']

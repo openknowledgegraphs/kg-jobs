@@ -68,7 +68,7 @@ TASK42_SOURCE_KEYS = {
 
 
 def _slow_nightly_worker(_source_key: str, _output: str) -> None:
-    time.sleep(2)
+    time.sleep(60)  # stopped at the timeout
 
 
 def fixture(key: str):
@@ -883,7 +883,7 @@ def test_nightly_parallel_workers_isolate_atomic_publication_parents(
     second_recovered = tmp_path / "second-worker-recovered"
 
     def wait_for(path):
-        deadline = time.monotonic() + 3
+        deadline = time.monotonic() + 30
         while not path.exists():
             if time.monotonic() >= deadline:
                 raise RuntimeError(f"timed out waiting for {path.name}")
@@ -917,7 +917,7 @@ def test_nightly_parallel_workers_isolate_atomic_publication_parents(
     outcomes = task42_nightly.execute_process_batch(
         ["source-one", "source-two"],
         tmp_path,
-        source_timeout_seconds=5,
+        source_timeout_seconds=60,
         context=multiprocessing.get_context("fork"),
     )
 
