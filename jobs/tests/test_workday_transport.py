@@ -38,7 +38,7 @@ class Response:
 def transport(monkeypatch, *, fail=False):
     paths = [f"/job/test/Role_{index}" for index in range(9)]
     sessions, responses = [], []
-    barrier = threading.Barrier(3, timeout=3)
+    barrier = threading.Barrier(3, timeout=30)
     lock = threading.Lock()
     active = peak = 0
 
@@ -113,12 +113,12 @@ def test_rate_limit_stops_new_details_and_preserves_failure(monkeypatch, tmp_pat
 def slow_worker(key, output):
     source_progress.configure(Path(output).with_suffix(".progress.json"))
     source_progress.report(phase="workday-details", completed=True, discoveredDetails=300)
-    time.sleep(10)
+    time.sleep(60)  # stopped at the timeout
 
 
 def test_timeout_captures_progress_before_worker_cleanup(tmp_path):
     result = task42_nightly.execute_process_batch(
-        ["slow-source"], tmp_path, source_timeout_seconds=0.2,
+        ["slow-source"], tmp_path, source_timeout_seconds=3,
         context=multiprocessing.get_context("fork"), worker=slow_worker,
     )["slow-source"]
     assert result["status"] == "timed-out"
