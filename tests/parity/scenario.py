@@ -248,6 +248,7 @@ class Night:
     source: str = "all"
     prepare: Callable[[Path], None] = lambda runtime: None
     default: str = "refreshed"
+    state_lost: bool = False  # in this night or, not yet restored, in an earlier one
 
 
 FAILURES = (
@@ -366,17 +367,17 @@ def nights(sources) -> list[Night]:
               lambda key: board(key, 2), default=waiting, statuses=each(
                   "refreshed", *RETRIED, "adzuna", "arbeitnow", "jobicy", "jooble")),
         Night("4 lost state and broken sites", "2026-12-03T03:00:00Z", third_day,
-              default=kept, prepare=lose_some_state,
+              default=kept, prepare=lose_some_state, state_lost=True,
               statuses={**dict.fromkeys(UNBROKEN, "refreshed"), **not_due,
                         **each(failed, "tigergraph")}),
         Night("5 one source, snapshots lost", "2026-12-03T05:00:00Z",
               lambda key: board(key, 2), source="first-party-stardog",
-              prepare=lose_snapshots),
+              prepare=lose_snapshots, state_lost=True),
         Night("6 nothing listed", "2026-12-04T03:00:00Z",
               lambda key: board(key, 2, rows=[]),
               {**each(waiting, "stardog"), **each(
                   kept, "eccenca", "linux-foundation", "sage-publishing", "topquadrant",
-                  "triply", "wikimedia-deutschland")}),
+                  "triply", "wikimedia-deutschland")}, state_lost=True),
     ]
 
 

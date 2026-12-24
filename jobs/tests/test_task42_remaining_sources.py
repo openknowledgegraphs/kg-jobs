@@ -31,6 +31,7 @@ import live_pipeline  # noqa: E402
 import live_records  # noqa: E402
 import promote_jobs_snapshot  # noqa: E402
 import source_schedule  # noqa: E402
+import source_state  # noqa: E402
 import task42_nightly  # noqa: E402
 import task42_source_audit  # noqa: E402
 from career_discovery_monitor import (  # noqa: E402
@@ -93,6 +94,19 @@ def fixture_runtime(tmp_path: Path) -> Path:
     run = json.loads(run_path.read_text(encoding="utf-8"))
     run["mode"] = "live-local-review"
     run_path.write_text(json.dumps(run), encoding="utf-8")
+    return runtime
+
+
+def nightly_runtime(tmp_path: Path, keep=None) -> Path:
+    """The fixture runtime with only registered sources, as in production, or only ``keep``."""
+    runtime = fixture_runtime(tmp_path)
+    keep = keep or task42_nightly.production_sources()
+    for path in (runtime / "sources").glob("*.json"):
+        if path.stem not in keep:
+            path.unlink()
+    run = json.loads((runtime / "run.json").read_text(encoding="utf-8"))
+    run["sourceRefreshes"] = {k: v for k, v in run.get("sourceRefreshes", {}).items() if k in keep}
+    (runtime / "run.json").write_text(json.dumps(run), encoding="utf-8")
     return runtime
 
 
@@ -962,6 +976,8 @@ def test_nightly_manual_force_controls_due_check_and_replay(
         }),
         encoding="utf-8",
     )
+    (runtime / "sources").mkdir()
+    (runtime / "sources" / f"{source_key}.json").write_text("[]", encoding="utf-8")
     executed = []
     replayed = []
 
@@ -1025,7 +1041,7 @@ def test_nightly_manual_force_controls_due_check_and_replay(
 
 
 def test_nightly_run_batches_due_sources_and_preserves_failed_source_last_good(tmp_path):
-    runtime = fixture_runtime(tmp_path)
+    runtime = nightly_runtime(tmp_path)
     retained_key = "first-party-university-of-maryland"
     retained_source = (runtime / "sources" / f"{retained_key}.json").read_bytes()
     retained_raw = (runtime / "raw" / f"{retained_key}.json").read_bytes()
@@ -1166,7 +1182,7 @@ def made_up_discovery(tmp_path, monkeypatch) -> Path:
 
 
 def test_audit_requires_successful_complete_runtime_diagnostics(tmp_path, made_up_discovery):
-    runtime = fixture_runtime(tmp_path)
+    runtime = nightly_runtime(tmp_path)
     audit = build_audit(runtime, made_up_discovery)
     assert audit["counts"]["uncoveredOrganizations"] == 22
     assert all(row["classification"] == "qualified" for row in audit["proposedPublicJobs"])
@@ -1182,7 +1198,7 @@ def test_audit_requires_successful_complete_runtime_diagnostics(tmp_path, made_u
 def test_audit_accepts_a_legitimate_refreshed_zero_but_not_a_silent_mismatch(
     tmp_path, made_up_discovery,
 ):
-    runtime = fixture_runtime(tmp_path)
+    runtime = nightly_runtime(tmp_path)
     run_path = runtime / "run.json"
     run = json.loads(run_path.read_text(encoding="utf-8"))
     result = next(
@@ -1281,9 +1297,9 @@ def test_successfactors_slug_rejects_path_escapes(slug):
 def test_nightly_materializes_once_and_keeps_live_snapshot_on_final_failure(
     tmp_path, monkeypatch, fail_finalization,
 ):
-    runtime = fixture_runtime(tmp_path)
-    before = {p.relative_to(runtime): p.read_bytes() for p in runtime.rglob('*') if p.is_file()}
     keys = ['first-party-sap', 'first-party-university-of-maryland']
+    runtime = nightly_runtime(tmp_path, keys)
+    before = {p.relative_to(runtime): p.read_bytes() for p in runtime.rglob('*') if p.is_file()}
     sources = task42_nightly.production_sources()
     monkeypatch.setattr(task42_nightly, 'production_sources', lambda: {k: sources[k] for k in keys})
     calls = []
@@ -1333,18 +1349,146 @@ def test_fixed_cohort_ignores_registry_growth_but_detects_missing_members(monkey
         audit.fixed_cohort()
 
 
-def test_nightly_history_without_source_file_is_not_reported_as_retained(tmp_path):
-    runtime = fixture_runtime(tmp_path)
-    key = "first-party-university-of-maryland"
-    (runtime / "sources" / f"{key}.json").unlink()
+def files(folder: Path) -> dict:
+    return {p.relative_to(folder): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+
+
+RETIRED = "first-party-university-of-maryland"
+
+
+@pytest.mark.parametrize("damage, message", [
+    ("missing", f"no valid saved file: {RETIRED}."),
+    ("invalid", f"no valid saved file: {RETIRED}."),
+    ("unknown file", "unregistered sources: gone."),
+    ("unknown refresh", "unregistered sources: gone."),
+])
+@pytest.mark.parametrize("selected", ["all", "first-party-sap"])
+def test_nightly_stops_before_fetching_when_saved_state_is_lost_or_unknown(
+    tmp_path, monkeypatch, capsys, damage, message, selected,
+):
+    parent = tmp_path / "parent"
+    parent.mkdir()
+    runtime = nightly_runtime(parent)
+    saved = runtime / "sources" / f"{RETIRED}.json"
+    run = json.loads((runtime / "run.json").read_text(encoding="utf-8"))
+    run["sourceRefreshes"] = {RETIRED: "2026-08-01T00:00:00Z"}
+    if damage == "unknown refresh":
+        run["sourceRefreshes"]["gone"] = "2026-08-01T00:00:00Z"
+    (runtime / "run.json").write_text(json.dumps(run), encoding="utf-8")
+    if damage == "missing":
+        saved.unlink()
+    elif damage == "invalid":
+        saved.write_text("{}", encoding="utf-8")
+    elif damage == "unknown file":
+        (runtime / "sources" / "gone.json").write_text("[]", encoding="utf-8")
+    before = files(parent)
+    used = []
+    real = task42_nightly.run_nightly
+    monkeypatch.setattr(task42_nightly, "run_nightly", lambda **kwargs: real(
+        **kwargs, batch_executor=lambda *_args: used.append("fetch"),
+        monitor_runner=lambda **_kwargs: used.append("monitor")))
+    assert task42_nightly.main(
+        ["--live", "--runtime-dir", str(runtime), "--source", selected]) == 1
+    assert message in capsys.readouterr().err
+    assert not used
+    assert files(parent) == before
+
+
+@pytest.mark.parametrize("anything_refreshed", [True, False])
+def test_retired_source_leaves_with_the_next_refresh(tmp_path, monkeypatch, anything_refreshed):
+    keys = ["first-party-sap", "first-party-regenstrief-institute", RETIRED]
+    runtime = nightly_runtime(tmp_path, keys)
+    sources = task42_nightly.production_sources()
+    dataset = sources[RETIRED].dataset_uri
+    production = {key: sources[key] for key in keys}
+
+    def night(at, answers):
+        with monkeypatch.context() as patch:
+            patch.setattr(task42_nightly, "production_sources", lambda: dict(production))
+            return task42_nightly.run_nightly(
+                runtime_dir=runtime, retrieved_at=at,
+                batch_executor=lambda batch, *_args: {
+                    key: {"error": None, "rawPayload": fixture(key)} if key in answers
+                    else {"error": "simulated timeout", "rawPayload": None} for key in batch},
+                monitor_runner=lambda **_kwargs: {"counts": {"pages": 68}})
+
+    night("2026-09-18T15:00:00Z", keys)
+    # The source refreshed last is also named by itself in run.json.
+    assert json.loads((runtime / "run.json").read_text(encoding="utf-8"))["sourceKey"] == RETIRED
+    assert dataset in (runtime / "jobs.json").read_text(encoding="utf-8")
+    if anything_refreshed:
+        # Nothing published shares a job between sources yet, so add the retired one to others.
+        occurrence = {"sourceDataset": dataset, "sourceRecordId": "shared", "sourceUrl": "https://example.org/1"}
+        old = {**occurrence, "sourceDataset": live_pipeline.LEGACY_SOURCE_PREFIX + RETIRED}
+        planted = 0
+        for path in [runtime / "identity-history.json", *(runtime / "sources").glob("*.json")]:
+            value = json.loads(path.read_text(encoding="utf-8"))
+            rows = value if isinstance(value, list) else value["records"].values()
+            for row in rows:
+                if path.stem != RETIRED and row.get("sourceOccurrences"):
+                    row["sourceOccurrences"] += [occurrence, old]
+                    planted += 1
+            path.write_text(json.dumps(value), encoding="utf-8")
+        assert planted
+    before = files(runtime)
+
+    # Leave the registry as run_pipeline sees it, too.
+    del production[RETIRED]
+    load = live_pipeline.load_production_first_party_sources
+    monkeypatch.setattr(live_pipeline, "load_production_first_party_sources", lambda *args: {
+        key: source for key, source in load(*args).items() if key != RETIRED})
+    monkeypatch.setattr(source_state, "RETIRED_SOURCES", {RETIRED: "2026-09-19: test"})
+    night("2026-09-20T15:00:00Z", keys[:1] if anything_refreshed else [])
+    after = files(runtime)
+    if anything_refreshed:
+        assert after != before
+        for name, content in after.items():
+            assert f"source/{RETIRED}".encode() not in content, name
+        assert RETIRED.encode() not in after[Path("run.json")]
+        assert not {Path(folder) / f"{RETIRED}.json" for folder in ("sources", "raw")} & set(after)
+        assert Path("sources") / f"{keys[1]}.json" in after
+    else:
+        changed = {name for name in before | after if before.get(name) != after.get(name)}
+        assert changed <= {Path("nightly-run.json")}
+
+
+def test_source_addresses_follow_the_rule_retirement_relies_on():
+    current, legacy = source_state.DATASET_PREFIXES
+    assert legacy == live_pipeline.LEGACY_SOURCE_PREFIX
+    for key, source in task42_nightly.production_sources().items():
+        assert source.dataset_uri == current + key
+
+
+def test_an_older_refresh_record_counts_the_same_in_both_checks(tmp_path):
+    key = "first-party-sap"
+    (tmp_path / "run.json").write_text(json.dumps(
+        {"sourceKey": key, "retrievedAt": "2026-08-01T00:00:00Z"}), encoding="utf-8")
+    source = task42_nightly.production_sources()[key]
+    history = live_pipeline.enforce_refresh_interval(tmp_path, source, "2026-09-01T00:00:00Z")
+    assert source_state._history(tmp_path) == history == {key: "2026-08-01T00:00:00Z"}
+    assert source_state.missing_sources(tmp_path) == [key]
+
+
+def test_a_single_refresh_also_refuses_an_unregistered_saved_file(tmp_path):
+    runtime = nightly_runtime(tmp_path)
+    (runtime / "sources" / "gone.json").write_text("[]", encoding="utf-8")
+    before = files(runtime)
+    with pytest.raises(live_pipeline.LivePipelineError, match="unregistered source: 'gone'"):
+        live_pipeline.run_pipeline(
+            source_key="first-party-sap", runtime_dir=runtime, retrieved_at="2026-09-20T15:00:00Z",
+            first_party_fetcher=lambda _source: fixture("first-party-sap"))
+    assert files(runtime) == before
+
+
+def test_a_source_that_fails_its_first_fetch_has_no_last_good_state(tmp_path):
     result = task42_nightly.run_nightly(
-        runtime_dir=runtime,
+        runtime_dir=tmp_path / "runtime",
         retrieved_at="2026-08-29T00:00:00Z",
-        selected_source=key,
-        batch_executor=lambda batch, sources, timeout_seconds: {
+        selected_source=RETIRED,
+        batch_executor=lambda batch, *_args: {
             name: {"error": "simulated timeout", "rawPayload": None} for name in batch
         },
-        monitor_runner=lambda **kwargs: {"counts": {"pages": 68}},
+        monitor_runner=lambda **_kwargs: {"counts": {"pages": 68}},
     )
     assert result["sourceResults"][0]["status"] == "isolated-failure"
     assert result["sourceFailures"] == 1

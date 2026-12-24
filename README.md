@@ -68,6 +68,22 @@ outputs. It never promotes or publishes those outputs. New workspaces do not
 inherit previous runtime automatically: migrate reviewed last-good source state
 and identity history explicitly before any production use.
 
+The nightly run checks the saved source state before it requests anything. It stops,
+names the sources and changes nothing when:
+
+- a source was refreshed before but its file in `sources/` is missing or invalid.
+  Restore the saved state;
+- the state names a source that is not registered. If it was removed on purpose, add
+  it to `RETIRED_SOURCES` in `jobs/scripts/source_state.py` with the date and the
+  reason. The next run that refreshes any source then drops its jobs, its saved state and
+  every mention of it in other jobs and in the job history.
+  Until then, a single-source live run stops on that saved state. If the source is in
+  `TASK42_SOURCE_KEYS` (`jobs/scripts/task42_source_audit.py`), take it out there too
+  and lower the counts that go with it, or the nightly run stops.
+
+A runtime without any refresh record passes, because it looks like a first run. So
+losing the whole state is not detected here.
+
 ### Run a saved night again, offline
 
 To see what a code change does to real responses, without asking any source:
@@ -87,6 +103,7 @@ source, apart from timings and request diagnostics. With the same code and catal
 Take care to give the right `--before`: a saved night does not say which state it started
 from. The tool stops if the night tried other sources than that state calls for, but it
 cannot notice every wrong state. When in doubt, replay with the unchanged code first.
+It also stops if a source's saved file is missing from `--before`, as the nightly run would.
 
 The network is refused in the process, and no keys are needed. The output has no
 `input-provenance.json`, so it cannot be sealed as a snapshot as it is. The saved careers
@@ -152,6 +169,10 @@ Not compared:
   pauses, the first and last page in the progress record, and, when the source fails,
   which pages it had asked for (their number is compared);
 - what the collector prints, apart from the summary line.
+
+One difference is on purpose. When saved source files are lost, main carries on and this
+collector stops. For the nights with lost files, the test checks that it stops, then
+turns that check off to compare the rest of the night.
 
 `tests/parity/MAIN_COMMIT` holds the main commit that the recording and the catalog
 come from. It must be a public commit; the last step of the `Tests` workflow checks

@@ -182,6 +182,17 @@ def run(workspace: Path, parent: Path, wrapper: Path | None = None) -> dict:
     nights, problems = [], []
     for night in scenario.nights(sources):
         night.prepare(runtime)
+        guard = getattr(task42_nightly, "check_saved_state", None)
+        if guard and night.state_lost:
+            # Main carries on without the lost files; this collector stops on purpose.
+            # Check that it does, then skip the check to compare the rest of the night.
+            try:
+                guard(runtime, sources)
+            except ValueError:
+                pass
+            else:
+                problems.append(f"{night.name}: the lost state was not refused")
+            task42_nightly.check_saved_state = lambda *_args: []
         fetches: dict[str, dict] = {}
 
         def executor(batch, due, _timeout):
@@ -235,6 +246,8 @@ def run(workspace: Path, parent: Path, wrapper: Path | None = None) -> dict:
                 runtime_dir=runtime, retrieved_at=night.at, batch_executor=executor,
                 selected_source=night.source, force_refresh=night.source != "all",
             )
+        if guard:
+            task42_nightly.check_saved_state = guard
         leftovers = sorted(path.name for path in parent.iterdir() if path != runtime)
         if leftovers:
             problems.append(f"{night.name} left files behind: {leftovers}")
