@@ -59,6 +59,12 @@ def _baseline(path: Path) -> dict[str, dict]:
     }
 
 
+def reviewed_identifiers(baseline_path: Path = DEFAULT_BASELINE) -> set[str]:
+    """Organizations whose careers page the reviewed baseline lists."""
+
+    return set(_baseline(baseline_path))
+
+
 def monitored_pages(baseline_path: Path = DEFAULT_BASELINE) -> list[dict]:
     baseline = _baseline(baseline_path)
     sources = task42_review_sources()
