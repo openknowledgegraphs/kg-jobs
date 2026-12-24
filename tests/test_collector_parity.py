@@ -7,9 +7,12 @@ again after changing the scenario or the pinned commit.
 import json
 import os
 import pickle
+import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests" / "parity"))
@@ -104,11 +107,19 @@ def test_no_process_can_use_the_network(tmp_path):
     assert [len(lines) for lines in logs] == [11, 11]
 
 
-def test_collector_matches_the_recorded_baseline(tmp_path):
-    built = workspace.build(ROOT / "jobs", tmp_path / "workspace")
-    produced = workspace.run(
-        built, tmp_path / "scratch", wrapper=ROOT / "tools" / "run_collector.py")
-    wrapped = produced.pop("wrapped")
+@pytest.fixture(scope="module")
+def replay(tmp_path_factory):
+    """Every made-up night, run once: the workspace, the scratch folder and the results."""
+    root = tmp_path_factory.mktemp("replay")
+    built = workspace.build(ROOT / "jobs", root / "workspace")
+    return built, root / "scratch", workspace.run(
+        built, root / "scratch", wrapper=ROOT / "tools" / "run_collector.py")
+
+
+def test_collector_matches_the_recorded_baseline(replay):
+    built, _, produced = replay
+    produced = dict(produced)
+    wrapped = json.loads(json.dumps(produced.pop("wrapped")))
     allowed = json.loads(baseline.EXPECTED.read_text(encoding="utf-8"))
     assert all(row.keys() == {"path", "produced", "reason"} for row in allowed)
     lines = baseline.unexpected(
@@ -123,3 +134,99 @@ def test_collector_matches_the_recorded_baseline(tmp_path):
               if key not in ("githubOutput", "promoted", "besidePromoted")}
     lines = baseline.unexpected(baseline.differences(direct, wrapped), [])
     assert not lines, "run_collector.py gives another result:\n" + "\n".join(lines[:40])
+
+
+def replay_night(built, before, night, output):
+    """Run tools/replay_night.py without any keys in the environment."""
+    environment = {name: value for name, value in os.environ.items()
+                   if not name.startswith(("ADZUNA", "JOOBLE"))}
+    return subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "replay_night.py"), "--workspace", str(built),
+         "--expected-commit", workspace.PIN, "--before", str(before), "--night", str(night),
+         "--output", str(output)],
+        capture_output=True, text=True, env=environment, timeout=600)
+
+
+def test_a_saved_night_can_be_run_again_offline(replay, tmp_path):
+    built, scratch, _ = replay
+    before, night = scratch / "saved", tmp_path / "night"
+    shutil.copytree(built / "jobs" / "runtime", night)
+    statuses = {row["sourceKey"]: row["status"] for row in
+                json.loads((night / "nightly-run.json").read_text())["sourceResults"]}
+    assert {"refreshed", "retained-last-good"} <= set(statuses.values())
+
+    done = replay_night(built, before, night, tmp_path / "same")
+    assert done.returncode == 0, done.stderr[-3000:]
+    report = json.loads(done.stdout)
+    assert report == {"same": True, "changedFiles": [], "changedSummary": [], "changedSources": {},
+                      "jobsAdded": [], "jobsRemoved": [], "jobsChanged": {}}
+    # It cannot be sealed as a collected night.
+    assert not (tmp_path / "same" / "input-provenance.json").exists()
+    assert json.loads((tmp_path / "same" / "nightly-run.json").read_text())["mode"] == \
+        "offline-replay"
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["night", "same"]
+
+    # Another saved response gives another result, if the night used that response.
+    for key, used in (("jobicy", True), ("himalayas", False)):
+        assert (statuses[key] == "refreshed") is used
+        other = tmp_path / f"{key}-changed"
+        shutil.copytree(night, other)
+        title = json.loads((other / "sources" / f"{key}.json").read_text())[0]["title"]
+        raw = other / "raw" / f"{key}.json"
+        text = raw.read_text(encoding="utf-8")
+        assert json.dumps(title) in text
+        raw.write_text(text.replace(json.dumps(title), json.dumps(f"Lead {title}")),
+                       encoding="utf-8")
+        done = replay_night(built, before, other, tmp_path / key)
+        assert done.returncode == 0, done.stderr[-3000:]
+        report = json.loads(done.stdout)
+        assert report["same"] is not used
+        assert (f"sources/{key}.json" in report["changedFiles"]) is used
+
+
+def test_a_replay_refuses_another_starting_point(replay, tmp_path):
+    built, _, _ = replay
+    night = built / "jobs" / "runtime"
+    done = replay_night(built, night, night, tmp_path / "output")
+    assert done.returncode and "Is --before the state it started from?" in done.stderr
+    assert not list(tmp_path.iterdir())
+
+    other = tmp_path / "other"
+    shutil.copytree(night, other)
+    provenance = json.loads((other / "input-provenance.json").read_text())
+    (other / "input-provenance.json").write_text(json.dumps({**provenance, "producerCommit": "0" * 40}))
+    done = replay_night(built, night, other, tmp_path / "output")
+    assert done.returncode and "used another catalog commit" in done.stderr
+
+
+def test_a_replay_reports_what_the_night_said_about_its_sources(replay, tmp_path):
+    night, other = replay[0] / "jobs" / "runtime", tmp_path / "other"
+    shutil.copytree(night, other)
+    summary = json.loads((other / "nightly-run.json").read_text())
+    first, second, *_, last = summary["sourceResults"]
+    first["completeSourceSnapshot"] = "changed"
+    second["workerElapsedSeconds"] = 999
+    last["sourceKey"] = "made-up"
+    summary["sourceFailures"] += 1
+    (other / "nightly-run.json").write_text(json.dumps(summary))
+    code = ("import json, sys\nfrom pathlib import Path\nfrom replay_night import differences\n"
+            "print(json.dumps(differences(*map(Path, sys.argv[1:]))))")
+    done = subprocess.run([sys.executable, "-c", code, str(night), str(other)], text=True,
+                          capture_output=True, cwd=ROOT / "tools", timeout=60)
+    report = json.loads(done.stdout)
+    assert not report["same"] and report["changedSummary"] == ["sourceFailures"]
+    gone = (set(report["changedSources"]) - {first["sourceKey"], "made-up"}).pop()
+    assert len(report["changedSources"]) == 3
+    assert report["changedSources"][first["sourceKey"]]["fields"] == ["completeSourceSnapshot"]
+    assert report["changedSources"]["made-up"]["before"] is None
+    assert report["changedSources"][gone]["after"] is None
+
+
+def test_a_replay_cannot_use_the_network():
+    code = (f"import sys\nsys.path.insert(0, {str(ROOT / 'tools')!r})\n"
+            "import socket\nfrom replay_night import NetworkUse as UnexpectedRequest, "
+            "refuse_network\nattempts = refuse_network()\n"
+            + NETWORK_USE.replace("from transport import UnexpectedRequest\n", "")
+            + "print(len(attempts))\n")
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60)
+    assert done.stdout.split() == ["refused"] * 11 + ["11"], done.stderr
