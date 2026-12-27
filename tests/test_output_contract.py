@@ -102,13 +102,69 @@ def test_store_fetch_duplicate_and_out_of_order_offline(tmp_path, monkeypatch):
     assert c.read(tmp_path/'duplicate/snapshot.json')==m
     b2=tmp_path/'b2';m2=c.seal(r,b2,'b'*40,commit);commit2=c.store_snapshot(b2)
     c.fetch_snapshot(request(m2,commit2),tmp_path/'newer',previous)
-    with pytest.raises(ValueError,match='stale'): c.fetch_snapshot(pin,tmp_path/'old',previous)
+    c.fetch_snapshot(pin,tmp_path/'behind-head',previous)
+    with pytest.raises(ValueError,match='Out-of-order'): c.fetch_snapshot(pin,tmp_path/'old',
+        {'producerRepository':c.PRODUCER,'commit':commit2,'createdAt':m2['createdAt']})
     with pytest.raises(ValueError,match='head changed'): c.store_snapshot(b)
     # A separate root commit simulates a rewritten producer branch.
     b3=tmp_path/'b3';m3=c.seal(r,b3,'b'*40)
     c.git(remote,'update-ref','-d',c.REF)
     rewritten=c.store_snapshot(b3)
     with pytest.raises(ValueError,match='rewritten'): c.fetch_snapshot(request(m3,rewritten),tmp_path/'rewritten',previous)
+
+
+def producer(tmp_path, monkeypatch):
+    """A local snapshot branch and a function that stores one more distinct snapshot on it."""
+    remote = tmp_path/'remote.git'; subprocess.run(['git', 'init', '--bare', '-q', str(remote)], check=True)
+    monkeypatch.setattr(c, 'URL', str(remote))
+    r = runtime(tmp_path/'runtime')
+
+    def publish(name, parent=None):
+        run = c.read(r/'run.json'); run['runId'] = name; c.write(r/'run.json', run)
+        m = c.seal(r, tmp_path/name, 'b'*40, parent)
+        commit = c.store_snapshot(tmp_path/name)
+        return m, commit, request(m, commit), {'producerRepository': c.PRODUCER, 'commit': commit,
+                                               'createdAt': m['createdAt']}
+
+    return remote, publish
+
+
+def test_fetch_accepts_a_reviewed_commit_behind_the_head(tmp_path, monkeypatch):
+    _, publish = producer(tmp_path, monkeypatch)
+    _, first, _, previous = publish('one')
+    m2, second, pin, same = publish('two', first)
+    publish('three', second)
+    for name, last in [('after-one', previous), ('again', same), ('from-main', None)]:
+        assert c.fetch_snapshot(pin, tmp_path/name, last) == m2
+        # Every file comes from the pinned commit, not the newer head.
+        assert c.read(tmp_path/name/'data/jobs/run.json')['runId'] == 'two'
+
+
+def test_fetch_refuses_a_commit_that_is_not_on_the_branch(tmp_path, monkeypatch):
+    remote, publish = producer(tmp_path, monkeypatch)
+    _, first, _, previous = publish('one')
+    _, _, pin, _ = publish('two', first)
+    c.git(remote, 'update-ref', 'refs/heads/elsewhere', pin['commit'])
+    c.git(remote, 'update-ref', c.REF, first)
+    publish('other', first)
+    # It descends from the last accepted commit, but the branch does not contain it.
+    with pytest.raises(ValueError, match='not on the snapshot branch'):
+        c.fetch_snapshot(pin, tmp_path/'out', previous)
+    assert not (tmp_path/'out').exists()
+
+
+def test_fetch_refuses_rewritten_history(tmp_path, monkeypatch):
+    remote, publish = producer(tmp_path, monkeypatch)
+    _, first, _, previous = publish('one')
+    _, _, old_pin, _ = publish('two', first)
+    c.git(remote, 'update-ref', '-d', c.REF)
+    _, root, new_pin, _ = publish('new-root')
+    publish('new-next', root)
+    for last in (previous, None):
+        with pytest.raises(ValueError, match='not on the snapshot branch'):
+            c.fetch_snapshot(old_pin, tmp_path/'old', last)
+    with pytest.raises(ValueError, match='rewritten'):
+        c.fetch_snapshot(new_pin, tmp_path/'new', previous)
 
 
 def test_unknown_ref_rejected_before_network(tmp_path):

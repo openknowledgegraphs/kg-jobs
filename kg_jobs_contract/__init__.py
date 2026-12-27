@@ -228,8 +228,11 @@ def git(repo, *args, input=None):
 def fetch_snapshot(request, destination, previous=None):
     """Fetch a reviewed immutable pin from the sole allowlisted producer/ref.
 
-    Notifications do not supply URLs. An older/rewritten branch is rejected;
-    duplicate selection is safe. No code from the producer is executed.
+    Notifications do not supply URLs. The pin must be in the branch history, so
+    newer snapshots do not invalidate it, and must descend from previous, the
+    last accepted snapshot. Pass previous=None if that one came from elsewhere,
+    which skips the descent check. Duplicate selection is safe. No code from the
+    producer is executed.
     """
     if request['producerRepository'] != PRODUCER or request['ref'] != REF:
         raise ValueError('Untrusted producer or ref')
@@ -239,8 +242,8 @@ def fetch_snapshot(request, destination, previous=None):
         repo = Path(tmp)
         git(repo, 'init', '--bare', '-q')
         git(repo, 'fetch', '--quiet', '--no-tags', URL, REF)
-        if git(repo, 'rev-parse', 'FETCH_HEAD') != commit:
-            raise ValueError('Notification is stale or does not match the reviewed pin')
+        if subprocess.call(['git', 'merge-base', '--is-ancestor', commit, 'FETCH_HEAD'], cwd=repo):
+            raise ValueError('Reviewed commit is not on the snapshot branch')
         if previous:
             sha(previous['commit'])
             if previous['producerRepository'] != PRODUCER:
